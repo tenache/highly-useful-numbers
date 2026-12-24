@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Do highly useful numbers run out?</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--card:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--ring:rgba(11,11,11,.1);--blue:#257de0;--orange:#f47230;--soft:#cce3fd;--low:#eef4fb;--hi:14,61,126}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--ring:rgba(255,255,255,.1);--blue:#338ced;--orange:#e76624;--soft:#0f4a96;--low:#22272e;--hi:132,185,243}}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:900px;margin:0 auto;padding:40px 20px 80px}h1{font-size:32px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;margin:0 0 6px}p{margin:0 0 12px;max-width:68ch}
+.muted{color:var(--ink2)}.small{font-size:14px}section{background:var(--card);border:1px solid var(--ring);border-radius:12px;padding:24px;margin-top:20px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}button,input[type=number]{font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--axis);border-radius:8px;padding:6px 12px}
+button{cursor:pointer}button:hover{border-color:var(--blue)}button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}input[type=number]{width:120px}input[type=range]{width:100%;accent-color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.chip{padding:2px 10px;border-radius:99px;font-size:14px;border:1px solid var(--grid);color:var(--ink2);font-variant-numeric:tabular-nums}.chip.in{border-color:var(--blue);color:var(--ink);background:var(--soft)}.chip.in::before{content:"✓ "}
+.big{font-size:26px;font-weight:650;line-height:1.25}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink2);font-size:12.5px;font-family:inherit}svg text.k{fill:var(--ink);font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--ink2);margin:8px 0}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.say{border-left:3px solid var(--blue);padding:4px 0 4px 14px;margin:14px 0 0;max-width:66ch}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--card);font-size:13px;line-height:1.4;padding:6px 10px;border-radius:6px;opacity:0;max-width:260px;z-index:9}
+table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:6px 18px 6px 0;border-bottom:1px solid var(--grid)}summary{cursor:pointer;color:var(--ink2);font-size:14px;margin-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:680px){.two{grid-template-columns:1fr}section{padding:18px}h1{font-size:27px}}
+</style></head><body><main>
+<h1>Do highly useful numbers run out?</h1>
+<p class="muted">Five things to play with. Each one is a step in the argument.</p>
+
+<section><h2>1. What makes a number highly useful</h2>
+<p>A <b>highly composite number</b> (HCN) has more divisors than any smaller number. Pick any number and see how many HCN fit inside it.</p>
+<div class="row"><input id="n" type="number" min="1" max="110880" value="240" aria-label="Your number"><span id="pre" class="row" style="margin:0"></span></div>
+<div class="big" id="v1"></div><p id="v2" class="muted"></p><div class="chips" id="chips"></div>
+<div class="say"><b>HNN</b> (highly nested): holds more HCN than any smaller number.<br><b>HUN</b> (highly useful): an HNN that is also an HCN. It needs both at once.</div></section>
+
+<section><h2>2. Where they are</h2>
+<p>All 107 HUN we found, placed by how many digits they have. The first view stretches the small sizes so you can see the bursts. The second shows the true distances.</p>
+<div class="row"><button id="b10" aria-pressed="true">Stretched</button><button id="blin" aria-pressed="false">True scale</button></div>
+<div id="map"></div><p class="say" id="mapsay"></p></section>
+
+<section><h2>3. The wave, and how it fades</h2>
+<p>At each size, how far did the best HCN fall short of the record? At <b>0</b> it is a HUN. Follow the low points from left to right.</p>
+<div class="key"><span><i style="background:var(--orange)"></i>HUN found (shortfall 0)</span><span><i style="background:var(--blue)"></i>Exact shortfall</span><span><i style="border:2px solid var(--blue)"></i>At least this much</span></div>
+<div id="wave"></div>
+<p class="say">Each low point is a moment when a burst could happen. The first three touch 0. The fourth misses by 28, the fifth by at least 608, and the last one, at 38,661 digits, by at least 4,381.</p>
+<details><summary>The low points as a table</summary><table><tr><th>Digits</th><th>Best HCN fell short by</th><th>Result</th></tr><tr><td>1 to 101</td><td>0</td><td>70 HUN</td></tr><tr><td>224 to 298</td><td>0</td><td>25 HUN</td></tr><tr><td>866 to 961</td><td>0</td><td>12 HUN</td></tr><tr><td>4,861</td><td>28</td><td>near miss</td></tr><tr><td>22,881</td><td>at least 608</td><td>clear miss</td></tr><tr><td>38,661</td><td>at least 4,381</td><td>clear miss</td></tr></table></details></section>
+
+<section><h2>4. Why it fades: too many undecided at once</h2>
+<p>Every number is built from 2s, 3s, 5s, 7s and so on. As numbers grow, the ideal count of each goes up in steps. Just before a step it is <b>undecided</b> (coloured in). A burst needs calm: few coloured strips at once. Drag to move along the sizes.</p>
+<input id="pos" type="range" min="0" value="60" aria-label="Size in digits"><div class="big" id="psay"></div><p id="psay2" class="muted"></p>
+<div class="key"><span><i style="background:var(--low);border:1px solid var(--axis)"></i>Settled</span><span><i style="background:rgb(var(--hi))"></i>Undecided</span></div>
+<div id="strips"></div>
+<p style="margin-top:20px"><b>All of them together.</b> The strips show only the first 12 building blocks. This line adds up all of them. Lower means calmer. The scale is stretched so the dips show.</p>
+<div id="score"></div>
+<p class="say">Each strip keeps switching between settled and undecided forever. But more and more building blocks join in, so the calm moments are less calm each time.</p>
+<p class="small muted" style="margin-top:12px">This score was fitted on sizes up to 3,000 digits. On sizes it hadn't seen, it tracked the shortfall fairly well (correlation 0.63), but it places the later low points only roughly, often 5 to 15% too early. The shaded part is beyond the search.</p></section>
+
+<section><h2>5. Infinitely many tries, but a last win</h2>
+<p>Two games with infinitely many rounds. In both, your chance shrinks towards nothing. Only one of them has a last win.</p>
+<div class="row"><button id="play">Play once</button><button id="many">Play 1,000 times</button><span class="small muted">Simulated, up to round 100,000</span></div>
+<div id="game"></div>
+<p id="gsay" class="muted"></p>
+<p style="margin-top:18px"><b>How much chance is still ahead?</b> In the fast game, all the chances fit in one bar. Move forward and see what is left.</p>
+<input id="rd" type="range" min="0" max="20" value="0" aria-label="Round"><div id="bar"></div><p id="bsay"></p>
+<p class="say">HUN are not dice: each number is one or it isn't. The game only says what to expect. If each calm moment is a round and the chances shrink like the fast game, you'd expect a last HUN.</p></section>
+
+<section><h2>What we know, and what we're betting</h2><div class="two"><div><b>Known</b><ul><li>HNN go on forever (proved).</li><li>There are 107 HUN up to <span id="tp"></span> digits (computed).</li><li>The largest of those has 961 digits.</li></ul></div><div><b>A bet</b><ul><li>That one is the last HUN.</li><li>The undecided building blocks are the reason.</li><li>One more HUN would prove the first bet wrong. No search can prove it right.</li></ul></div></div></section>
+</main><div id="tip" role="status"></div>
+<script>
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),f=n=>Math.round(n).toLocaleString('en-US'),NS='http://www.w3.org/2000/svg';
+const el=(p,t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;p.appendChild(e);return e};
+const svg=(id,h)=>{$(id).innerHTML='';const s=el($(id),'svg',{viewBox:`0 0 ${VW} ${h}`,role:'img'});return s};
+let VW=850;const tip=$('tip');
+const show=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;const w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,e.clientX+14))+'px';tip.style.top=(e.clientY>innerHeight-90?e.clientY-tip.offsetHeight-12:e.clientY+16)+'px'},hide=()=>tip.style.opacity=0;
+const px=(s,e)=>{const r=s.getBoundingClientRect();return(e.clientX-r.left)*VW/r.width};
+const near=(a,x,g)=>a.reduce((b,q)=>Math.abs(g(q)-x)<Math.abs(g(b)-x)?q:b);
+// 1
+const MAX=110880,cnt=new Uint8Array(MAX+1),rec=new Uint8Array(MAX+1);for(const h of D.H)for(let m=h;m<=MAX;m+=h)cnt[m]++;let bst=0;for(let i=1;i<=MAX;i++)if(cnt[i]>bst){bst=cnt[i];rec[i]=1}
+const HS=new Set(D.H);
+function one(){const n=Math.floor(+$('n').value);if(!(n>=1&&n<=MAX)){$('v1').textContent='Pick a whole number from 1 to 110,880';$('v2').textContent='';$('chips').innerHTML='';return}
+ const c=HS.has(n),r=rec[n],ds=D.H.filter(h=>h<=n);$('v1').textContent=f(n)+(c&&r?' is a HUN':r?' is an HNN, but not a HUN':c?' is an HCN, but not a HUN':' is neither HCN nor HNN');
+ let b=0,bi=1;for(let i=1;i<n;i++)if(cnt[i]>b){b=cnt[i];bi=i}
+ $('v2').textContent=`${cnt[n]} of the ${ds.length} HCN up to here fit inside it.`+(n>1?` The best smaller number, ${f(bi)}, holds ${b}.`:'');
+ $('chips').innerHTML=ds.map(h=>`<span class="chip${n%h?'':' in'}">${f(h)}</span>`).join('')}
+for(const p of[60,240,2520,5040,30240,100]){const b=document.createElement('button');b.textContent=f(p);b.onclick=()=>{$('n').value=p;one()};$('pre').appendChild(b)}$('n').oninput=one;
+// shared log axis
+const L=14,Rr=14,lx=(d,top)=>L+(VW-L-Rr)*Math.log(d)/Math.log(top);
+function xax(s,y,top,ticks,X){el(s,'line',{x1:L,x2:VW-Rr,y1:y,y2:y,stroke:'var(--axis)'});ticks.forEach((t,i)=>{const x=X(t);el(s,'line',{x1:x,x2:x,y1:y,y2:y+5,stroke:'var(--axis)'});el(s,'text',{x,y:y+20,'text-anchor':x>VW-60?'end':x<30?'start':'middle'},f(t)+(i==0?(t==1?' digit':' digits'):''))})}
+// 2
+let lin=false;function map(){const s=svg('map',150),X=d=>lin?L+(VW-L-Rr)*d/D.top:lx(d,D.top),y=98;
+ const bs=[[1,101,70],[224,298,25],[866,961,12]];
+ if(lin){const x=X(961);el(s,'path',{d:`M${x+3} ${y-8}H${VW-Rr}`,stroke:'var(--axis)','stroke-width':2});el(s,'text',{x:(x+VW)/2,y:y-20,'text-anchor':'middle',class:'k'},'silence');el(s,'text',{x:L,y:24,class:'k'},'all 107 HUN')}
+ else{bs.forEach(([a,b,n])=>{el(s,'text',{x:(X(a)+X(b))/2,y:28,'text-anchor':'middle',class:'k'},VW<500&&n<70?n:n+' HUN')});const x=X(961);el(s,'path',{d:`M${x+8} ${y-8}H${VW-Rr}`,stroke:'var(--axis)','stroke-width':2});el(s,'text',{x:(x+VW)/2,y:y-20,'text-anchor':'middle',class:'k'},'silence')}
+ for(const u of D.U)el(s,'line',{x1:X(u),x2:X(u),y1:40,y2:y,stroke:'var(--orange)','stroke-width':2,'stroke-opacity':.75});
+ xax(s,y,D.top,lin?[1,10000,20000,30000]:VW<500?[1,10,100,1000,10000]:[1,10,100,1000,10000,D.top].filter((t,i)=>i<5),X);
+ s.onpointermove=e=>{const x=px(s,e),u=near(D.U,x,X);Math.abs(X(u)-x)<14?show(e,`HUN with <b>${f(u)}</b> digits<br>${D.U.filter(v=>v==u).length} of this size`):hide()};s.onpointerleave=hide;
+ $('mapsay').textContent=lin?`At true scale, every HUN sits in the first ${(96100/D.top).toFixed(1)}% of what we searched. Everything after that is empty.`:'Three bursts, each smaller than the last: 70, 25, 12. Then nothing. Now try the true scale.'}
+$('b10').onclick=()=>{lin=false;$('b10').ariaPressed='true';$('blin').ariaPressed='false';map()};$('blin').onclick=()=>{lin=true;$('blin').ariaPressed='true';$('b10').ariaPressed='false';map()};
+// 3
+function wave(){const h=330,s=svg('wave',h),y0=280,X=d=>lx(d,D.top),m=Math.log(1+Math.max(...D.S.map(q=>q[1]))),Y=v=>y0-240*Math.log(1+v)/m,A=44;
+ for(const t of[0,10,100,1000,10000]){el(s,'line',{x1:L,x2:VW-Rr,y1:Y(t),y2:Y(t),stroke:'var(--grid)'});el(s,'text',{x:L,y:Y(t)-5},f(t)+(t==10000?' short':''))}
+ el(s,'path',{d:'M'+D.S.map(q=>X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('L'),fill:'none',stroke:'var(--blue)','stroke-width':1.5,'stroke-opacity':.45});
+ for(const q of D.S)el(s,'circle',{cx:X(q[0]),cy:Y(q[1]),r:q[1]?2.6:4,fill:q[1]==0?'var(--orange)':q[2]?'var(--blue)':'var(--card)',stroke:q[1]?'var(--blue)':'var(--card)','stroke-width':1.2});
+ for(const[d,v,t]of[[261,0,VW<500?'2':'burst 2'],[913,0,VW<500?'3':'burst 3'],[4861,28,'misses by 28'],[22881,608,VW<500?'≥ 608':'misses by 608+']])el(s,'text',{x:X(d),y:Y(v)+(v?20:-12),'text-anchor':'middle',class:'k'},t);
+ el(s,'text',{x:X(9),y:Y(0)-14,'text-anchor':'middle',class:'k'},'burst 1');
+ xax(s,y0+10,D.top,[1,10,100,1000,10000],X);const c=el(s,'line',{y1:20,y2:y0+10,stroke:'var(--axis)',opacity:0});
+ s.onpointermove=e=>{const q=near(D.S,px(s,e),q=>X(q[0]));c.setAttribute('x1',X(q[0]));c.setAttribute('x2',X(q[0]));c.setAttribute('opacity',1);show(e,`<b>${f(q[0])} digits</b><br>`+(q[1]==0?'HUN found here':`best HCN ${q[2]?'':'at least '}${f(q[1])} short`))};s.onpointerleave=()=>{hide();c.setAttribute('opacity',0)}}
+// 4
+const W0=D.W[0][0],W1=D.W[D.W.length-1][0];let wi=60,cur=[];
+const wx=d=>40+(VW-40-Rr)*Math.log(d/W0)/Math.log(W1/W0),TK=()=>VW<500?[100,10000,1000000]:[100,1000,10000,100000,1000000];
+function strips(){const s=svg('strips',12*18+34);D.P.forEach((p,j)=>{el(s,'text',{x:30,y:j*18+13,'text-anchor':'end'},p);el(s,'rect',{x:40,y:j*18,width:VW-40-Rr,height:16,fill:'var(--low)'});
+  for(let i=0;i<D.W.length-1;i++){const u=D.W[i][1][j];if(u>.04){const a=wx(D.W[i][0]);el(s,'rect',{x:a,y:j*18,width:wx(D.W[i+1][0])-a+.3,height:16,fill:'rgb(var(--hi))','fill-opacity':u})}}});
+ const y=12*18+4;for(const t of TK()){el(s,'text',{x:wx(t),y:y+18,'text-anchor':wx(t)>VW-70?'end':'middle'},f(t)+(t==100?' digits':''))}
+ cur=[el(s,'line',{y1:-3,y2:y,stroke:'var(--orange)','stroke-width':2})];
+ const g=svg('score',250),M=Math.max(...D.W.map(w=>w[3])),yy=210,Y=v=>yy-185*Math.log(Math.max(v,1))/Math.log(M);
+ el(g,'rect',{x:wx(D.top),y:10,width:VW-Rr-wx(D.top),height:yy-10,fill:'var(--grid)','fill-opacity':.5});el(g,'text',{x:wx(D.top)+8,y:26},VW<500?'not searched':'beyond the search');
+ for(const t of[1,3,10,30]){if(t<M){el(g,'line',{x1:40,x2:VW-Rr,y1:Y(t),y2:Y(t),stroke:'var(--grid)'});el(g,'text',{x:32,y:Y(t)+4,'text-anchor':'end'},t)}}
+ [[W0,101],[224,298],[866,961]].forEach(([a,b],i)=>{el(g,'rect',{x:wx(a),y:yy-6,width:Math.max(4,wx(b)-wx(a)),height:6,fill:'var(--orange)',rx:2});el(g,'text',{x:(wx(a)+wx(b))/2,y:yy-12,'text-anchor':'middle',class:'k'},VW<500?i+1:'burst '+(i+1))});
+ el(g,'path',{d:'M'+D.W.map(w=>wx(w[0]).toFixed(1)+' '+Y(w[3]).toFixed(1)).join('L'),fill:'none',stroke:'var(--blue)','stroke-width':2,'stroke-linejoin':'round'});
+ for(const t of TK())el(g,'text',{x:wx(t),y:yy+20,'text-anchor':wx(t)>VW-70?'end':'middle'},f(t)+(t==100?' digits':''));
+ cur.push(el(g,'line',{y1:10,y2:yy,stroke:'var(--orange)','stroke-width':2}));cur.push(el(g,'circle',{r:5,fill:'var(--orange)',stroke:'var(--card)','stroke-width':2}));cur.Y=Y;
+ for(const q of[s,g]){const mv=e=>{wi=D.W.indexOf(near(D.W,px(q,e),w=>wx(w[0])));$('pos').value=wi;pos()};q.style.cursor='ew-resize';q.style.touchAction='pan-y';q.onpointerdown=mv;q.onpointermove=e=>{if(e.buttons)mv(e)}}pos()}
+function pos(){const w=D.W[wi],x=wx(w[0]);for(const l of cur.slice(0,2)){l.setAttribute('x1',x);l.setAttribute('x2',x)}cur[2].setAttribute('cx',x);cur[2].setAttribute('cy',cur.Y(w[3]));
+ const u=D.P.filter((p,j)=>w[1][j]>.5);$('psay').textContent=`${f(w[0])} digits: undecided score ${w[3].toFixed(1)}`;$('psay2').textContent=`Of the first 12, ${u.length?u.join(', ')+(u.length>1?' are':' is')+' undecided':'none are undecided'}. Ideal counts here: `+D.P.slice(0,5).map((p,j)=>`${w[2][j]} × ${p}`).join(', ')+'…'}
+$('pos').max=D.W.length-1;$('pos').oninput=e=>{wi=+e.target.value;pos()};
+// 5
+const TOP=1e5;function fast(){const o=[];for(let n=1;n<60;n++)if(Math.random()<2**-n)o.push(n);return o}
+function slow(){const o=[];let n=1;for(;;){const m=Math.max(n,Math.ceil(n/(1-Math.random()))-1);if(m>TOP)return o;o.push(m);n=m+1}}
+function game(a,b){const s=svg('game',170),X=n=>lx(n,TOP);[['Fast: 1/2, 1/4, 1/8, 1/16…',a,24],['Slow: 1/2, 1/3, 1/4, 1/5…',b,94]].forEach(([t,w,y])=>{el(s,'text',{x:L,y:y-6,class:'k'},t);el(s,'line',{x1:L,x2:VW-Rr,y1:y+22,y2:y+22,stroke:'var(--grid)','stroke-width':2});for(const n of w)el(s,'circle',{cx:X(n),cy:y+22,r:6,fill:'var(--orange)',stroke:'var(--card)','stroke-width':2});if(!w.length)el(s,'text',{x:VW/2,y:y+14,'text-anchor':'middle'},'no wins this time')});
+ [1,10,100,1000,10000,100000].forEach((t,i)=>el(s,'text',{x:X(t),y:158,'text-anchor':t==1?'start':t==TOP?'end':'middle'},(t==1?'round ':'')+f(t)))}
+function play(){const a=fast(),b=slow();game(a,b);const z=(w)=>w.length?`${w.length} win${w.length>1?'s':''}, the last at round ${f(w[w.length-1])}`:'no wins';$('gsay').textContent=`Fast: ${z(a)}. Slow: ${z(b)}${b.length?', and more would come if you kept going':''}.`}
+$('play').onclick=play;$('many').onclick=()=>{let A=0,B=0,la=0,lb=0;for(let i=0;i<1000;i++){const a=fast(),b=slow();A+=a.length;B+=b.length;if(a.some(n=>n>10))la++;if(b.some(n=>n>1000))lb++}
+ $('gsay').innerHTML=`<b>1,000 games.</b> Fast: ${(A/1000).toFixed(1)} wins per game, and ${la} of the 1,000 games had a win after round 10. Slow: ${(B/1000).toFixed(1)} wins per game, and ${lb} games still had a win after round 1,000.`};
+function bar(){const r=+$('rd').value,s=svg('bar',54);let x=L;const w=VW-L-Rr;for(let n=1;n<=12;n++){const k=w*2**-n;el(s,'rect',{x,y:4,width:Math.max(.5,k-2),height:34,rx:Math.min(4,k/4),fill:n<=r?'var(--grid)':'var(--blue)'});if(k>40){const t=el(s,'text',{x:x+k/2,y:26,'text-anchor':'middle'},'1/'+2**n);t.style.fill=n<=r?'var(--ink2)':'#fff'}x+=k}
+ $('bsay').innerHTML=r?`After round ${r}, the chance of <b>ever</b> winning again is at most <b>1 in ${f(2**r)}</b>. In the slow game, the chances still ahead add up to infinity, however far you go.`:'Nothing played yet: all the chances ahead add up to exactly 1.'}
+$('rd').oninput=bar;
+$('tp').textContent=f(D.top);function all(){VW=Math.max(320,Math.min(850,$('map').clientWidth));map();wave();strips();bar()}
+one();all();play();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{all();play()},150)});
+</script></body></html>
