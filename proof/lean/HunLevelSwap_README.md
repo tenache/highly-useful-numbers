@@ -59,3 +59,8 @@ The strong model's v2 (`HunLevelSwap_v2.lean`) had 33 compile errors. Fixed vers
 Result: 0 errors, two `sorry`s: `swapNumber_gain_level_domination` (the plateau argument) and the conjecture.
 `#print axioms`: ramanujan_shape_of_hcn, swap_loss_complete, swapNumber_ramanujanShape and
 lemma3_level_swap_inequality use only the standard axioms; the finiteness theorems use sorryAx through the plateau lemma.
+
+## v2, plateau lemma proved (2026-12-24)
+`swapNumber_gain_level_domination` is now proved in `HunLevelSwap_v2_compiled.lean` (same file as `hunlean/Hunlean/HunV2.lean`),
+with three helper lemmas: `levelSet_subset_erase`, `levelBox_factorization_P` and `levelBox_plateau`.
+Result: 0 errors, one `sorry`, the conjecture. `#print axioms`: both finiteness theorems use only propext, Classical.choice, Quot.sound.

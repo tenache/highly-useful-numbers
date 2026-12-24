@@ -23,3 +23,13 @@ Shape `9,5,3` means: the first 9 primes appear at least once, the first 5 at lea
 4. Old HCN are dropped only while a check shows they divide every candidate; otherwise the run stops with an error.
 
 Logs use floating point, so this is a careful computation, not a formal proof.
+
+## The Lean proof
+`hunlean/Hunlean/HunV2.lean` proves: **if** the level-swap conjecture holds, there are finitely many HUN, all below 10^961.
+The conjecture is its only `sorry`, and it is an open question. `lake build` in `hunlean/` checks it.
+
+## Credits
+- **Tyler Wildberger and Anugya Sood**: our proof of Ramanujan's theorem on the shape of HCN (a larger prime never appears more
+  often than a smaller one) is adapted from their [Erdős Problem 381 formalization](https://github.com/TWildberger/jsp-000315-erdos381),
+  registered on Palomar as PALOMAR-2026-12-21-000089. Apache-2.0; their licence and citation file are in `third_party/jsp-000315-erdos381/`.
+- **OEIS** (https://oeis.org, CC BY-SA 4.0): the b-files in `reference/`. A181806 is by Matthew Vandermast.

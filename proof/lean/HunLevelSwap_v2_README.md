@@ -79,7 +79,7 @@ inside this file by the exponent-exchange argument.
 ## Compilation status
 
 **Update (2026-12-24):** this source had 33 compile errors. The fixed version, `HunLevelSwap_v2_compiled.lean`,
-compiles with the same two `sorry`s (details in `HunLevelSwap_README.md`). The text below is the original author's note.
+compiles, and its plateau lemma has since been proved, so one `sorry` is left: the conjecture (details in `HunLevelSwap_README.md`). The text below is the original author's note.
 
 This source has **not** been compiler-checked in the authoring environment:
 `lean`, `lake`, and `elan` were not available. In particular, the Mathlib API

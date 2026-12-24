@@ -16,15 +16,17 @@ This file formalizes:
 The exponent-shape theorem for HCNs is proved here by exchanging an
 inverted pair of prime exponents. The same exponent-gap argument proves that
 the raw swap has non-increasing exponents. The loss-completeness certificate
-field is also proved from the raw swap data. One arithmetic bridge remains as
-a named `sorry`: `swapNumber_gain_level_domination`, the level-box plateau
-argument. The other `sorry` is the uniform level-box conjecture itself. No
-arithmetic assumption is introduced as an `axiom`.
+field is also proved from the raw swap data, and so is the level-box plateau
+argument, `swapNumber_gain_level_domination`. There is exactly one `sorry`: the
+uniform level-box conjecture itself. No arithmetic assumption is introduced as
+an `axiom`, and the finiteness theorems use only Lean's standard axioms.
 
 The uniform conjecture is stated using raw `LevelSwapData`, not a
 proof-carrying certificate. A constructor builds the certificate from those
-data; its one remaining proof obligation is isolated in the named bridge
-lemma above.
+data, with every field proved.
+
+Credit: Ramanujan's exponent-shape proof is adapted from work by Tyler Wildberger
+and Anugya Sood (Apache-2.0); see the note above `factorization_anti_of_hcn`.
 -/
 
 open scoped BigOperators
@@ -71,9 +73,12 @@ def RamanujanShape (a : ℕ →₀ ℕ) : Prop :=
   (∀ p q : ℕ, Nat.Prime p → Nat.Prime q → p ≤ q → a q ≤ a p)
 
 /-! Ramanujan's exponent monotonicity. Proof adapted from
-    TWildberger/jsp-000315-erdos381, Erdos381/Basic.lean
-    (`factorization_anti_of_isHighlyComposite`, Apache-2.0, registered on Palomar
-    as PALOMAR-2026-12-21-000089), restated for `divisorCount`. -/
+    Tyler Wildberger and Anugya Sood, "Erdős Problem 381 (JSP-000315)",
+    https://github.com/TWildberger/jsp-000315-erdos381 (commit a601973),
+    Erdos381/Basic.lean, `factorization_anti_of_isHighlyComposite`, registered on
+    Palomar as PALOMAR-2026-12-21-000089. Licensed under Apache-2.0 (copy in
+    third_party/jsp-000315-erdos381/LICENSE). Changes: restated for `divisorCount`
+    and `IsHCN`, and adjusted for Lean 4.37.1. -/
 
 lemma divisorCount_eq_prod_of_primeFactors_subset {n : ℕ} (hn : n ≠ 0) {S : Finset ℕ}
     (hS : n.primeFactors ⊆ S) :
@@ -585,25 +590,129 @@ theorem swapNumber_ramanujanShape {n : ℕ} (hn : IsHCN n)
           simp only [if_neg hqP, if_neg hpneP]
           omega
 
-/-- **Unfinished arithmetic bridge lemma (the only bridge `sorry`).**
-The plateau argument for a raw swap: if a gain-box HCN exceeds `n` at level
-`k`, monotonicity of its own levels forces every intermediate level between
-the old exponent of `q_k` and `k` into `T`; the boundary prime is the same
-throughout this plateau, so the swap adds enough copies of `q_k`. The level-1
-inequality follows because the removed largest prime is the only support
-prime lost. No additional mathematical hypothesis is intended; this is a Lean
-proof still to be completed. -/
+/-- If the exponent of `p` in `d` reaches level `k` and in `n` it doesn't, then every
+prime at level `k` in `n` is also at level `k` in `d`, and `p` is an extra one. -/
+lemma levelSet_subset_erase {n d : ℕ} (hn : IsHCN n) (hd : IsHCN d) {p k : ℕ}
+    (hp : Nat.Prime p) (hk : 1 ≤ k) (hnp : n.factorization p < k)
+    (hdp : k ≤ d.factorization p) :
+    levelSet n.factorization k ⊆ (levelSet d.factorization k).erase p := by
+  intro r hr
+  rcases Finset.mem_filter.mp hr with ⟨hrs, hrk⟩
+  have hrp : Nat.Prime r := (ramanujan_shape_of_hcn hn).1 r hrs
+  have hne : r ≠ p := by
+    intro h
+    rw [h] at hrk
+    omega
+  have hlt : r < p := by
+    by_contra hnot
+    have := (ramanujan_shape_of_hcn hn).2 p r hp hrp (le_of_not_gt hnot)
+    omega
+  have hrd : k ≤ d.factorization r :=
+    le_trans hdp ((ramanujan_shape_of_hcn hd).2 r p hrp hp (le_of_lt hlt))
+  refine Finset.mem_erase.mpr ⟨hne, Finset.mem_filter.mpr ⟨?_, hrd⟩⟩
+  exact Finsupp.mem_support_iff.mpr (by omega)
+
+/-- An HCN in the level box doesn't use the removed prime `P`: it has fewer
+distinct primes than `n`, and its primes are an initial segment. -/
+lemma levelBox_factorization_P {n d : ℕ} (hn : IsHCN n) (D : LevelSwapData n)
+    (hd : LevelBoxCondition n D.S d) : d.factorization D.P = 0 := by
+  by_contra hP
+  have hsub : levelSet n.factorization 1 ⊆ levelSet d.factorization 1 := by
+    intro r hr
+    rcases Finset.mem_filter.mp hr with ⟨hrs, hrk⟩
+    have hrp : Nat.Prime r := (ramanujan_shape_of_hcn hn).1 r hrs
+    have hrdvd : r ∣ n :=
+      (Nat.Prime.dvd_iff_one_le_factorization hrp hn.1.ne').mpr hrk
+    have hmono := (ramanujan_shape_of_hcn hd.1).2 r D.P hrp D.P_prime
+      (D.P_largest r hrp hrdvd)
+    exact Finset.mem_filter.mpr ⟨Finsupp.mem_support_iff.mpr (by omega), by omega⟩
+  have hcard : c n 1 ≤ c d 1 := Finset.card_le_card hsub
+  have := hd.2.1
+  omega
+
+/-- The plateau argument at one prime: every level between the exponent of `p` in `n`
+and its exponent in `d` is a selected level whose boundary prime is `p`. -/
+lemma levelBox_plateau {n d : ℕ} (hn : IsHCN n) (D : LevelSwapData n)
+    (hd : LevelBoxCondition n D.S d) {p : ℕ} (hp : Nat.Prime p) :
+    Finset.Ioc (n.factorization p) (d.factorization p) ⊆
+      D.S.filter (fun k => D.q k = p) := by
+  intro k hk
+  rcases Finset.mem_Ioc.mp hk with ⟨hnk, hkd⟩
+  rcases hd with ⟨hdH, hfirst, T, -, hTS, hTlev, hTrest⟩
+  have hk1 : 1 ≤ k := by omega
+  have hsub := levelSet_subset_erase hn hdH hp hk1 hnk hkd
+  have hpmem : p ∈ levelSet d.factorization k :=
+    Finset.mem_filter.mpr ⟨Finsupp.mem_support_iff.mpr (by omega), hkd⟩
+  have hcard : c n k < c d k :=
+    lt_of_le_of_lt (Finset.card_le_card hsub) (Finset.card_erase_lt_of_mem hpmem)
+  have hk2 : 2 ≤ k := by
+    by_contra h
+    have h1 : k = 1 := by omega
+    subst h1
+    omega
+  have hkT : k ∈ T := by
+    by_contra h
+    have := hTrest k hk2 h
+    omega
+  have hkS : k ∈ D.S := hTS hkT
+  have heq : c d k = c n k + 1 := (hTlev k hkT).2
+  rcases D.q_boundary k hkS with ⟨hbelow, habove⟩
+  have hqprime := D.q_prime k hkS
+  have hqk : n.factorization (D.q k) < k := habove (D.q k) hqprime le_rfl
+  refine Finset.mem_filter.mpr ⟨hkS, ?_⟩
+  by_contra hne
+  have hqlt : D.q k < p := by
+    by_contra h
+    have hplt : p < D.q k := by omega
+    have := hbelow p hp hplt
+    omega
+  -- otherwise `d` would have two extra primes at level `k`: `p` and `q k`
+  have hqd : k ≤ d.factorization (D.q k) :=
+    le_trans hkd ((ramanujan_shape_of_hcn hdH).2 (D.q k) p hqprime hp (le_of_lt hqlt))
+  have hqmem : D.q k ∈ (levelSet d.factorization k).erase p :=
+    Finset.mem_erase.mpr ⟨hne, Finset.mem_filter.mpr
+      ⟨Finsupp.mem_support_iff.mpr (by omega), hqd⟩⟩
+  have hqnot : D.q k ∉ levelSet n.factorization k := by
+    intro h
+    have := (Finset.mem_filter.mp h).2
+    omega
+  have hss : levelSet n.factorization k ⊂ (levelSet d.factorization k).erase p :=
+    Finset.ssubset_iff_subset_ne.mpr ⟨hsub, fun h => hqnot (h ▸ hqmem)⟩
+  have h1 : c n k < ((levelSet d.factorization k).erase p).card := Finset.card_lt_card hss
+  have h2 : ((levelSet d.factorization k).erase p).card < c d k :=
+    Finset.card_erase_lt_of_mem hpmem
+  omega
+
+/-- **The bridge lemma (plateau argument).** Every HCN in the level box divides the
+swapped number, stated by levels. If a gain-box HCN exceeds `n` at a prime `p`, then
+all levels between the two exponents are selected and have boundary prime `p`, so the
+swap adds enough copies of `p`. -/
 theorem swapNumber_gain_level_domination {n : ℕ} (hn : IsHCN n)
     (D : LevelSwapData n) :
     ∀ d : ℕ, LevelBoxCondition n D.S d →
       ∀ k : ℕ, 1 ≤ k → c d k ≤ c (swapNumber D) k := by
-  sorry
+  intro d hd k _
+  have hd0 : d ≠ 0 := hd.1.1.ne'
+  have hm0 : swapNumber D ≠ 0 := (swapNumber_pos hn D).ne'
+  refine levelCount_mono_of_dvd hd0 hm0 ?_ k
+  refine (Nat.factorization_le_iff_dvd hd0 hm0).1 (Finsupp.le_def.mpr fun p => ?_)
+  by_cases hpP : p = D.P
+  · rw [hpP, levelBox_factorization_P hn D hd]
+    exact Nat.zero_le _
+  · by_cases hp : Nat.Prime p
+    · have hcard := Finset.card_le_card (levelBox_plateau hn D hd hp)
+      rw [Nat.card_Ioc] at hcard
+      rw [swapNumber_factorization_apply hn D p, if_neg hpP]
+      unfold addedAt
+      omega
+    · rw [Nat.factorization_eq_zero_of_not_prime d hp]
+      exact Nat.zero_le _
 
 /-- Exact formal data for a level swap.
 
     `m_shape`, `gain_level_domination`, and `loss_complete` are fields of the
     witness. The constructor derives `m_shape` and `loss_complete` from the
-    raw swap data; `gain_level_domination` is the remaining named bridge lemma.
+    raw swap data, and `gain_level_domination` from the bridge lemma above.
     None of these fields is an axiom. -/
 structure LevelSwapCertificate (n : ℕ) where
   P : ℕ
@@ -635,8 +744,7 @@ structure LevelSwapCertificate (n : ℕ) where
     ∀ d : ℕ, d ∣ n → IsHCN d → ¬ d ∣ m → P ∣ d
 
 /-- Construct the proof-carrying certificate from the raw swap parameters.
-The only unfinished part of this constructor is the separately named
-`swapNumber_gain_level_domination` plateau lemma. -/
+Every field is proved. -/
 noncomputable def buildLevelSwapCertificate {n : ℕ}
     (hn : IsHCN n) (D : LevelSwapData n) : LevelSwapCertificate n := by
   refine
@@ -795,8 +903,8 @@ def UniformLevelBoxConjecture : Prop :=
         (gainDivisors (buildLevelSwapCertificate hrecord.1 D)).card
 
 /-- The genuinely conjectural statement: the uniform level-box conjecture.
-It is formulated on raw swap data, not proof-carrying witnesses. Its only
-unproved arithmetic input is the separately named bridge lemma above. -/
+It is formulated on raw swap data, not proof-carrying witnesses. Every
+arithmetic input is proved above: this is the file's only `sorry`. -/
 theorem uniform_level_box_conjecture : UniformLevelBoxConjecture := by
   sorry
 

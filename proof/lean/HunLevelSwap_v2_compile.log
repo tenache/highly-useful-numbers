@@ -1,4 +1,4 @@
-Hunlean/HunV2.lean:116:8: warning: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead
+Hunlean/HunV2.lean:121:8: warning: `Finsupp.add_apply` has been deprecated: Use `add_apply` instead
 
 Note: The updated constant has a different type:
   ∀ {F : Type u_1} {α : outParam (Type u_2)} {β : outParam (α → Type u_3)} {inst : DFunLike F α β}
@@ -7,54 +7,54 @@ instead of
   ∀ {ι : Type u_1} {M : Type u_3} [inst : AddZeroClass M] (g₁ g₂ : ι →₀ M) (a : ι), (g₁ + g₂) a = g₁ a + g₂ a
 
 Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
-Hunlean/HunV2.lean:119:47: warning: This simp argument is unused:
+Hunlean/HunV2.lean:124:47: warning: This simp argument is unused:
   hpq.ne'
 
 Hint: Omit it from the simp argument list.
   [apply] simp only [Finsupp.single_apply, hpq.ne, ↓reduceIte]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Hunlean/HunV2.lean:123:39: warning: This simp argument is unused:
+Hunlean/HunV2.lean:128:39: warning: This simp argument is unused:
   hpq.ne
 
 Hint: Omit it from the simp argument list.
   [apply] simp only [Finsupp.single_apply, hpq.ne', ↓reduceIte]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Hunlean/HunV2.lean:128:49: warning: This simp argument is unused:
+Hunlean/HunV2.lean:133:49: warning: This simp argument is unused:
   hrq.symm
 
 Hint: Omit it from the simp argument list.
   [apply] simp only [Finsupp.single_apply, hrq, hrp, hrp.symm, ↓reduceIte]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Hunlean/HunV2.lean:128:59: warning: This simp argument is unused:
+Hunlean/HunV2.lean:133:59: warning: This simp argument is unused:
   hrp.symm
 
 Hint: Omit it from the simp argument list.
   [apply] simp only [Finsupp.single_apply, hrq, hrp, hrq.symm, ↓reduceIte]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Hunlean/HunV2.lean:221:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+Hunlean/HunV2.lean:226:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
 If you'd rather continue using `push_neg` in your project, you can implement it as follows:
 ```
 open Lean.Parser.Tactic in
 macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
   `(tactic| push $cfg:optConfig Not $[$loc]?)
 ```
-Hunlean/HunV2.lean:302:15: warning: Variable name `hn` is not explicitly referenced.
+Hunlean/HunV2.lean:307:15: warning: Variable name `hn` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hn
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-Hunlean/HunV2.lean:302:30: warning: Variable name `hm` is not explicitly referenced.
+Hunlean/HunV2.lean:307:30: warning: Variable name `hm` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hm
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-Hunlean/HunV2.lean:427:36: warning: `Finsupp.finsetSum_apply` has been deprecated: Use `sum_apply` instead
+Hunlean/HunV2.lean:432:36: warning: `Finsupp.finsetSum_apply` has been deprecated: Use `sum_apply` instead
 
 Note: The updated constant has a different type:
   ∀ {F : Type u_8} {α : Type u_9} {ι : Type u_10} {β : α → Type u_11} [inst : DFunLike F α β]
@@ -65,41 +65,50 @@ instead of
     (∑ i ∈ S, f i) a = ∑ i ∈ S, (f i) a
 
 Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.finsetSum_apply` to `sum_apply x`).
-Hunlean/HunV2.lean:466:30: warning: This simp argument is unused:
+Hunlean/HunV2.lean:471:30: warning: This simp argument is unused:
   Finsupp.single_apply
 
 Hint: Omit it from the simp argument list.
   [apply] simp [addedProfile_apply, h, Ne.symm h]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Hunlean/HunV2.lean:466:55: warning: This simp argument is unused:
+Hunlean/HunV2.lean:471:55: warning: This simp argument is unused:
   Ne.symm h
 
 Hint: Omit it from the simp argument list.
   [apply] simp [addedProfile_apply, Finsupp.single_apply, h]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Hunlean/HunV2.lean:503:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+Hunlean/HunV2.lean:508:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-Hunlean/HunV2.lean:585:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+Hunlean/HunV2.lean:590:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-Hunlean/HunV2.lean:585:33: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+Hunlean/HunV2.lean:590:33: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-Hunlean/HunV2.lean:596:8: warning: declaration uses `sorry`
-Hunlean/HunV2.lean:792:13: warning: Variable name `hlarge` is not explicitly referenced.
+Hunlean/HunV2.lean:596:24: warning: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Hunlean/HunV2.lean:705:49: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Hunlean/HunV2.lean:900:13: warning: Variable name `hlarge` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hlarge
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-Hunlean/HunV2.lean:800:8: warning: declaration uses `sorry`
-Hunlean/HunV2.lean:834:22: warning: Variable name `hlarge` is not explicitly referenced.
+Hunlean/HunV2.lean:908:8: warning: declaration uses `sorry`
+Hunlean/HunV2.lean:942:22: warning: Variable name `hlarge` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hlarge
