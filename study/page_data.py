@@ -5,13 +5,13 @@ src=open('study/predict.py').read();ns={}
 exec(src[:src.index("def loc(D)")],ns);state,P=ns['state'],ns['P']
 R=[tuple(int(r[k]) for k in('digits','closest_to_record','exact')) for r in csv.DictReader(open('data/run1/digits.csv'))][:-1]
 top=R[-1][0]
-# nearest miss in log-spaced bins; single sizes below ~40 digits
+# nearest miss in log-spaced bins (a HUN goes before a mere tie); single sizes below ~40 digits
 ed=[1];r=1.028
 while ed[-1]<=top:ed.append(max(ed[-1]+1,int(ed[-1]*r)))
-S=[]
+S=[];UD={int(l.split(' ')[0]) for l in open('data/run1/hnn.txt') if l.split(' ')[4]=='1'}
 for a,b in zip(ed,ed[1:]):
     x=[q for q in R if a<=q[0]<b]
-    if x:m=min(x,key=lambda q:q[1]);S.append([m[0],m[1],m[2]])
+    if x:m=min(x,key=lambda q:(q[1],q[0] not in UD));S.append([m[0],m[1],m[2]])
 U=[int(l.split(' ')[0]) for l in open('data/run1/hnn.txt') if l.split(' ')[4]=='1']
 xs=np.geomspace(92,2.9e6,520);W=[]
 for x in xs:

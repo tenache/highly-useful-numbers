@@ -51,7 +51,7 @@ def main(minutes,outdir,workers):
     t0=time.time();os.makedirs(outdir,exist_ok=True);KEEP=6000;BATCH=40
     ref=[int(l.split()[1]) for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'reference','b002182.txt')) if l.strip()]
     S=1;i=0;H=[1];W=60;E=np.zeros((1,W),np.int8);V=np.zeros(W,np.int8);dropped=0;nh=1;guess=.7
-    arch=[];nback=0;rec=1;X=2;stats={};nr=1;nu=1;last=0
+    arch=[];nback=0;rec=1;X=2;stats={1:[1,0,0,1]};nr=1;nu=1;last=0
     out=open(os.path.join(outdir,'hnn.txt'),'w');out.write("1 0.000000 1 0 1 \n")
     def restore(low):
         # bring back every archived HCN with an exponent above `low`
