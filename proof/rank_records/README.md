@@ -1,0 +1,36 @@
+# Highly composite numbers that are records of ordered factorizations
+
+`H(n)` = number of ordered factorizations of `n` (OEIS A074206). A *rank record* has a larger `H`
+than every smaller positive number.
+
+**Theorem.** The numbers that are both highly composite and rank records are exactly
+1, 4, 6, 12, 24, 36, 48, 120, 240, 360, 720. With "highly nested" (A181806) as well:
+1, 4, 12, 24, 48, 120, 240, 360, 720.
+
+## Paper proof (scripts here)
+1. Lemma A: `H(pm) ≥ 2H(m)` for `m > 1`. Lemma B: `H(qm) ≤ (2Ω(m)+1)H(m)` for a prime `q ∤ m`.
+2. Swap test: largest prime `q` once, and `2Ω(n)-1 < 2^s < q`: then `2^s n/q < n` has larger `H`.
+3. Divisor swaps (Ramanujan's shape theorem, Bertrand) show the test applies to every highly
+   composite number with largest prime `q > 509`:
+   `crude_bound.py` (q > 50461; Rosser-Schoenfeld above 10^6), `omega_bound.py` (q > 3137),
+   `omega_bound2.py` (q > 1733), `omega_bound3.py` (q > 1021), `omega_bound6.py` (q > 509, joint swaps).
+4. A highly composite number with `q ≤ 509` has at most 256 digits, so it is in OEIS b002182;
+   the swap test leaves 1445 (`hcn_left_after_first_test.txt`), `small.py` (exact `H`) leaves 18
+   numbers up to 50400, and a sieve up to 10^7 settles them.
+
+Two adversarial reviews (2026-12-25): holds.
+
+## Lean (`hunlean/Hunlean/RankRecords.lean`), no `sorry`, standard axioms only
+Proved: Lemma A, Lemma B, the swap test; the general swap lemma for highly composite numbers
+(`hcn_swap_exponents`) and its cases `hcn_newprime_bound`, `hcn_lower_bound`, `hcn_threshold`;
+`H` computed by a table proved equal to `H`; the eleven numbers are highly composite and rank
+records (kernel computation, `decide +kernel`, no `native_decide`).
+
+`classification`: the theorem, from two hypotheses that the scripts establish:
+- `BigCase` (step 3): largest prime `q > 509` ⇒ `q` appears once and some `2^s` lies in `(2Ω(n/q)+1, q)`.
+- `SmallCase` (step 4): a highly composite rank record with all primes ≤ 509 is one of the eleven.
+
+To finish: `BigCase` as a verified checker (a Lean function implementing the bounds, proved sound
+with the swap lemmas, run by the kernel on every prime from 509 up to where an analytic bound takes
+over; Chebyshev's `primorial ≤ 4^n` in Mathlib should replace Rosser-Schoenfeld). `SmallCase` needs
+certified highly composite numbers up to 256 digits, or a sharper bound that leaves only small ones.

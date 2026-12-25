@@ -1,0 +1,20 @@
+range of q: 13 to 300
+fails at: [229, 233, 239, 241, 251] largest 251
+max digits for q in range: 146
+307 Omega_max 99 worst pattern (12, 8, 4, 4, 3, 2) patterns 92
+range of q: 300 to 509
+fails at: [487, 491, 499, 503, 509] largest 509
+max digits for q in range: 256
+521 Omega_max 146 worst pattern (14, 8, 5, 4, 3, 3) patterns 121
+range of q: 509 to 700
+fails at: [509] largest 509
+max digits for q in range: 336
+701 Omega_max 176 worst pattern (16, 8, 5, 4, 3, 3) patterns 117
+range of q: 700 to 850
+fails at: [] largest None
+max digits for q in range: 403
+1009 Omega_max 226 worst pattern (15, 10, 5, 5, 3, 3) patterns 138
+1019 Omega_max 228 worst pattern (15, 10, 5, 5, 3, 3) patterns 138
+range of q: 850 to 1031
+fails at: [] largest None
+max digits for q in range: 486
