@@ -130,8 +130,9 @@ that is a computation, not a theorem, since the list of highly useful numbers is
   recursively highly composite are the eleven and 2, and the largest is 720, as he suggested.
 - M. Vandermast, OEIS A181806 (2010): the highly nested numbers.
 - M. Deléglise, M. O. Hernane and J.-L. Nicolas, *Grandes valeurs et nombres champions de la
-  fonction arithmétique de Kalmár*, J. Number Theory 128 (2008), 1676–1716, Théorème 5, implies
-  that there are only finitely many.
+  fonction arithmétique de Kalmár*, J. Number Theory 128 (2008), 1676–1716, call rank records
+  K-champions and list the first 40. Their Théorème 5 implies that only finitely many are highly
+  composite (they don't state it).
 - Ramanujan's shape of highly composite numbers, in Lean by Tyler Wildberger and Anugya Sood.
 
 ## Files
