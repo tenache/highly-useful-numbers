@@ -1,0 +1,5 @@
+range of q: 17 to 120 | fails: [97, 101, 103, 107, 109, 113] | largest fail: 113
+max digits for q <= 113 : 65
+range of q: 120 to 250 | fails: [] | largest fail: None
+range of q: 250 to 400 | fails: [] | largest fail: None
+range of q: 400 to 520 | fails: [] | largest fail: None

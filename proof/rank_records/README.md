@@ -30,6 +30,18 @@ records (kernel computation, `decide +kernel`, no `native_decide`).
 - `BigCase` (step 3): largest prime `q > 509` ⇒ `q` appears once and some `2^s` lies in `(2Ω(n/q)+1, q)`.
 - `SmallCase` (step 4): a highly composite rank record with all primes ≤ 509 is one of the eleven.
 
+## Overnight improvement (2026-12-25, not yet reviewed)
+A stronger swap removes the `t` largest primes at once (Lemma B applied `t` times):
+`H(n) ≤ ∏_{j=1..t} (2(Ω(n)-j)+1) · H(n/Q)`, so `2^s n/Q` wins when that product `< 2^s < Q`.
+- `omega_bound7.py`: with the joint bounds, this rules out every highly composite number with
+  largest prime above **113** (was 509). Those with largest prime ≤ 113 have at most **65 digits**.
+- `count_patterns.py`, `check_patterns.py`: below 113 the swap bounds allow only **20,342** exponent
+  patterns. Rank swaps rule out all but 19 numbers, all ≤ 907,200 (settled by the sieve).
+  11,252 of the patterns need the exact-`H` swap; the rest fall to the multi-prime test.
+
+So `SmallCase` becomes a finite check of 20,342 patterns, with no certified list of highly
+composite numbers needed: the patterns come from the swap lemmas already in Lean.
+
 To finish: `BigCase` as a verified checker (a Lean function implementing the bounds, proved sound
 with the swap lemmas, run by the kernel on every prime from 509 up to where an analytic bound takes
 over; Chebyshev's `primorial ≤ 4^n` in Mathlib should replace Rosser-Schoenfeld). `SmallCase` needs
