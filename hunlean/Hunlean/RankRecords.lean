@@ -180,6 +180,70 @@ theorem not_rankRecord_of_swap {q m s : ℕ} (hq : q.Prime) (hqm : ¬ q ∣ m) (
   have := h (2 ^ s * m) (by positivity) hlt
   omega
 
+theorem Ω_prime {q : ℕ} (hq : q.Prime) : Ω q = 1 := by
+  simp [Ω, Nat.primeFactorsList_prime hq]
+
+theorem Ω_list_prod_mul {m : ℕ} (hm : m ≠ 0) :
+    ∀ L : List ℕ, (∀ q ∈ L, q.Prime) → Ω (L.prod * m) = L.length + Ω m
+  | [], _ => by simp
+  | q :: L, hL => by
+    have hq : q.Prime := hL q (by simp)
+    have hL' : ∀ r ∈ L, r.Prime := fun r hr => hL r (by simp [hr])
+    have hP : L.prod * m ≠ 0 := by
+      exact mul_ne_zero (List.prod_pos (fun r hr => (hL' r hr).pos)).ne' hm
+    rw [List.prod_cons, mul_assoc, Ω_mul hq.ne_zero hP, Ω_prime hq, Ω_list_prod_mul hm L hL',
+      List.length_cons]
+    ring
+
+/-- Lemma B applied `t` times: adding `t` distinct new primes multiplies `H` by at most
+`∏_{j < t} (2 (Ω(m) + j) + 1)`. -/
+theorem lemmaB_list {m : ℕ} (hm : 0 < m) :
+    ∀ L : List ℕ, (∀ q ∈ L, q.Prime) → L.Nodup → (∀ q ∈ L, ¬ q ∣ m) →
+      H (L.prod * m) ≤ (∏ j ∈ Finset.range L.length, (2 * (Ω m + j) + 1)) * H m
+  | [], _, _, _ => by simp
+  | q :: L, hL, hnd, hdiv => by
+    have hq : q.Prime := hL q (by simp)
+    have hL' : ∀ r ∈ L, r.Prime := fun r hr => hL r (by simp [hr])
+    have hqL : q ∉ L := (List.nodup_cons.mp hnd).1
+    have hnd' : L.Nodup := (List.nodup_cons.mp hnd).2
+    have hdiv' : ∀ r ∈ L, ¬ r ∣ m := fun r hr => hdiv r (by simp [hr])
+    have hqm : ¬ q ∣ m := hdiv q (by simp)
+    have hP0 : 0 < L.prod * m := by
+      exact Nat.mul_pos (List.prod_pos (fun r hr => (hL' r hr).pos)) hm
+    have hqP : ¬ q ∣ L.prod * m := by
+      intro h
+      rcases (Nat.Prime.dvd_mul hq).mp h with h1 | h1
+      · obtain ⟨r, hr, hqr⟩ := (Prime.dvd_prod_iff hq.prime).mp h1
+        have := (Nat.prime_dvd_prime_iff_eq hq (hL' r hr)).mp hqr
+        exact hqL (this ▸ hr)
+      · exact hqm h1
+    have hB := lemmaB hq (L.prod * m) hP0 hqP
+    have ih := lemmaB_list hm L hL' hnd' hdiv'
+    rw [Ω_list_prod_mul hm.ne' L hL'] at hB
+    rw [List.prod_cons, mul_assoc, List.length_cons, Finset.prod_range_succ]
+    calc H (q * (L.prod * m)) ≤ (2 * (L.length + Ω m) + 1) * H (L.prod * m) := hB
+      _ ≤ (2 * (L.length + Ω m) + 1) *
+          ((∏ j ∈ Finset.range L.length, (2 * (Ω m + j) + 1)) * H m) :=
+          Nat.mul_le_mul_left _ ih
+      _ = (∏ j ∈ Finset.range L.length, (2 * (Ω m + j) + 1)) * (2 * (Ω m + L.length) + 1) *
+          H m := by ring
+
+/-- The multi-prime swap test: remove distinct primes `L` (none dividing `m`) and put in `2^s`
+with `∏_{j<t} (2(Ω m + j)+1) < 2^s < ∏ L`. Then `n = ∏L · m` is not a rank record. -/
+theorem not_rankRecord_of_multiswap {m s : ℕ} (hm : 1 < m) (L : List ℕ)
+    (hL : ∀ q ∈ L, q.Prime) (hnd : L.Nodup) (hdiv : ∀ q ∈ L, ¬ q ∣ m)
+    (hs1 : 2 ^ s < L.prod) (hs2 : ∏ j ∈ Finset.range L.length, (2 * (Ω m + j) + 1) < 2 ^ s) :
+    ¬ IsRankRecord (L.prod * m) := by
+  intro h
+  have hlt : 2 ^ s * m < L.prod * m := Nat.mul_lt_mul_of_pos_right hs1 (by omega)
+  have hB := lemmaB_list (by omega : 0 < m) L hL hnd hdiv
+  have hA := lemmaA_pow hm s
+  have hH := H_pos (show 0 < m by omega)
+  have := h (2 ^ s * m) (by positivity) hlt
+  have : (∏ j ∈ Finset.range L.length, (2 * (Ω m + j) + 1)) * H m < 2 ^ s * H m :=
+    Nat.mul_lt_mul_of_pos_right hs2 hH
+  omega
+
 /-! ## Swaps inside a highly composite number -/
 
 open HUN in

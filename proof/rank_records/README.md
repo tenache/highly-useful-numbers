@@ -21,7 +21,7 @@ than every smaller positive number.
 Two adversarial reviews (2026-12-25): holds.
 
 ## Lean (`hunlean/Hunlean/RankRecords.lean`), no `sorry`, standard axioms only
-Proved: Lemma A, Lemma B, the swap test; the general swap lemma for highly composite numbers
+Proved: Lemma A, Lemma B, the swap test and the multi-prime swap test (`not_rankRecord_of_multiswap`); the general swap lemma for highly composite numbers
 (`hcn_swap_exponents`) and its cases `hcn_newprime_bound`, `hcn_lower_bound`, `hcn_threshold`;
 `H` computed by a table proved equal to `H`; the eleven numbers are highly composite and rank
 records (kernel computation, `decide +kernel`, no `native_decide`).
