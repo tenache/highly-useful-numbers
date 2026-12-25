@@ -115,17 +115,22 @@ since only divisors count:
   already divide 48. 360 drops out: seven divide it, against eight for 240.
 - Each number of round 1 divides the next, so every later round is the same below 720.
 
-The eleven numbers that are on this list are 1, 4, 12, 24, 48, 240, 720 (6 and 36 are not
-highly nested; 120 and 360 drop out in round 1). Each of these seven is a rank record, and highly composite. ∎
+So the eleven numbers that are on the list in every round are 1, 4, 12, 24, 48, 240, 720 (6 and 36
+are not highly nested; 120 and 360 drop out in round 1). ∎
 
 This does not depend on knowing every highly useful number (we know 107, up to 961 digits). The
 full rounds above 720 do. With the 107 we know, they settle at 92 numbers, each dividing the next;
 that is a computation, not a theorem, since the list of highly useful numbers is not known to be complete.
 
 ## Credits
-- J. Fink, *Recursively divisible numbers*, arXiv:1912.07979v1, Question 9, asked for the
+- T. Fink, *Recursively divisible numbers*, arXiv:1912.07979v1 (2019), Question 9, asked for the
   largest number that is both highly composite and recursively highly composite, and suggested 720.
-- M. Deléglise, M. O. Hernane and J.-L. Nicolas, J. Number Theory 128 (2008), Théorème 5, implies
+  Fink's recursive divisor count is `2H(n)` for `n > 1` but 1 at `n = 1`, so his recursively
+  highly composite numbers are the rank records and 2. So the numbers that are highly composite and
+  recursively highly composite are the eleven and 2, and the largest is 720, as he suggested.
+- M. Vandermast, OEIS A181806 (2010): the highly nested numbers.
+- M. Deléglise, M. O. Hernane and J.-L. Nicolas, *Grandes valeurs et nombres champions de la
+  fonction arithmétique de Kalmár*, J. Number Theory 128 (2008), 1676–1716, Théorème 5, implies
   that there are only finitely many.
 - Ramanujan's shape of highly composite numbers, in Lean by Tyler Wildberger and Anugya Sood.
 
