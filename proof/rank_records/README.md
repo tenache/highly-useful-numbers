@@ -36,10 +36,17 @@ A stronger swap removes the `t` largest primes at once (Lemma B applied `t` time
 - `omega_bound7.py`: with the joint bounds, this rules out every highly composite number with
   largest prime above **113** (was 509). Those with largest prime ≤ 113 have at most **65 digits**.
 - `count_patterns.py`, `check_patterns.py`: below 113 the swap bounds allow only **20,342** exponent
-  patterns. Rank swaps rule out all but 19 numbers, all ≤ 907,200 (settled by the sieve).
+  patterns. Rank swaps rule out all but 19 numbers, all ≤ 907,200. A sieve settles them: none is
+  both highly composite and a rank record (30240 and 60480 *are* rank records, but 27720 and 55440
+  have as many divisors or more and are smaller, so they are not highly composite).
+  Largest prime 2 (1, 2, 4) by hand: H(2) = H(1). The patterns fix the largest prime's exponent at 1,
+  from Ramanujan's theorem (only 4 and 36 have it squared), taken as given.
   11,252 of the patterns need the exact-`H` swap; the rest fall to the multi-prime test.
 
-So `SmallCase` becomes a finite check of 20,342 patterns, with no certified list of highly
+Reviewed adversarially on 2026-12-25 (holds; the b-file's 10,000 numbers all fit the bounds).
+The Lean hypotheses still split at 509: to use this step, `BigCase` should move down to 113 (the
+multi-prime test, `not_rankRecord_of_multiswap`, is already proved), and then `SmallCase` becomes a
+finite check of 20,342 patterns, with no certified list of highly
 composite numbers needed: the patterns come from the swap lemmas already in Lean.
 
 To finish: `BigCase` as a verified checker (a Lean function implementing the bounds, proved sound
