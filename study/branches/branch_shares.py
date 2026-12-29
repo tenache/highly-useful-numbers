@@ -3,7 +3,8 @@
 A branch is a node of the circle: a path from the centre, read as a prime factorization
 (ring k = k prime factors, counted with repeats). A number is in the branch of m when m's path
 is the start of its own. For each ring, hun_share is out of all 106 HUN other than 1, and
-share_of_remaining is out of the HUN whose path reaches that ring (those that ended earlier are left out). For comparison, the same share among
+share_of_remaining is out of the HUN whose path reaches that ring (those that ended earlier are left out).
+branch_digits is log10 of the branch's own number, and hun_bigger how many of the 106 HUN are bigger than it. For comparison, the same share among
 the highly composite numbers (HCN) up to 2,000 digits, the range where the HUN list is complete.
 
 Writes branch_shares.csv (every ring) and branch_shares.md (rings 1-40).
@@ -46,10 +47,12 @@ with np.errstate(over='ignore'):
         h = Counter(hk); first = {}
         for i in hi:
             if omega[i] >= k: first.setdefault(int(H[i]), i)
+        hdg = dg[hiset]                                    # sizes (log10) of the 106 HUN
         reach = len(hk)                                    # HUN whose path reaches ring k
         for b_, c_ in sorted(h.items(), key=lambda t: -t[1]):
-            i = first[b_]; ends = sum(1 for t in hi if omega[t] == k and int(H[t]) == b_)
+            i = first[b_]; lm = float(np.dot(prefix(M[i], k), np.log10(P[:len(prefix(M[i], k))]))); ends = sum(1 for t in hi if omega[t] == k and int(H[t]) == b_)
             rows.append(dict(ring=k, branch=name(prefix(M[i], k)), hun=c_, hun_share=round(100 * c_ / 106, 1), share_of_remaining=round(100 * c_ / reach, 1), hun_ending_here=ends,
+                             branch_digits=round(lm + 1e-9, 2), hun_bigger=int((hdg > lm + 1e-9).sum()),
                              hcn_to_2000_digits=hc[b_], hcn_share=round(100 * hc[b_] / n, 2), hun_per_100_hcn=round(100 * c_ / hc[b_], 2)))
 with open(os.path.join(HERE, 'branch_shares.csv'), 'w', newline='', encoding='utf-8-sig') as f:  # BOM, so Excel reads it as UTF-8
     w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
