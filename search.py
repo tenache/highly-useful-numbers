@@ -3,7 +3,7 @@ import numpy as np
 from math import log,log10,floor,prod
 from multiprocessing import Pool
 if hasattr(sys,'set_int_max_str_digits'):sys.set_int_max_str_digits(0)
-N=120000
+N=int(os.environ.get('HUN_PRIMES',120000))  # primes below N; 120000 covers about 52,000 digits
 sv=np.ones(N,bool);sv[:2]=False
 for q in range(2,int(N**.5)+1):
     if sv[q]:sv[q*q::q]=False

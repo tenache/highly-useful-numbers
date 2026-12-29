@@ -1,0 +1,35 @@
+# round 1 (21:40): a check inside the exact range (any open record there would be a false alarm), 2 map picks, 1 random control
+45500 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+52518 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+81880 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+64291 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+# round 2 (21:45): cheap sweep 5,200-46,000 digits, where the exact search gives bounds. Q4: at what size do the squares take over? Map picks, plus controls marked
+7202 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+9103 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+10512 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+12645 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+20315 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+21036 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+23735 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+28209 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+36766 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+# round 3 (23:15): inside the exact search's deepest dip since 4,900 digits (22,900-23,600), and its sides. Q7: which levels go quiet in a dip?
+22979 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+23537 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+21127 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+19425 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+25500 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+# round 4: the burst-spacing guess (next burst at about 95,000-125,000 digits). The map's two quietest spots there, and a random control in the window
+104265 --zone 0.0015 --full 0.03 --back 0.6 --stride 40
+# round 4 again (23:50), 14 workers: at 100,000 digits each worker needs about 2.2 GB, and 20 of them ran the machine out of memory
+104265 --zone 0.0015 --full 0.03 --back 0.6 --stride 40 --workers 14
+# round 5 (01:20): right after the first HCN with 3^16 (48,600 digits; 2^25 has been the top power of 2 since 27,202). Q9: does a new power of 3 alone open a burst?
+48650 --zone 0.0015 --full 0.05 --back 0.6 --stride 25 --workers 16
+# round 5b (02:20): the fewest-levels-behind stretch 50,200-51,800 (fronts scan), 10 workers beside a 10-worker rescan
+50700 --zone 0.0015 --full 0.05 --back 0.6 --stride 25 --workers 10
+51400 --zone 0.0015 --full 0.05 --back 0.6 --stride 25 --workers 10
+# 03:12: while the rescan finishes, a map spot just past 52,518 (records there hold 2^25 and 3^16)
+53579 --zone 0.0015 --full 0.05 --back 0.6 --stride 25 --workers 10
+# round 6 (03:28), stream A (runner): quietest spots of the ahead-count score past 46,000
+# 04:25: the far scan's deepest dip so far (score 6,984), 10 workers beside the rest of the far scan
+65801 --zone 0.0015 --full 0.05 --back 0.6 --stride 25 --workers 10

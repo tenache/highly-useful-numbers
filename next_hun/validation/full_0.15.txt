@@ -1,0 +1,8 @@
+full 0.15 back 0.6 stride 25: records tested 1483
+ exact gain < 0 (HUN): 12 ; probe estimate < 0 among them: 12
+ false candidates (estimate < 0, exact >= 0): 1  within 2 sd of 0 but exact >= 0: 7
+ certain rule-outs (exact part >= 0) that are really HUN: 0
+ estimate - exact: median -10.0, mean -58.8; |error| <= 2 sd in 88% of records
+  300-1000: median error -14.5, median |error|/exact 0.09, median sd 172.3
+  1000-3000: median error -18.5, median |error|/exact 0.03, median sd 197.5
+  3000-5200: median error 0.0, median |error|/exact 0.01, median sd 348.1

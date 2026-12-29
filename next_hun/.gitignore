@@ -1,0 +1,5 @@
+# Large scan outputs (20-250 MB each): rebuilt by fronts.py and ahead.py, kept on this computer only
+fronts_*.npz
+ahead_scores.npz
+*.out
+runner.err

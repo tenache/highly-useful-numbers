@@ -1,0 +1,30 @@
+45500 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+52518 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+81880 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+64291 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+7202 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+9103 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+10512 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+12645 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+20315 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+21036 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+23735 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+28209 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+36766 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+22979 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+23537 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+21127 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+19425 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+25500 --zone 0.0015 --full 0.05 --back 0.6 --stride 25
+104265 --zone 0.0015 --full 0.03 --back 0.6 --stride 40
+104265 --zone 0.0015 --full 0.03 --back 0.6 --stride 40 --workers 14
+102492 --zone 0.0015 --full 0.03 --back 0.6 --stride 40 --workers 14
+48650 --zone 0.0015 --full 0.05 --back 0.6 --stride 25 --workers 16
+48900 --zone 0.0015 --full 0.05 --back 0.6 --stride 25 --workers 16
+50700 --zone 0.0015 --full 0.05 --back 0.6 --stride 25 --workers 10
+51400 --zone 0.0015 --full 0.05 --back 0.6 --stride 25 --workers 10
+53712 --zone 0.0015 --full 0.05 --back 0.6 --stride 25 --workers 10
+54579 --zone 0.0015 --full 0.05 --back 0.6 --stride 25 --workers 10
+56636 --zone 0.0015 --full 0.05 --back 0.6 --stride 25 --workers 10
+53579 --zone 0.0015 --full 0.05 --back 0.6 --stride 25 --workers 10
+65801 --zone 0.0015 --full 0.05 --back 0.6 --stride 25 --workers 10
