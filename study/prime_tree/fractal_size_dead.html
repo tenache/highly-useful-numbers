@@ -64,10 +64,10 @@ That picture depends only on <i>p</i>, so <b>every wedge labelled <i>p</i> carri
 <p class="lead">A number is <b>highly composite</b> if it has more divisors than every smaller number (1, 2, 4, 6, 12, 24, 36, 48, 60, 120, …).
 A number is <b>highly nested</b> if it is divisible by more highly composite numbers than every smaller number is (1, 2, 4, 12, 24, 48, 120, …, 15120, 30240, 60480, 151200, …). <b>Highly useful</b> means both at once (1, 2, 4, 12, 24, 48, 120, …).
 Highly composite numbers use the primes in order, each no more often than the one before, so they all hug the 2 → 3 spiral; here each one sits at its own size, one record further out than the last.
-<b>Dark</b>: a whole branch, out to infinity, that provably holds none: navy for no highly composite, plum for no highly nested, black for neither (tick the boxes to play). <b style="color:#ff2a2a">Red outline</b>: highly nested. <b>Gold dot</b>: highly composite. Highly useful numbers have both. <b style="color:#0096d6">Blue outline</b>: the counter's number.</p>
+<b>Dark</b>: the wedge where a branch dies; from there out, all white, it provably holds none: navy for no highly composite, plum for no highly nested, black for neither (tick the boxes to play). <b style="color:#ff2a2a">Red outline</b>: highly nested. <b>Gold dot</b>: highly composite. Highly useful numbers have both. <b style="color:#0096d6">Blue outline</b>: the counter's number.</p>
 <div id="dead" style="font-size:14px;margin:6px 0 0">Mark the branches that provably hold no <label><input type="checkbox" id="dc" checked> highly composite number</label> <label style="margin-left:8px"><input type="checkbox" id="dn" checked> highly nested number</label><span style="margin-left:14px"><i style="display:inline-block;width:14px;height:10px;background:#1f4f8a;margin-right:4px"></i>no highly composite</span><span style="margin-left:10px"><i style="display:inline-block;width:14px;height:10px;background:#6b2a72;margin-right:4px"></i>no highly nested</span><span style="margin-left:10px"><i style="display:inline-block;width:14px;height:10px;background:#1b1b1b;margin-right:4px"></i>neither</span></div>
 <div id="crumbs"></div>
-<div id="counter">Counter: <select id="mode"><option value="all">every number</option><option value="hcn">highly composite only</option></select> <button id="dec">−1</button><input id="cn" type="number" min="1" max="1000000" value="1"><button id="inc">+1</button>
+<div id="counter">Counter: <label><input type="checkbox" id="mode"> highly composite only</label> <button id="dec">−1</button><input id="cn" type="number" min="1" max="1000000" value="1"><button id="inc">+1</button>
 <button id="play">▶ play</button><label>speed <input id="spd" type="range" min="1" max="20" value="4"></label>
 <button id="one">↺ back to 1</button><span id="pbadge">&nbsp;</span><label style="margin-left:10px"><input type="checkbox" id="showf" checked> show factorizations</label><label style="margin-left:10px"><input type="checkbox" id="mhn" checked> highly nested: red outline</label><label style="margin-left:10px"><input type="checkbox" id="mhc" checked> highly composite: gold dot</label></div><div id="cinfo"></div>
 <div id="fac"></div><div id="cmp"></div>
@@ -173,8 +173,8 @@ function draw(svg,base,hi,reset){
     const abs=base.concat(it.path),pk=(it.p===null?it.path:it.path.slice(0,-1)).join(','),ps=st.get(pk)||'';
     const s=it.p===null?status(abs,it.from):status(abs);
     if(it.p!==null)st.set(it.path.join(','),s);
-    if(ps&&s===ps)return;   // already covered by its parent's sector, to the edge
-    let [r0,r1,a0,a1]=geom(it);if(s){r1=Math.max(rad(LMAX)-1.2,r0+0.3);a0=it.a0;a1=it.a0+it.span}
+    if(ps&&s===ps)return;   // the branch already died further in: leave it white
+    let [r0,r1,a0,a1]=geom(it);if(s){if(it.p===null)r1=Math.max(rad(it.lr0+Math.log(it.from))-1.2,r0+0.3);a0=it.a0;a1=it.a0+it.span}
     const d=wedge(r0,r1,a0,a1);
     h+=`<path d="${d}" fill="${s?DCOL[s]:(it.p===null?REST:col(it.p))}" data-k="${k}"${s?` stroke="${DCOL[s]}" stroke-width="0.6"`:''}${it.p===null?' class="rest"':''}/>`;
     if(hi&&it.p!==null&&same(it.path,hi))sel=`<path class="sel" d="${d}"/>`;
@@ -336,7 +336,7 @@ function showPrime(){
   b.textContent=`last prime, the ${i.toLocaleString()}${suf} one: ${primes[k].toLocaleString()}`;
 }
 function curN(){const n=prod(root);return n<=1000000n?Number(n):1000000}
-function mode(){return document.getElementById('mode').value}
+function mode(){return document.getElementById('mode').checked?'hcn':'all'}
 function nextN(n,dir){
   if(mode()==='all')return n+dir;
   const L=HC.list;

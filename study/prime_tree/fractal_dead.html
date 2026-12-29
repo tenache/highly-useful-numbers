@@ -61,10 +61,10 @@ That picture depends only on <i>p</i>, so <b>every wedge labelled <i>p</i> carri
 <b>Click any wedge</b> to open its branch to the full circle on the right and compare. Scroll over a circle to zoom, drag to move. Use the counter (or the arrow keys) to step through 1, 2, 3, …: the outline shows where each number sits, and the right circle opens its branch.</p>
 <p class="lead">A number is <b>highly composite</b> if it has more divisors than every smaller number (1, 2, 4, 6, 12, 24, 36, 48, 60, 120, …).
 A number is <b>highly nested</b> if it is divisible by more highly composite numbers than every smaller number is (1, 2, 4, 12, 24, 48, 120, …, 15120, 30240, 60480, 151200, …). <b>Highly useful</b> means both at once (1, 2, 4, 12, 24, 48, 120, …).
-<b>Grey</b>: the branch can still hold one. <b>Dark</b>: the whole branch, out to infinity, provably holds none: navy for no highly composite, plum for no highly nested, black for neither (tick the boxes to play). A highly composite number uses the primes in order, each no more often than the one before, so skipping a prime or using one too often kills a branch at once; the other dead ends come from the lists. Only proven dead ends are marked. Coloured wedges are the highly useful numbers; red outlines the highly nested, gold dots the highly composite. <b style="color:#0096d6">Blue outline</b>: the counter's number.</p>
+<b>Grey</b>: the branch can still hold one. <b>Dark</b>: the wedge where a branch dies; from there out, all white, it provably holds none: navy for no highly composite, plum for no highly nested, black for neither (tick the boxes to play). A highly composite number uses the primes in order, each no more often than the one before, so skipping a prime or using one too often kills a branch at once; the other dead ends come from the lists. Only proven dead ends are marked. Coloured wedges are the highly useful numbers; red outlines the highly nested, gold dots the highly composite. <b style="color:#0096d6">Blue outline</b>: the counter's number.</p>
 <div id="dead" style="font-size:14px;margin:6px 0 0">Mark the branches that provably hold no <label><input type="checkbox" id="dc" checked> highly composite number</label> <label style="margin-left:8px"><input type="checkbox" id="dn" checked> highly nested number</label><span style="margin-left:14px"><i style="display:inline-block;width:14px;height:10px;background:#1f4f8a;margin-right:4px"></i>no highly composite</span><span style="margin-left:10px"><i style="display:inline-block;width:14px;height:10px;background:#6b2a72;margin-right:4px"></i>no highly nested</span><span style="margin-left:10px"><i style="display:inline-block;width:14px;height:10px;background:#1b1b1b;margin-right:4px"></i>neither</span></div>
 <div id="crumbs"></div>
-<div id="counter">Counter: <select id="mode"><option value="all">every number</option><option value="hcn">highly composite only</option></select> <button id="dec">−1</button><input id="cn" type="number" min="1" max="1000000" value="1"><button id="inc">+1</button>
+<div id="counter">Counter: <label><input type="checkbox" id="mode"> highly composite only</label> <button id="dec">−1</button><input id="cn" type="number" min="1" max="1000000" value="1"><button id="inc">+1</button>
 <button id="play">▶ play</button><label>speed <input id="spd" type="range" min="1" max="20" value="4"></label>
 <button id="one">↺ back to 1</button><span id="pbadge">&nbsp;</span><label style="margin-left:10px"><input type="checkbox" id="showf" checked> show factorizations</label><label style="margin-left:10px"><input type="checkbox" id="mhn" checked> highly nested: red outline</label><label style="margin-left:10px"><input type="checkbox" id="mhc" checked> highly composite: gold dot</label></div><div id="cinfo"></div>
 <div id="fac"></div><div id="cmp"></div>
@@ -170,8 +170,8 @@ function draw(svg,base,hi,reset){
     const abs=base.concat(it.path),pk=(it.p===null?it.path:it.path.slice(0,-1)).join(','),ps=st.get(pk)||'';
     const s=it.p===null?status(abs,it.from):status(abs);
     if(it.p!==null)st.set(it.path.join(','),s);
-    if(ps&&s===ps)return;   // already covered by its parent's sector, to the edge
-    let [r0,r1,a0,a1]=geom(it);if(s){r1=(D+1)*W-3;a0=it.a0;a1=it.a0+it.span}
+    if(ps&&s===ps)return;   // the branch already died further in: leave it white
+    let [r0,r1,a0,a1]=geom(it);if(s){if(it.p===null)r1=(it.ring+1)*W-3;a0=it.a0;a1=it.a0+it.span}
     const d=wedge(r0,r1,a0,a1);
     h+=`<path d="${d}" fill="${s?DCOL[s]:(it.p===null?REST:(HUbig.has(prod(abs).toString())?col(it.p):GREY))}" data-k="${k}"${s?` stroke="${DCOL[s]}" stroke-width="0.6"`:''}${it.p===null?' class="rest"':''}/>`;
     if(hi&&it.p!==null&&same(it.path,hi))sel=`<path class="sel" d="${d}"/>`;
@@ -324,7 +324,7 @@ function showPrime(){
   b.textContent=`last prime, the ${i.toLocaleString()}${suf} one: ${primes[k].toLocaleString()}`;
 }
 function curN(){const n=prod(root);return n<=1000000n?Number(n):1000000}
-function mode(){return document.getElementById('mode').value}
+function mode(){return document.getElementById('mode').checked?'hcn':'all'}
 function nextN(n,dir){
   if(mode()==='all')return n+dir;
   const L=HC.list;
