@@ -55,7 +55,7 @@ for key, top in hcn.items():
     for e in range(1, top + 1):
         if hnn.get(key, 0) >= e and hun.get(key, 0) < e: combo.append((key, e))
 print('proven branches ruled out only by the combination:', len(combo), combo[:10])
-for page in [os.path.join(HERE, f) for f in ('fractal_dead.html', 'fractal_size_dead.html')]:
+for page in [os.path.join(HERE, f) for f in ('fractal_dead.html', 'fractal_size_dead.html', 'fractal_size_binary.html')]:
   if os.path.exists(page):
     s = open(page, encoding='utf-8').read()
     s = re.sub(r'const DEAD=.*?;//DEAD', 'const DEAD=' + json.dumps(out, separators=(',', ':')) + ';//DEAD', s, flags=re.S)
