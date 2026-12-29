@@ -50,7 +50,7 @@ with np.errstate(over='ignore'):
             i = first[b_]; ends = sum(1 for t in hi if omega[t] == k and int(H[t]) == b_)
             rows.append(dict(ring=k, branch=name(prefix(M[i], k)), hun=c_, hun_share=round(100 * c_ / 106, 1), hun_ending_here=ends,
                              hcn_to_2000_digits=hc[b_], hcn_share=round(100 * hc[b_] / n, 2), hun_per_100_hcn=round(100 * c_ / hc[b_], 2)))
-with open(os.path.join(HERE, 'branch_shares.csv'), 'w', newline='', encoding='utf-8') as f:
+with open(os.path.join(HERE, 'branch_shares.csv'), 'w', newline='', encoding='utf-8-sig') as f:  # BOM, so Excel reads it as UTF-8
     w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
 L = ['# Share of the highly useful numbers in each branch, ring by ring', '',
      'Ring k holds the numbers with k prime factors (counted with repeats); a branch is a path from the centre, written as',
