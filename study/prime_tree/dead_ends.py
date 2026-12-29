@@ -25,26 +25,18 @@ a2 among the 107 known ones (all HUN up to 45,798 digits).
 """
 import json, os, re, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(HERE))
-LIMIT = 10**12
-pr = []
-x = 2
-while len(pr) < 1500:
-    if all(x % p for p in pr if p * p <= x): pr.append(x)
-    x += 1
+MAXK = 9          # proven only for nodes with at most this many 2s (see above)
 
-def add(tab, s):
-    v = 1
-    for j, e in enumerate(s):
+def add(tab, s):  # every node off the 2-spine that heads a branch holding s, keyed by its exponents below its largest prime
+    if s[0] > MAXK: return
+    for j in range(1, len(s)):
         key = ','.join(map(str, s[:j]))
-        if tab.get(key, 0) < e: tab[key] = e
-        v *= pr[j] ** e
-        if v > LIMIT: break
+        if tab.get(key, 0) < s[j]: tab[key] = s[j]
 
 M = np.load(os.path.join(REPO, 'study', 'hcn_table.npz'))['M']
 hcn = {}
 for row in M:
-    nz = row[:np.count_nonzero(row)]
-    add(hcn, [int(e) for e in nz])
+    add(hcn, [int(e) for e in row[:np.count_nonzero(row)]])
 hnn, hun = {}, {}
 for l in open(os.path.join(REPO, 'data', 'run1', 'hnn.txt')):
     f = l.split()
@@ -53,34 +45,16 @@ for l in open(os.path.join(REPO, 'data', 'run1', 'hnn.txt')):
     s = [sum(1 for c in lev if c >= i) for i in range(1, lev[0] + 1)]
     add(hnn, s)
     if f[4] == '1': add(hun, s)
-out = {'c': hcn, 'n': hnn, 'u': hun, 'limit': LIMIT}
-print({k: len(v) for k, v in out.items() if k != 'limit'}, 'max a2: HCN', hcn[''], 'HNN', hnn[''], 'HUN', hun[''])
+out = {'c': hcn, 'n': hnn, 'u': hun, 'maxk': MAXK}
+print({k: len(v) for k, v in out.items() if k != 'maxk'})
 
-# ---- check every node up to 1e9: which sets keep it alive ----
-def alive(tab, ex):          # ex = exponents of m on pr[0..j]
-    if not ex: return True
-    j = len(ex) - 1
-    key = ','.join(map(str, ex[:j]))
-    v = 1
-    for i in range(j): v *= pr[i] ** ex[i]
-    if v > LIMIT: return None
-    return key in tab and tab[key] >= ex[j]
-combo, stats = [], {}
-def walk(ex, val):           # nodes with a staircase-free prefix: enumerate all m <= 1e9 by exponent vectors
-    for j in range(len(ex) - 1, len(ex) + 1) if ex else [0]:
-        nex = ex[:] if j < len(ex) else ex + [0]
-        if j >= len(pr): return
-        nex[j] += 1; nv = val * pr[j]
-        if nv > LIMIT: continue
-        a = tuple(alive(t, nex) for t in (hcn, hnn, hun))
-        stats[a] = stats.get(a, 0) + 1
-        if a == (True, True, False): combo.append((nv, nex))
-        if a[0] or a[1]: walk(nex, nv)   # dead for both: its whole branch is dead, no need to go on
-walk([], 1)
-print('nodes up to 1e12 (only branches alive for HCN or HNN are opened):', stats)
-combo.sort()
-print(len(combo), 'alive for HCN and for HNN, dead for HUN; smallest:')
-for v, e in combo[:15]: print(' ', v, '=', ' * '.join(f'{pr[i]}^{x}' if x > 1 else str(pr[i]) for i, x in enumerate(e) if x))
+# Exact check: a node alive for HCN and for HNN but dead for HUN must head a branch holding an HCN,
+# so it is a prefix of some HCN with at most MAXK twos.  Try all of them.
+combo = []
+for key, top in hcn.items():
+    for e in range(1, top + 1):
+        if hnn.get(key, 0) >= e and hun.get(key, 0) < e: combo.append((key, e))
+print('proven branches ruled out only by the combination:', len(combo), combo[:10])
 page = os.path.join(HERE, 'fractal_dead.html')
 if os.path.exists(page):
     s = open(page, encoding='utf-8').read()
