@@ -29,14 +29,14 @@ svg text.g{fill:#555}
 body.nof #crumbs,body.nof #cinfo,body.nof #capL{visibility:hidden}
 #cn.prime{background:#fff3c4;border-color:#c99a00;font-weight:700}
 
-.mk{fill:none;stroke:#d0021b;stroke-width:3.5;vector-effect:non-scaling-stroke;pointer-events:none}
+.mk{fill:none;stroke:#00b4ff;stroke-width:3.5;vector-effect:non-scaling-stroke;pointer-events:none}
 .hc{fill:none;stroke:#111;stroke-width:1.3;vector-effect:non-scaling-stroke;pointer-events:none}
 .hn{fill:none;stroke:#1f5fbf;stroke-width:2.2;stroke-dasharray:6 3;vector-effect:non-scaling-stroke;pointer-events:none}
 .hu{fill:none;stroke:#111;stroke-width:3;vector-effect:non-scaling-stroke;pointer-events:none}
 .hud{fill:#ffc21a;stroke:#111;stroke-width:1.2;vector-effect:non-scaling-stroke;pointer-events:none}
 body.nohn .hno{display:none}
 body.nohc .hcd{display:none}
-.hno{fill:none;stroke:#111;stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none}
+.hno{fill:none;stroke:#ff2a2a;stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none}
 .hcd{fill:#ffc21a;stroke:#111;stroke-width:1.2;vector-effect:non-scaling-stroke;pointer-events:none}
 #fac{font-size:14px;margin:6px 0 0;white-space:nowrap;overflow-x:auto;height:2.1em}
 #fac .chip{display:inline-flex;align-items:center;gap:2px;border:1px solid #bbb;border-radius:8px;padding:1px 3px 1px 7px;margin-right:5px;background:#fafafa}
@@ -61,12 +61,12 @@ That picture depends only on <i>p</i>, so <b>every wedge labelled <i>p</i> carri
 <b>Click any wedge</b> to open its branch to the full circle on the right and compare. Scroll over a circle to zoom, drag to move. Use the counter (or the arrow keys) to step through 1, 2, 3, …: the outline shows where each number sits, and the right circle opens its branch.</p>
 <p class="lead">A number is <b>highly composite</b> if it has more divisors than every smaller number (1, 2, 4, 6, 12, 24, 36, 48, 60, 120, …).
 A number is <b>highly nested</b> if it is divisible by more highly composite numbers than every smaller number is (1, 2, 4, 12, 24, 48, 120, …, 15120, 30240, 60480, 151200, …). <b>Highly useful</b> means both at once (1, 2, 4, 12, 24, 48, 120, …).
-<b>Grey</b>: the branch can still hold one. <b>Black</b>: the whole branch, out to infinity, holds none, for the kind chosen in the menu. A highly composite number uses the primes in order, each no more often than the one before, so skipping a prime or using one too often kills a branch at once; the other dead ends come from the lists. Only proven dead ends are black. Coloured wedges are the highly useful numbers; black outlines the highly nested, gold dots the highly composite. <b style="color:#d0021b">Red outline</b>: the counter's number.</p>
+<b>Grey</b>: the branch can still hold one. <b>Black</b>: the whole branch, out to infinity, holds none, for the kind chosen in the menu. A highly composite number uses the primes in order, each no more often than the one before, so skipping a prime or using one too often kills a branch at once; the other dead ends come from the lists. Only proven dead ends are black. Coloured wedges are the highly useful numbers; red outlines the highly nested, gold dots the highly composite. <b style="color:#0096d6">Blue outline</b>: the counter's number.</p>
 <div id="dead" style="font-size:14px;margin:6px 0 0">Black out a branch when it holds no <select id="dmode"><option value="c">highly composite number</option><option value="n">highly nested number</option><option value="e" selected>highly composite number, or no highly nested one</option><option value="u">highly useful number</option><option value="none">(nothing: just the tree)</option></select></div>
 <div id="crumbs"></div>
 <div id="counter">Counter: <select id="mode"><option value="all">every number</option><option value="hcn">highly composite only</option></select> <button id="dec">−1</button><input id="cn" type="number" min="1" max="1000000" value="1"><button id="inc">+1</button>
 <button id="play">▶ play</button><label>speed <input id="spd" type="range" min="1" max="20" value="4"></label>
-<button id="one">↺ back to 1</button><span id="pbadge">&nbsp;</span><label style="margin-left:10px"><input type="checkbox" id="showf" checked> show factorizations</label><label style="margin-left:10px"><input type="checkbox" id="mhn" checked> highly nested: black outline</label><label style="margin-left:10px"><input type="checkbox" id="mhc" checked> highly composite: gold dot</label></div><div id="cinfo"></div>
+<button id="one">↺ back to 1</button><span id="pbadge">&nbsp;</span><label style="margin-left:10px"><input type="checkbox" id="showf" checked> show factorizations</label><label style="margin-left:10px"><input type="checkbox" id="mhn" checked> highly nested: red outline</label><label style="margin-left:10px"><input type="checkbox" id="mhc" checked> highly composite: gold dot</label></div><div id="cinfo"></div>
 <div id="fac"></div><div id="cmp"></div>
 <div id="row">
  <div class="col"><h2>The whole tree <button class="reset" data-for="L">reset zoom</button></h2><svg id="L"></svg><div class="cap" id="capL"></div></div>
@@ -354,7 +354,7 @@ window.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.ty
   if(e.key==='ArrowLeft'||e.key==='ArrowDown'){setN(nextN(curN(),-1));e.preventDefault()}});
 document.getElementById('leg').innerHTML=`<span><i style="background:${GREY}"></i>not highly useful</span>`+PAL.map((c,i)=>`<span><i style="background:${c}"></i>${primes[i]}</span>`).join('')+
   `<span><i style="background:${OTHER}"></i>${primes[PAL.length]} and up</span><span><i style="background:${REST};outline:1px solid #ccc"></i>left out (too thin)</span>`+
-  `<span><i style="background:${DCOL.dead}"></i>dead end</span><span><i style="background:none;outline:2px solid #111"></i>highly nested</span><span><i style="background:#ffc21a;border-radius:50%;outline:1px solid #111"></i>highly composite</span><span>highly useful: both</span><span><i style="background:none;outline:3px solid #d0021b"></i>counter</span>`;
+  `<span><i style="background:${DCOL.dead}"></i>dead end</span><span><i style="background:none;outline:2px solid #ff2a2a"></i>highly nested</span><span><i style="background:#ffc21a;border-radius:50%;outline:1px solid #111"></i>highly composite</span><span>highly useful: both</span><span><i style="background:none;outline:3px solid #00b4ff"></i>counter</span>`;
 if(location.hash.length>1){const h=location.hash.slice(1).split(',').map(Number);if(h.every((p,i)=>idx.has(p)&&(i===0||p>=h[i-1])))root=h}
 {const q=new URLSearchParams(location.search).get('n');if(q)root=factor(Math.max(1,Math.min(1000000,+q||1)));}
 {const q=new URLSearchParams(location.search).get('d');if(q&&document.querySelector(`#dmode option[value="${q}"]`))document.getElementById('dmode').value=q;}
