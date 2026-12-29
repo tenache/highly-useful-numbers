@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>%%TITLE%%</title>
+<style>
+html,body{margin:0;height:100%;background:#fff;font-family:system-ui,sans-serif;color:#222;overflow:hidden}
+#s{width:100vw;height:100vh;display:block;cursor:grab}
+#s:active{cursor:grabbing}
+.ed path{stroke:none}
+.w{fill:#fff}
+text{text-anchor:middle;dominant-baseline:central;fill:#222;font-weight:600}
+.root{fill:#fff}
+text{pointer-events:none}
+#panel{position:fixed;left:12px;top:10px;background:rgba(255,255,255,.92);padding:8px 12px;border-radius:8px;font-size:13px;max-width:430px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+#panel b{font-size:14px}
+#leg span{display:inline-flex;align-items:center;margin:4px 10px 0 0}
+#leg i{width:14px;height:3px;margin-right:4px;display:inline-block;border-radius:2px}
+#tip{position:fixed;pointer-events:none;background:#222;color:#fff;padding:4px 8px;border-radius:6px;font-size:13px;display:none}
+</style></head><body>
+%%SVG%%
+<div id="panel"><b>%%TITLE%%</b><br>
+%%ABOUT%%<br>
+Scroll to zoom (no limit), drag to move, hover a wedge to see its number.
+<div id="leg">%%LEGEND%%</div></div>
+<div id="tip"></div>
+<script>
+const s=document.getElementById('s'),tip=document.getElementById('tip');
+let vb=s.viewBox.baseVal, V={x:vb.x,y:vb.y,w:vb.width,h:vb.height};
+const st=document.createElement('style');document.head.appendChild(st);
+function apply(){s.setAttribute('viewBox',`${V.x} ${V.y} ${V.w} ${V.h}`);
+  const scale=Math.min(s.clientWidth/V.w,s.clientHeight/V.h);let css='';
+  for(let b=0;b<=30;b++){if(Math.pow(2,b)*scale<3.5)css+=`.b${b}{display:none}`;}st.textContent=css;}
+function pt(e){const r=s.getBoundingClientRect(),sc=Math.max(V.w/r.width,V.h/r.height);
+  return {x:V.x+(e.clientX-r.left-(r.width-V.w/sc)/2)*sc,y:V.y+(e.clientY-r.top-(r.height-V.h/sc)/2)*sc}}
+s.addEventListener('wheel',e=>{e.preventDefault();const p=pt(e),k=Math.exp(e.deltaY*0.0015);
+  V.x=p.x-(p.x-V.x)*k;V.y=p.y-(p.y-V.y)*k;V.w*=k;V.h*=k;apply();},{passive:false});
+let drag=null;
+s.addEventListener('mousedown',e=>{drag={x:e.clientX,y:e.clientY,V:{...V}}});
+window.addEventListener('mouseup',()=>drag=null);
+window.addEventListener('mousemove',e=>{if(drag){const r=s.getBoundingClientRect(),sc=Math.max(V.w/r.width,V.h/r.height);
+  V.x=drag.V.x-(e.clientX-drag.x)*sc;V.y=drag.V.y-(e.clientY-drag.y)*sc;apply();}
+  const t=e.target;if(t.dataset&&t.dataset.r){tip.textContent=t.dataset.r;tip.style.display='block';tip.style.left=e.clientX+12+'px';tip.style.top=e.clientY+12+'px';}else if(t.dataset&&t.dataset.n){let n=BigInt(t.dataset.n),f=[],m=n;for(let p=2n;p*p<=m;p++)while(m%p==0n){f.push(p);m/=p}
+  if(m>1n)f.push(m);tip.textContent=`${n.toLocaleString()} = ${f.join(' × ')}`;tip.style.display='block';
+  tip.style.left=e.clientX+12+'px';tip.style.top=e.clientY+12+'px';}else tip.style.display='none';});
+if(location.hash){const h=location.hash.slice(1).split(',').map(Number);if(h.length==3){V={x:h[0],y:h[1],w:h[2],h:h[2]}}}
+apply();
+</script></body></html>
