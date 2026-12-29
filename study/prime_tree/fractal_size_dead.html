@@ -174,7 +174,7 @@ function draw(svg,base,hi,reset){
     const s=it.p===null?status(abs,it.from):status(abs);
     if(it.p!==null)st.set(it.path.join(','),s);
     if(ps&&s===ps)return;   // the branch already died further in: leave it white
-    let [r0,r1,a0,a1]=geom(it);if(s){if(it.p===null)r1=Math.max(rad(it.lr0+Math.log(it.from))-1.2,r0+0.3);a0=it.a0;a1=it.a0+it.span}
+    let [r0,r1,a0,a1]=geom(it);if(s){r1=Math.max(Math.min(r1,rad(it.lr0+Math.log(2))-1.2),r0+0.3);a0=it.a0;a1=it.a0+it.span}   // dead: one band, as deep as a step by 2, where the branch dies
     const d=wedge(r0,r1,a0,a1);
     h+=`<path d="${d}" fill="${s?DCOL[s]:(it.p===null?REST:col(it.p))}" data-k="${k}"${s?` stroke="${DCOL[s]}" stroke-width="0.6"`:''}${it.p===null?' class="rest"':''}/>`;
     if(hi&&it.p!==null&&same(it.path,hi))sel=`<path class="sel" d="${d}"/>`;
