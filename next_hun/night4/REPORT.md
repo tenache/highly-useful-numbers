@@ -29,11 +29,12 @@ Thomas asked: build what can be built in Rust, since it is faster. Laptop until 
 | Sweep 2,000,000 | 248 | 0 | 1 (+7 unsure) | 1 | 188 s, 1.45 GB |
 | **Zone 100,000–101,800** | **103,442** | **0** | **2,423 (2.3%)** | **0** | 338 s, 0.31 GB |
 | **Zone 150,000–152,200** | **239,158** | **0** | **462 (0.19%)** | 1,420 | 2,037 s, 0.48 GB |
+| **Zone 250,000–252,800** | **224,996** | **0** | **3,061 (1.36%)** | 493 | 1,546 s, 0.40 GB |
 
 - **The full family rules out every HCN tested, up to 2,000,000 digits.**
 - In the 100,000-digit zone the active-failure share is flat: 2.0–2.9% in every 150-digit stretch (worst gain −9 to −13).
   So the large swings between night 3's single zones (0.4% at 30k, 10.1% at 40k, 8.6% at 160k) are not clustering
-  inside a zone at this scale: they vary from one size to another (2.3% at 100,000, 0.19% at 150,000).
+  inside a zone at this scale: they vary from one size to another (2.3% at 100,000, 0.19% at 150,000, 1.36% at 250,000).
 
 ### 3.2 The certificate, extended past Team B's 22,001 digits (`cert_*.tsv`, `certify.log`)
 - Exact data to 50,000 digits (`hun gen`, `hun hcount2`). To 30,000 digits (1,465,781 HCN) it equals Team B's
@@ -116,3 +117,28 @@ an unmodified control. While y is in the gap, carrying q'² is a pure jump of co
   allocation constant Team A found at a quarter of the size. The first HCN carrying q'² comes at 0.20, 0.32 and
   0.39·B (Team A: 0.30–0.52).
 - So R1b in jump form ("the chain uses every jump of cost ≤ c·B", c ≈ 0.2) holds at this size too.
+
+### 3.7 Does a highly useful number appear in a world with a prime gap? (`gapworld/`, `gapworld.sh`)
+Three worlds, each with every HCN to 13,500 digits and exact h: the real one, gap 60 (primes 272–330 removed)
+and gap 130 (272–400, about 19 times the natural gap). Team A tested gap 60 to 9,300 digits with `squares`.
+- **Check:** records from 5,000 to 9,300 digits: 1,114 in the gap-60 world and 1,156 in the real one, exactly
+  Team A's. (HCN counts to 9,300 digits are 22–52 lower than theirs, probably because Team A also counted the HCN
+  past 9,300 digits up to the next superior HCN.)
+- **Every record from 5,000 to 13,400 digits is ruled out in all three worlds** (2,100, 2,056 and 2,058 records).
+- **Without the small primes, the large gap shows.** Share of records whose best active swap fails:
+
+| Digits | Real world | Gap 60 | Gap 130 |
+|---|---|---|---|
+| 6,500–7,000 | 0% | 7% | 13% |
+| 7,000–7,500 | 77% | 8% | 2% |
+| 8,000–8,500 | 0% | 0% | 44% |
+| 8,500–9,000 | 0% | 0% | **97%** |
+| 9,500–10,000 | 0% | 0% | 67% |
+| 10,000–10,500 | 0% | 0% | 78% |
+| all other 500-digit bands from 5,500 | 0% | 0% | 0% |
+
+- So at this size the small primes 2, 3, 5 still rescue every record, as Team A said. But in the gap-130 world the
+  small-prime-free swaps fail for most records while y crosses the gap. **Once the small primes freeze (Team A's
+  freezing lemma), a large enough prime gap would leave records with no active swap: this is why Proposition G
+  needs a bound on prime gaps**, and it is the first direct look at it.
+- Full table: `gapworld/result.txt`.
