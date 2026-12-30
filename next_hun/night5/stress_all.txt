@@ -1,0 +1,17 @@
+trials over the size cap: 0
+1305.5 digits, 200 shuffles, 23s: real primes: 1632 pairs, E > 0 on 45, min (A_S - E) 25
+  all trials: pairs 128594, with E > 0: 3967; |E| > |A_S|: 0; dL > |A_S|: 0; min (A_S - E) where E > 0: 7
+  worst cases (trial, E, A_S): []
+trials over the size cap: 0
+3000.0 digits, 200 shuffles, 159s: real primes: 4377 pairs, E > 0 on 55, min (A_S - E) 39
+  all trials: pairs 562693, with E > 0: 16284; |E| > |A_S|: 0; dL > |A_S|: 0; min (A_S - E) where E > 0: 4
+  worst cases (trial, E, A_S): []
+trials over the size cap: 4
+6000.0 digits, 200 shuffles, 378s: real primes: 6139 pairs, E > 0 on 61, min (A_S - E) 31
+  all trials: pairs 967557, with E > 0: 18024; |E| > |A_S|: 0; dL > |A_S|: 0; min (A_S - E) where E > 0: 5
+  worst cases (trial, E, A_S): []
+trials over the size cap: 118
+12000.0 digits, sigma 0.0, 200 shuffles, 521s: real primes: 0 pairs, E > 0 on 0, min (A_S - E) None
+  all trials: pairs 762265, with E > 0: 44631; |E| > |A_S|: 0; dL > |A_S|: 0; min (A_S - E) where E > 0: 5
+  worst cases (trial, E, A_S): []
+done

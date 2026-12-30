@@ -1,0 +1,4 @@
+trials over the size cap: 0
+1305.5 digits, 8 shuffles, 2s: real primes: 1632 pairs, E > 0 on 45, min (A_S - E) 25
+  all trials: pairs 6262, with E > 0: 98; |E| > |A_S|: 0; dL > |A_S|: 0; min (A_S - E) where E > 0: 13
+  worst cases (trial, E, A_S): []

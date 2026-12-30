@@ -60,7 +60,39 @@ that lead n by exactly one at levels of S (and nowhere more).
   costs depend on where primes sit relative to Ramanujan's thresholds ((k+1)/k)^{1/eps}: this is Team A's
   benefit framework (gamma), which is where a proof would come from.
 
-## 5. Next
+## 5. The price model (`price_model.py`, `price_stress.py`)
+- Fix eps = log 2/log P'. A shape w = c(n) + delta has price beta(w) = sum_k beta_k(delta_k),
+  beta_k(d) = eps·(Theta(c_k + d) − Theta(c_k)) − d·log(1 + 1/k), convex in d. A number that beats w (smaller,
+  at least as many divisors) always has a strictly lower price. **So the HCN priced ≤ B are exactly the records,
+  by size, among all shapes priced ≤ B** — a finite list from the per-level price tables, nothing else.
+- Checked exact: 1,305.5 digits (46,151 shapes ≤ 0.03 log 2, 3,302 model HCN, 0 missed, 0 extra; Loss 82/90,
+  E 9, F 1, A_S 34 as in the exact data) and 43,445 digits (5,504,111 shapes ≤ 0.02 log 2 in 41 s, 39,971 model
+  HCN, 0 missed, 0 extra; E 36, A_S 61 with my admissibility check, estep's stricter one gives 59).
+- Consequence: the counting step is a statement about the price tables, i.e. about the primes near each level
+  boundary p_{c_k} (and near P for level 1). Nothing global.
+- Stress test: shuffle the prime gaps near every boundary (same gaps, random order) and rerun. First run, 1,305
+  digits, 8 shuffles: 6,262 model-HCN pairs, 98 with E > 0, no failure, min A_S − E = 13 (real primes: 25).
+  Lesson: the first version priced from c(n), not from the cheapest shape; shuffled worlds then admitted
+  millions of shapes and 8 workers reached 55 GB before I stopped them. Now capped and priced from the cheapest.
+
+- **Shuffled gaps (`stress_all.sh`, `stress_all.txt`), 200 worlds each at 1,305, 3,000, 6,000 and 12,000 digits:
+  about 2.4 million model-HCN pairs, 83,000 with E > 0, no failure of |E| ≤ |A_S| or ΔL ≤ |A_S|; min slack 4-7.**
+  (12,000 digits: 118 of 200 worlds, and the real primes, hit the size cap and were skipped.)
+- **Stretched gaps (`stress_sigma.sh`, `stress_sigma.txt`; shuffle, then lognormal weights with sigma 0.5, 1,
+  2, same span), 100 worlds each at 1,305 and 3,000 digits: about 1.3 million pairs, 2 genuine failures**
+  (unchanged with price limits up to 0.12 log 2):
+  - sigma 1, 1,305 digits, seed 17: |E| 8 > |A_S| 6. All E elements drop two squares (2:−2) plus top levels.
+    A_S has only leads at level 2 (4) and at the top level (2).
+  - sigma 0.5, 3,000 digits, seed 21: |E| 27 > |A_S| 10. Gap after P 1.9 times the local mean, gap at the
+    level-2 boundary 0.26 times. A_S again only level 2 (8) and the top level (2).
+- **Reading:** the counting step is not pure combinatorics: it survives any reordering of the real gaps, but
+  fails when gaps are made more irregular than real ones at the level-1 and level-2 boundaries (a long gap after
+  P, squared primes bunched). Those are the same ingredients as C3's one failure (the square of 1129, gap 22
+  after it). So the counting step and C3 need the same kind of prime-gap regularity: one tool for both.
+- A per-step failure only lowers the lead: Δ_S(n') = Δ_S(n) + A_S − ΔL, and the lead is in the hundreds or more
+  past 22,000 digits. A proof could allow rare bad steps if it controls their sum.
+
+## 6. Next
 - Main line: an explicit injection E → A_S ∪ F, guided by the d = n·P'/X shape: which A element does each E
   element "come from"?
 - Play track: the partition picture (Young-lattice counting of corners); and Thomas's tree (re-grafting P').
