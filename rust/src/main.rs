@@ -21,11 +21,14 @@
 //!       counted over the window, and how often 2, 3, 5, 7, 11 deviate from the superior HCN's exponent.
 //!   hun certify <levels.npy> <h.npy> <lo> <hi> <out.tsv> [threads]
 //!       For every h-record between lo and hi digits, a level swap with gain >= 0 (see certify.rs).
+//!   hun estep <levels.npy> <h.npy> <lo> <hi> <out.tsv> [threads]
+//!       Team B's counting step on every pure step between records: |Loss|, |E|, |F| (see estep.rs).
 //!   hun spectrum <lo> <hi> <threads> <out> [limit]
 //!       Team A: the benefit spectrum of every HCN between lo and hi digits (one line each), or with an
 //!       out path ending in .agg one line per superior step (largest and median benefit, level-2 spend, ...).
 //!   HUN_GAP="lo,hi" (any command): the primes in [lo, hi] are dropped, a synthetic prime gap (Team A).
 mod certify;
+mod estep;
 mod gen;
 mod npy;
 mod probe;
@@ -356,6 +359,15 @@ fn main() {
             let hi: f64 = a[5].parse().unwrap();
             let th: usize = a.get(7).map(|s| s.parse().unwrap()).unwrap_or(4);
             certify::run(&rows, &h, lo, hi, &a[6], th);
+        }
+        "estep" => {
+            let rows = load_levels(&a[2]);
+            let h = npy::read_i64_1d(&a[3]).unwrap();
+            assert_eq!(rows.len(), h.len(), "levels and h differ in length");
+            let lo: f64 = a[4].parse().unwrap();
+            let hi: f64 = a[5].parse().unwrap();
+            let th: usize = a.get(7).map(|s| s.parse().unwrap()).unwrap_or(4);
+            estep::run(&rows, &h, lo, hi, &a[6], th);
         }
         "spectrum" => {
             let lo: f64 = a[2].parse().unwrap();

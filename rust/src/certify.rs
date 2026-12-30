@@ -17,13 +17,13 @@
 //! columns of `hun squares`, so the two can be compared.
 use crate::{combos, exponents, levels_of, par_map, primes, tuple, Lev, KL};
 
-struct Band<'a> {
+pub struct Band<'a> {
     rows: &'a [Lev],
     pm: Vec<Lev>,
 }
 
 impl<'a> Band<'a> {
-    fn new(rows: &'a [Lev]) -> Band<'a> {
+    pub fn new(rows: &'a [Lev]) -> Band<'a> {
         let mut pm = Vec::with_capacity(rows.len());
         let mut cur = [i16::MIN; KL];
         for r in rows {
@@ -35,8 +35,27 @@ impl<'a> Band<'a> {
         Band { rows, pm }
     }
 
+    /// f(c): every row before it divides c.
+    pub fn first_not_dividing(&self, c: &Lev) -> usize {
+        let mut f = self.rows.len();
+        for k in 0..KL {
+            let v = c[k] + 1;
+            let (mut lo, mut hi) = (0usize, f);
+            while lo < hi {
+                let mid = (lo + hi) / 2;
+                if self.pm[mid][k] >= v {
+                    hi = mid
+                } else {
+                    lo = mid + 1
+                }
+            }
+            f = f.min(lo);
+        }
+        f
+    }
+
     /// How many of rows[..j] divide c.
-    fn count(&self, c: &Lev, j: usize) -> i64 {
+    pub fn count(&self, c: &Lev, j: usize) -> i64 {
         let mut f = j;
         for k in 0..KL {
             let v = c[k] + 1;
