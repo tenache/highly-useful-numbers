@@ -34,6 +34,23 @@ Thomas asked: build what can be built in Rust, since it is faster. Laptop until 
   So the large swings between night 3's single zones (0.4% at 30k, 10.1% at 40k, 8.6% at 160k) are not clustering
   inside a zone at this scale: they vary from one size to another.
 
+- **Zone 150,000–152,200** (239,158 HCN): full family fails 0; active 462 (0.19%); narrow 1,420. 2,037 s, 0.48 GB.
+
+### 3.4 γ, measured to 2,000,000 digits (`gamma/`, Team A's own `analyse_agg.py`)
+Team A's 42 sizes (1,000–260,000 digits) plus 10 new ones from 300,000 to 2,000,000 digits, same windows
+(D to D+120), same code (checked identical to Team A's build).
+
+| Fitted from | γ (median B) | γ (90th percentile) | γ (largest B) | Team A, to 260,000 (median) |
+|---|---|---|---|---|
+| 1,000 digits | **0.211 ± 0.010** | 0.221 ± 0.010 | 0.225 ± 0.010 | 0.229 ± 0.014 |
+| 10,030 digits | 0.200 ± 0.019 | 0.205 ± 0.019 | 0.207 ± 0.019 | 0.231 ± 0.028 |
+| 34,000 digits | 0.194 ± 0.032 | 0.198 ± 0.032 | 0.199 ± 0.032 | 0.229 ± 0.050 |
+
+- **γ is lower than Team A measured and drifts down as the fit starts further out: well below θ/2 = 0.29**, the
+  bound under which RH settles C3 (Proposition G). Even the upper envelope (largest B) is 0.225.
+- It is now slightly below Nicolas's expected 0.227. With ±0.01–0.03 this is not yet a disagreement.
+- The median level-2 reach goes from y^0.633 (all sizes) to y^0.505 (from 34,000 digits): toward RH's gap scale y^0.5.
+
 ### 3.2 The certificate, extended past Team B's 22,001 digits (`cert_*.tsv`, `certify.log`)
 - Exact data to 30,000 digits: 1,465,781 HCN. Equal to Team B's on all 1,064,888 shared rows (levels and h).
 - **Every h-record from 962 to 30,000 digits is ruled out by a level swap**: Team B's 5,104 to 22,001 again, now

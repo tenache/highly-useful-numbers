@@ -1,0 +1,11 @@
+records 962-50000 digits: 10748
+level-2 resets: 152; active family fails at 10 (6.6%)
+other records: 10596; active family fails at 254 (2.4%)
+  resets 962-5200: 30, active fails 9 (30%)
+  resets 5200-9000: 9, active fails 1 (11%)
+  resets 9000-15000: 29, active fails 0 (0%)
+  resets 15000-22001: 20, active fails 0 (0%)
+  resets 22001-30000: 19, active fails 0 (0%)
+  resets 30000-40000: 29, active fails 0 (0%)
+  resets 40000-50000: 16, active fails 0 (0%)
+gap after the last squared prime / log q: median 0.92 at failing resets, 0.92 at passing; AUC 0.55, permutation p = 0.60

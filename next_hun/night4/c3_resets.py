@@ -1,7 +1,8 @@
 """C3 at level-2 resets, from 962 to N digits (night 4; extends Team B's 88 resets to 22,001 digits).
 
-Inputs: data/levN.npy, data/hN.npy (hun gen, hun hcount2) and cert_ex_962_N.tsv (HUN_EXHAUSTIVE=1 hun certify:
-the best gain of each family for every h-record). A level-2 reset is a pair of consecutive records with
+Inputs: data/levN.npy, data/hN.npy (hun gen, hun hcount2) and cert_ex_962_N.tsv (HUN_EXHAUSTIVE=2 hun certify:
+the best gain of the narrow, squares and active families for every h-record; the full family is skipped, and
+that every record is ruled out comes from the regular certificate files cert_*.tsv). A level-2 reset is a pair of consecutive records with
 c(n') = c(n) + e_2 exactly (Team A's definition). C3 asks whether, at n', the active family (next-in-line
 primes at levels 2-5, no small primes) already has a swap with gain >= 0.
 Also: does the prime gap after the last squared prime (q = p_{c_2(n')}, gap to the next prime) predict the
@@ -32,7 +33,6 @@ recd = rec[(dg[rec] > 962) & (dg[rec] < N)]
 assert len(recd) == len(cert), (len(recd), len(cert))
 # no active swap at all (written as gain 0 with '()') counts as a failure
 act = {int(j): (int(c[8]) if c[9] != '()' else -10**9) for j, c in zip(recd, cert)}
-full = {int(j): int(c[2]) for j, c in zip(recd, cert)}
 
 e2 = np.zeros(lev.shape[1], np.int64); e2[1] = 1
 resets, others = [], []
@@ -44,7 +44,7 @@ for a, b in zip(rec[:-1], rec[1:]):
     else:
         others.append(b)
 ra = np.array([act[j] for j in resets]); oa = np.array([act[j] for j in others])
-print(f'records 962-{N} digits: {len(recd)}; full family rules out all: {all(v >= 0 for v in full.values())}')
+print(f'records 962-{N} digits: {len(recd)}')
 print(f'level-2 resets: {len(resets)}; active family fails at {int((ra < 0).sum())} ({(ra < 0).mean():.1%})')
 print(f'other records: {len(others)}; active family fails at {int((oa < 0).sum())} ({(oa < 0).mean():.1%})')
 for lo, hi in [(962, 5200), (5200, 9000), (9000, 15000), (15000, 22001), (22001, 30000), (30000, 40000), (40000, N)]:

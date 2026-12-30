@@ -14,7 +14,8 @@
 //!   active  next-in-line primes at levels 2-5 (Team A), no small primes
 //!   full    1-4 primes from the first 15 and the next prime at each level
 //! With HUN_EXHAUSTIVE=1 every family is searched in full and the best gain of each is written, in the
-//! columns of `hun squares`, so the two can be compared.
+//! columns of `hun squares`, so the two can be compared. HUN_EXHAUSTIVE=2 does the same but skips the full
+//! family (its columns read 0 and ()), which is most of the time.
 use crate::{combos, exponents, levels_of, par_map, primes, tuple, Lev, KL};
 
 pub struct Band<'a> {
@@ -84,7 +85,9 @@ impl<'a> Band<'a> {
 
 pub fn run(rows: &[Lev], h: &[i64], lo: f64, hi: f64, out_path: &str, threads: usize) {
     let t0 = std::time::Instant::now();
-    let exhaustive = std::env::var("HUN_EXHAUSTIVE").map_or(false, |v| v == "1");
+    let ex_mode = std::env::var("HUN_EXHAUSTIVE").unwrap_or_default();
+    let exhaustive = ex_mode == "1" || ex_mode == "2";
+    let skip_full = ex_mode == "2";
     let np = rows.iter().map(|r| r[0].max(0) as usize).max().unwrap_or(0) + 8;
     let pr = primes(np.max(4000));
     let lpr: Vec<f64> = pr.iter().map(|&p| (p as f64).ln()).collect();
@@ -181,7 +184,7 @@ pub fn run(rows: &[Lev], h: &[i64], lo: f64, hi: f64, out_path: &str, threads: u
         full_q.dedup();
         let names = |s: &[usize]| tuple(&s.iter().map(|&q| pr[q]).collect::<Vec<u64>>());
         if exhaustive {
-            let f = best_of(&full_q, None, 4);
+            let f = if skip_full { (0, Vec::new(), 0) } else { best_of(&full_q, None, 4) };
             let n = best_of(&nq, Some(&sq_q), 4);
             let s = best_of(&sq_q, None, 4);
             let a = best_of(&act_q, None, 4);
