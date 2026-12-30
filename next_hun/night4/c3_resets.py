@@ -29,7 +29,7 @@ cl = np.concatenate([[0.0], np.cumsum(np.log10(pr))])
 dg = cl[lev].sum(axis=1)
 
 rec = np.nonzero(h > np.concatenate([[-1], np.maximum.accumulate(h)[:-1]]))[0]
-recd = rec[(dg[rec] > 962) & (dg[rec] < N)]
+recd = rec[(dg[rec] > 962) & (dg[rec] < (95900 if N == 96000 else N))]
 assert len(recd) == len(cert), (len(recd), len(cert))
 # no active swap at all (written as gain 0 with '()') counts as a failure
 act = {int(j): (int(c[8]) if c[9] != '()' else -10**9) for j, c in zip(recd, cert)}

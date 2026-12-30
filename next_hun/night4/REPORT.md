@@ -5,13 +5,13 @@ Thomas asked: build what can be built in Rust, since it is faster. Laptop until 
 ## Summary
 - **Night 3's crash was the laptop running out of memory** (one job alone peaked at 49.7 GB). The generator now
   keeps only what it needs: same output, about 50 times less memory, and 1,000,000 digits runs in 0.8 GB.
-- **Every h-record from 962 to 70,000 digits (14,680) is ruled out by a level swap**, with exact data from 2 up.
-  Team B had 22,001. New Rust commands `certify` and `estep`; every record also rechecked by brute force in
-  Python, with no mismatch (section 3.2).
-- **Team B's open counting step holds on every pure step from 22,001 to 70,000 digits** (9,289 steps, margin ≥ 10).
+- **Every h-record from 962 to 95,900 digits (19,556) is ruled out by a level swap**, with exact data from 2 up.
+  Team B had 22,001. New Rust commands `certify` and `estep`; every record to 70,000 digits also rechecked by
+  brute force in Python, and samples past it, with no mismatch (section 3.2).
+- **Team B's open counting step holds on every pure step from 22,001 to 95,900 digits** (14,084 steps, margin ≥ 10).
 - **γ to 2,000,000 digits: 0.211 ± 0.010**, lower than Team A's 0.229 and drifting down, far below the 0.29 that RH
   needs.
-- **C3 holds at 140 of the 141 level-2 resets from 9,000 to 70,000 digits. The one failure is at the reset that
+- **C3 holds at 175 of the 176 level-2 resets from 9,000 to 95,900 digits. The one failure is at the reset that
   squares 1129, where the maximal prime gap of 22 begins** (1129 → 1151), right after a run of squares had worn the
   gain down. The small primes still rescue that record. At the next maximal gap (34, after 1327, near 94,000
   digits) a cube of 53 carries the swap and C3 holds.
@@ -58,17 +58,17 @@ Thomas asked: build what can be built in Rust, since it is faster. Laptop until 
 ### 3.2 The certificate, extended past Team B's 22,001 digits (`cert_*.tsv`, `certify.log`)
 - Exact data to 50,000 digits (`hun gen`, `hun hcount2`). To 30,000 digits (1,465,781 HCN) it equals Team B's
   data on all 1,064,888 shared rows (levels and h).
-- **Every h-record from 962 to 70,000 digits (14,680 records) is ruled out by a level swap**:
+- **Every h-record from 962 to 95,900 digits (19,556 records) is ruled out by a level swap**:
   - Team B's 5,104 to 22,001 again, now by direct swaps instead of their inheritance argument;
   - 1,730 from 21,900 to 30,000, 3,957 from 29,900 to 50,000 and 3,952 from 49,900 to 70,000, all by the narrow
     family.
-  - **Also 89,000–95,900 digits (1,298 records, all by the narrow family)**, around the next maximal prime gap
-    (`window96.sh`): h computed exactly for the rows from 86,000 digits on, which fixes record status from 89,000
-    on (every true record has h above all earlier rows). 70,000–89,000 is not covered yet.
+  - 3,617 from 69,900 to 89,100 (`fill86.sh`) and 1,298 from 89,000 to 95,900 (`window96.sh`), all by the narrow
+    family. Exact h for every row to 96,000 digits (5,229,690 HCN): the window's rows from 86,000 digits on, joined
+    with a count from 70,000 to 86,000.
   - **Rechecked by brute force** (`verify_sample.py`: numpy, no band trick, no Rust; recounts h(n), rebuilds m from
     the listed swap, checks m < n and the gain): all 5,082 records 962–21,900, 1,730 records 21,900–30,000 and
     3,957 records 29,900–50,000 and 3,952 records 49,900–70,000 match, no mismatch; and a sample of 40 in
-    89,000–95,900 (whose brute-force h also equals the window's h).
+    89,000–95,900 (whose brute-force h also equals the window's h) and of 60 in 69,900–89,100.
 - **Margins** (best swap per record, `cert_ex_962_50000.tsv`, `HUN_EXHAUSTIVE=2`):
 
 | Band (digits) | Records | Smallest best narrow gain | Smallest best of narrow, squares, active |
@@ -107,7 +107,9 @@ Corollary A rules out each n' with the same S as n.
 - The largest |E| creeps up (13 → 36) but stays far below the margin; mean |E| stays 0.17.
 - The dip to Δ_S = 875 at 22,001–30,000 is a single low point; it is back above 18,000 after.
 
-- Window 89,000–95,900 digits: 1,284 pure steps, margin ≥ 63, Δ_S ≥ 99,724, |E| ≤ 5.
+- 69,900–89,100 digits: 3,548 pure steps, margin ≥ 41, Δ_S ≥ 21,501, |E| ≤ 17.
+- 89,000–95,900 digits: 1,284 pure steps, margin ≥ 63, Δ_S ≥ 99,724, |E| ≤ 5.
+- **In all, 14,084 pure steps from 22,001 to 95,900 digits, every one with margin ≥ 10.**
 
 ### 3.4 γ, measured to 2,000,000 digits (`gamma/`, Team A's own `analyse_agg.py`)
 Team A's 42 sizes (1,000–260,000 digits) plus 10 new ones from 300,000 to 2,000,000 digits, same windows
@@ -142,6 +144,8 @@ Team A's 42 sizes (1,000–260,000 digits) plus 10 new ones from 300,000 to 2,00
   1,415, 807, 575, 413). A long gap at the end of a run then leaves nothing: −135.
 - **The other tight spots also sit at large gaps:** the gap of 14 after 839 left an active gain of only 16
   (42,331 digits); the gap of 18 after 1069 gives the tightest narrow gain past 60,000 digits (246, at 64,865).
+- **To 95,900 digits** (`c3_96000.txt`): 216 resets; failures stay at 11 (the 10 below 9,000, and 1129). From
+  9,000 digits on, C3 holds at 175 of 176. Gap alone: AUC 0.58, p = 0.38.
 - **The next maximal gap, 34 after 1327, does not break C3** (`window96.txt`). Its reset (94,367.5 digits) has
   best active gain 166,907, from a cube: 53 is next in line at level 3 (swap adds 53 and 1361). Even the square of
   1361 alone gains 1,351. At 1129 no higher level offered a lead (past 67,000 digits the best active swap was a
@@ -200,7 +204,8 @@ and gap 130 (272–400, about 19 times the natural gap). Team A tested gap 60 to
 1. **Look at the 1129 reset closely**: which HCN does the best active swap lose and win there, and why no level 3–5
    lead exists from 67,000 digits on (Lemma D). This is C3's open case in the real primes, and a concrete target
    for R1 (a lead at some level).
-2. **Close 70,000–89,000 digits** in the certificate (`certify.sh 89000 69900 12 70000` takes about an hour now).
+2. **Extend the certificate past 96,000 digits** (`hcount2` reusing `data/h96000.npy`: roughly 20 minutes per 10,000
+   digits on 22 threads at this size, growing).
 3. **Freeze the small primes** in the gap worlds (the active family at larger sizes): the asymptotic test of C3's
    gap dependence that Team A asked for. The 1129 reset suggests real gaps already reach it.
 4. **Write Theorem A and the certificate method up** for Lean (Team B's sketches, `certify`'s swap per record).
