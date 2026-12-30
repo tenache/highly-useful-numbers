@@ -69,14 +69,57 @@ impl Steps {
     }
 }
 
+const NIL: u32 = u32::MAX;
+
 pub struct Front {
     pub x: Vec<f64>,
     pub b: Vec<f64>,
-    /// per ambiguous prime: (prime index, offset, length) into `par` and `dl`, the parent and exponent change
-    /// of each kept entry. One growing buffer each, so a front makes few allocations (threads share the heap).
-    pub hist: Vec<(usize, usize, usize)>,
-    pub par: Vec<u32>,
-    pub dl: Vec<i8>,
+    /// Each entry's exponent changes, as the head of a linked list in the node arena (NIL: no change).
+    /// Only nonzero changes make nodes, and entries share their common past, so the arena holds what the
+    /// live entries need; `compact` drops the nodes no entry reaches (memory stays near the front's size,
+    /// where a full history of every intermediate front grew to about 6 GB per thread at 700,000 digits).
+    pub head: Vec<u32>,
+    /// node arena: prime index, exponent change, previous node (an older change, or NIL)
+    pub np: Vec<u32>,
+    pub nd: Vec<i8>,
+    pub nprev: Vec<u32>,
+}
+
+/// Keeps only the nodes reachable from `head`, in their old order (a node's previous node is always older,
+/// so it keeps a smaller index), and renumbers them.
+fn compact(head: &mut [u32], np: &mut Vec<u32>, nd: &mut Vec<i8>, nprev: &mut Vec<u32>) {
+    let n = np.len();
+    let mut live = vec![false; n];
+    for &h in head.iter() {
+        let mut v = h;
+        while v != NIL && !live[v as usize] {
+            live[v as usize] = true;
+            v = nprev[v as usize];
+        }
+    }
+    let mut map = vec![NIL; n];
+    let mut w = 0usize;
+    for v in 0..n {
+        if live[v] {
+            map[v] = w as u32;
+            np[w] = np[v];
+            nd[w] = nd[v];
+            let pv = nprev[v];
+            nprev[w] = if pv == NIL { NIL } else { map[pv as usize] };
+            w += 1;
+        }
+    }
+    np.truncate(w);
+    nd.truncate(w);
+    nprev.truncate(w);
+    np.shrink_to(2 * w + 1024);
+    nd.shrink_to(2 * w + 1024);
+    nprev.shrink_to(2 * w + 1024);
+    for h in head.iter_mut() {
+        if *h != NIL {
+            *h = map[*h as usize];
+        }
+    }
 }
 
 /// `top`: only numbers with 0 <= x <= top are wanted. A partial sum that can no longer reach that range,
@@ -87,9 +130,10 @@ pub fn front(eps: f64, a: &[i32], lp: &[f64], bmax: f64, top: f64) -> Front {
     let mut b = vec![0.0f64];
     let mut nx: Vec<f64> = Vec::new();
     let mut nb: Vec<f64> = Vec::new();
-    let mut hist = Vec::new();
-    let mut hpar: Vec<u32> = Vec::new();
-    let mut hdl: Vec<i8> = Vec::new();
+    let mut head: Vec<u32> = vec![NIL];
+    let mut nh: Vec<u32> = Vec::new();
+    let (mut np, mut nd, mut nprev): (Vec<u32>, Vec<i8>, Vec<u32>) = (Vec::new(), Vec::new(), Vec::new());
+    let mut gc_at = 1usize << 22;
     let mut opts: Vec<(f64, f64, i8)> = Vec::new();
     // first pass: the ambiguous primes and how far each can move x up or down
     let mut amb: Vec<(usize, f64, f64)> = Vec::new();
@@ -155,7 +199,7 @@ pub fn front(eps: f64, a: &[i32], lp: &[f64], bmax: f64, top: f64) -> Front {
         let n = x.len();
         nx.clear();
         nb.clear();
-        let off = hpar.len();
+        nh.clear();
         let mut m = f64::NEG_INFINITY;
         let mut first = true;
         loop {
@@ -185,8 +229,16 @@ pub fn front(eps: f64, a: &[i32], lp: &[f64], bmax: f64, top: f64) -> Front {
             if (first || d > m + TOL) && reach {
                 nx.push(cx);
                 nb.push(cb);
-                hpar.push(j as u32);
-                hdl.push(opts[o].2);
+                let dch = opts[o].2;
+                if dch == 0 {
+                    nh.push(head[j]);
+                } else {
+                    assert!(np.len() < NIL as usize, "node arena full");
+                    np.push(i as u32);
+                    nd.push(dch);
+                    nprev.push(head[j]);
+                    nh.push((np.len() - 1) as u32);
+                }
             }
             if reach {
                 first = false;
@@ -197,9 +249,13 @@ pub fn front(eps: f64, a: &[i32], lp: &[f64], bmax: f64, top: f64) -> Front {
         }
         std::mem::swap(&mut x, &mut nx);
         std::mem::swap(&mut b, &mut nb);
-        hist.push((i, off, hpar.len() - off));
+        std::mem::swap(&mut head, &mut nh);
+        if np.len() >= gc_at {
+            compact(&mut head, &mut np, &mut nd, &mut nprev);
+            gc_at = (3 * np.len()).max(1 << 22);
+        }
     }
-    Front { x, b, hist, par: hpar, dl: hdl }
+    Front { x, b, head, np, nd, nprev }
 }
 
 /// One try of `step` with benefit bound `bnd`: returns (need, list). The list holds every HCN in
@@ -219,13 +275,10 @@ pub fn step_once(st: &Steps, i: usize, a: &[i32], bnd: f64) -> (f64, Vec<(f64, f
     let mut out = Vec::with_capacity(w.len().saturating_sub(1));
     for &j0 in w.iter().skip(1) {
         let mut ch = Vec::new();
-        let mut j = j0;
-        for &(p, off, _len) in f.hist.iter().rev() {
-            let d = f.dl[off + j];
-            if d != 0 {
-                ch.push((p, d as i32));
-            }
-            j = f.par[off + j] as usize;
+        let mut v = f.head[j0];
+        while v != NIL {
+            ch.push((f.np[v as usize] as usize, f.nd[v as usize] as i32));
+            v = f.nprev[v as usize];
         }
         out.push((f.x[j0], f.b[j0], ch));
     }
