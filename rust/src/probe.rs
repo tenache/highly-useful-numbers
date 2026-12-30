@@ -365,3 +365,118 @@ pub fn run(d: f64, back: f64, zone: f64, threads: usize, prefix: &str, limit: us
     std::fs::write(format!("{prefix}.json"), &js).unwrap();
     println!("{js}");
 }
+
+/// Team A (round 4): the benefit spectrum. For every HCN in the window, one line:
+/// step index, digits of S_i, eps, benefit b, then its exponent changes against S_i as p:a:d (prime, exponent in S_i, change).
+pub fn spectrum(lo: f64, hi: f64, threads: usize, limit: usize, out_path: &str) {
+    let agg = out_path.ends_with(".agg");
+    let st = Steps::new(limit, 64);
+    let mut cum = Vec::with_capacity(st.nst + 1);
+    let mut s = 0.0f64;
+    cum.push(0.0);
+    for i in 0..st.nst {
+        s += st.lp[st.sti[i] as usize] / std::f64::consts::LN_10;
+        cum.push(s);
+    }
+    let i_lo = cum.iter().position(|&c| c >= lo).unwrap_or(0).saturating_sub(1);
+    let i_hi = cum.iter().position(|&c| c >= hi).expect("not enough primes: raise the limit");
+    let nb = (threads * 8).min(i_hi - i_lo).max(1);
+    let bounds: Vec<usize> = (0..=nb).map(|t| i_lo + (i_hi - i_lo) * t / nb).collect();
+    let next = AtomicUsize::new(0);
+    let mut parts: Vec<(usize, String)> = std::thread::scope(|sc| {
+        let hs: Vec<_> = (0..threads)
+            .map(|_| {
+                sc.spawn(|| {
+                    let mut mine = Vec::new();
+                    loop {
+                        let t = next.fetch_add(1, Ordering::Relaxed);
+                        if t >= nb {
+                            break;
+                        }
+                        let (b0, b1) = (bounds[t], bounds[t + 1]);
+                        let mut a = st.expo(b0);
+                        let mut txt = String::new();
+                        let mut guess = 0.002f64;
+                        for i in b0..b1 {
+                            let (need, list) = step_doubling(&st, i, &a, guess);
+                            guess = (need * 1.15).max(1e-4);
+                            let p_step = st.sti[i] as usize;
+                            if agg {
+                                let eps = st.ste[i];
+                                let ly = 1.5f64.ln() / eps;
+                                let y = ly.exp();
+                                let mut bs: Vec<f64> = list.iter().map(|t| t.1).collect();
+                                bs.sort_by(|u, v| u.partial_cmp(v).unwrap());
+                                let bmax = bs.last().copied().unwrap_or(0.0);
+                                let bmed = if bs.is_empty() { 0.0 } else { bs[bs.len() / 2] };
+                                let (mut l2max, mut reach, mut nsq, mut nah) = (0.0f64, 0.0f64, 0usize, 0usize);
+                                let mut at_max = [0.0f64; 9];
+                                let mut bm = -1.0f64;
+                                for (_x, b, ch) in &list {
+                                    let (mut l2, mut r, mut ns) = (0.0f64, 0.0f64, 0usize);
+                                    let mut lv = [0.0f64; 9];
+                                    for &(pi, d) in ch {
+                                        let ap = a[pi];
+                                        let term = eps * d as f64 * st.lp[pi] - (((ap + d + 1) as f64) / ((ap + 1) as f64)).ln();
+                                        if pi < 4 {
+                                            lv[8] += term;
+                                        } else {
+                                            let k = if d > 0 { ap + 1 } else { ap };
+                                            lv[(k.max(1).min(8) - 1) as usize] += term;
+                                        }
+                                        if ap == 1 && d >= 1 {
+                                            l2 += eps * st.lp[pi] - 1.5f64.ln();
+                                            r = r.max(st.primes[pi] as f64 - y);
+                                            ns += 1;
+                                        }
+                                    }
+                                    if ns > 0 {
+                                        nah += 1;
+                                    }
+                                    l2max = l2max.max(l2);
+                                    reach = reach.max(r);
+                                    nsq = nsq.max(ns);
+                                    if *b > bm {
+                                        bm = *b;
+                                        at_max = lv;
+                                    }
+                                }
+                                // next prime after y and the gap before it
+                                let mut q = 0usize;
+                                while (st.primes[q] as f64) <= y {
+                                    q += 1;
+                                }
+                                let _ = write!(txt, "{}\t{:.4}\t{:.9e}\t{}\t{}\t{}\t{:.6e}\t{:.6e}\t{:.6e}\t{:.3}\t{}\t{}\t{}\t{}",
+                                    i, cum[i], eps, st.primes[p_step], a[p_step], list.len(), bmax, bmed, l2max, reach, nsq, nah, st.primes[q], st.primes[q] - st.primes[q - 1]);
+                                for v in at_max {
+                                    let _ = write!(txt, "\t{:.4e}", v);
+                                }
+                                txt.push('\n');
+                                a[p_step] += 1;
+                                continue;
+                            }
+                            let _ = write!(txt, "S\t{}\t{:.4}\t{:.9e}\t{}\t{}\t{}\n", i, cum[i], st.ste[i], st.primes[p_step], a[p_step], list.len());
+                            for (x, b, ch) in list {
+                                let _ = write!(txt, "H\t{}\t{:.4}\t{:.9e}\t", i, cum[i] + x / std::f64::consts::LN_10, b);
+                                for (p, d) in &ch {
+                                    let _ = write!(txt, "{}:{}:{};", st.primes[*p], a[*p], d);
+                                }
+                                txt.push('\n');
+                            }
+                            a[p_step] += 1;
+                        }
+                        mine.push((t, txt));
+                    }
+                    mine
+                })
+            })
+            .collect();
+        hs.into_iter().flat_map(|h| h.join().unwrap()).collect()
+    });
+    parts.sort_by_key(|p| p.0);
+    let mut all = String::new();
+    for (_, t) in parts {
+        all.push_str(&t);
+    }
+    std::fs::write(out_path, all).unwrap();
+}

@@ -1,27 +1,35 @@
 //! hun: fast kernels for highly composite numbers (HCN) and their HCN divisors.
 //!
-//! An HCN is stored by its levels: c_k = how many primes have exponent >= k (k = 1..24).
+//! An HCN is stored by its levels: c_k = how many primes have exponent >= k (k = 1..32).
 //! For HCN a and b, a divides b exactly when every level of a is <= the same level of b.
 //!
 //!   hun hcount  <levels.npy> <out_h.npy> [threads]
 //!       h[j] = how many table rows i <= j divide row j (the table starts at 2, so U = h + 1).
+//!   hun hcount2 <levels.npy> <out_h.npy> [threads]
+//!       The same h, exact and much faster (Team B): every row before f(j) = min_k (first row whose running
+//!       maximum of c_k exceeds c_k(j)) divides row j, so only the band [f(j), j] is scanned.
 //!   hun squares <levels.npy> <h.npy> <dg.npy> <out.tsv> [threads]
 //!       For every h-record past 961 digits, the best level swap of three kinds (as squares.py):
 //!       full (1-4 added primes from the first 15 and the next prime at each level), narrow (next 1-3
-//!       primes in line to be squared plus any of 2, 3, 5), squares only.
+//!       primes in line to be squared plus any of 2, 3, 5), squares only, and active (Team A: the next 1-3
+//!       primes in line at levels 2-5, no small primes). HUN_DRANGE="lo,hi" limits the records' digits.
 //!   hun gen <digits> <limit> <out_levels.npy> [threads]
 //!       Every HCN from 2 up to the superior HCN past <digits> digits, by the generator in gen.rs.
 //!   hun probe <D> <back> <zone> <threads> <out_prefix> [limit]
 //!       Every HCN between D-back and D+zone digits; for each HCN in the zone [D, D+zone], the best
 //!       level swap of three families (full, active = next-in-line primes at levels 2-4 only, narrow),
 //!       counted over the window, and how often 2, 3, 5, 7, 11 deviate from the superior HCN's exponent.
+//!   hun spectrum <lo> <hi> <threads> <out> [limit]
+//!       Team A: the benefit spectrum of every HCN between lo and hi digits (one line each), or with an
+//!       out path ending in .agg one line per superior step (largest and median benefit, level-2 spend, ...).
+//!   HUN_GAP="lo,hi" (any command): the primes in [lo, hi] are dropped, a synthetic prime gap (Team A).
 mod gen;
 mod npy;
 mod probe;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Instant;
 
-const KL: usize = 24;
+const KL: usize = 32;
 type Lev = [i16; KL];
 
 fn load_levels(path: &str) -> Vec<Lev> {
@@ -86,12 +94,25 @@ fn par_map<R: Send + Default + Clone, F: Fn(usize) -> R + Sync>(n: usize, thread
     out
 }
 
+/// The synthetic gap from HUN_GAP="lo,hi", if set.
+pub fn synthetic_gap() -> Option<(u64, u64)> {
+    let g = std::env::var("HUN_GAP").ok()?;
+    let v: Vec<u64> = g.split(',').map(|t| t.trim().parse().unwrap()).collect();
+    Some((v[0], v[1]))
+}
+
+/// The first n primes (leaving out those in the synthetic gap, if any).
 fn primes(n: usize) -> Vec<u64> {
+    let gap = synthetic_gap();
+    let mut all: Vec<u64> = Vec::new();
     let mut p: Vec<u64> = Vec::with_capacity(n);
     let mut k = 2u64;
     while p.len() < n {
-        if p.iter().take_while(|&&q| q * q <= k).all(|&q| k % q != 0) {
-            p.push(k);
+        if all.iter().take_while(|&&q| q * q <= k).all(|&q| k % q != 0) {
+            all.push(k);
+            if gap.map_or(true, |(lo, hi)| k < lo || k > hi) {
+                p.push(k);
+            }
         }
         k += 1;
     }
@@ -152,6 +173,38 @@ fn main() {
             npy::write_i64_1d(&a[3], &h).unwrap();
             eprintln!("hcount: {} rows in {:.1}s", rows.len(), t0.elapsed().as_secs_f64());
         }
+        "hcount2" => {
+            let rows = load_levels(&a[2]);
+            let th: usize = a.get(4).map(|s| s.parse().unwrap()).unwrap_or(8);
+            let n = rows.len();
+            let mut pm = vec![[0i16; KL]; n];
+            let mut cur = [i16::MIN; KL];
+            for j in 0..n {
+                for k in 0..KL {
+                    cur[k] = cur[k].max(rows[j][k]);
+                }
+                pm[j] = cur;
+            }
+            let h = par_map(n, th, 256, |j| {
+                let mut f = j;
+                for k in 0..KL {
+                    let v = rows[j][k] + 1;
+                    let (mut lo, mut hi) = (0usize, n);
+                    while lo < hi {
+                        let mid = (lo + hi) / 2;
+                        if pm[mid][k] >= v {
+                            hi = mid
+                        } else {
+                            lo = mid + 1
+                        }
+                    }
+                    f = f.min(lo);
+                }
+                f as i64 + count_div(&rows[f..=j], &rows[j])
+            });
+            npy::write_i64_1d(&a[3], &h).unwrap();
+            eprintln!("hcount2: {} rows in {:.1}s", n, t0.elapsed().as_secs_f64());
+        }
         "squares" => {
             let rows = load_levels(&a[2]);
             let h = npy::read_i64_1d(&a[3]).unwrap();
@@ -167,7 +220,14 @@ fn main() {
                     rec.push(j);
                 }
             }
-            let rec: Vec<usize> = rec.into_iter().filter(|&j| dg[j] > 960.6).collect();
+            let (dlo, dhi) = match std::env::var("HUN_DRANGE") {
+                Ok(g) => {
+                    let v: Vec<f64> = g.split(',').map(|t| t.trim().parse().unwrap()).collect();
+                    (v[0], v[1])
+                }
+                Err(_) => (960.6, f64::INFINITY),
+            };
+            let rec: Vec<usize> = rec.into_iter().filter(|&j| dg[j] > dlo && dg[j] < dhi).collect();
             eprintln!("records past 961 digits: {}", rec.len());
             let res = par_map(rec.len(), th, 1, |t| {
                 let j = rec[t];
@@ -233,12 +293,27 @@ fn main() {
                 let f = best_of(&full_q, None);
                 let n = best_of(&nq, Some(&sq_q));
                 let s = best_of(&sq_q, None);
+                // Team A: "active" family, next-in-line primes at levels 2..5 only (no small primes), up to 4 primes
+                let mut act_q: Vec<usize> = Vec::new();
+                for k in 2..=5usize {
+                    if k <= lev.len() {
+                        let c = lev[k - 1];
+                        for q in [c, c + 1, c + 2] {
+                            if q < p && e[q] == (k as i32) - 1 {
+                                act_q.push(q);
+                            }
+                        }
+                    }
+                }
+                act_q.sort();
+                act_q.dedup();
+                let ac = best_of(&act_q, None);
                 format!(
-                    "{:.4}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
-                    dg[j], pr[s0], f.0 - f.1, f.0, f.1, f.2, n.0 - n.1, n.0, n.2, s.0 - s.1, s.0, s.2
+                    "{:.4}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
+                    dg[j], pr[s0], f.0 - f.1, f.0, f.1, f.2, n.0 - n.1, n.0, n.2, s.0 - s.1, s.0, s.2, ac.0 - ac.1, ac.2
                 )
             });
-            let mut out = String::from("digits\tnext_square\tfull_gain\tfull_won\tlost\tfull_added\tnarrow_gain\tnarrow_won\tnarrow_added\tsq_gain\tsq_won\tsq_added\n");
+            let mut out = String::from("digits\tnext_square\tfull_gain\tfull_won\tlost\tfull_added\tnarrow_gain\tnarrow_won\tnarrow_added\tsq_gain\tsq_won\tsq_added\tact_gain\tact_added\n");
             for l in res {
                 out.push_str(&l);
                 out.push('\n');
@@ -269,6 +344,14 @@ fn main() {
             let th: usize = a[5].parse().unwrap();
             let limit: usize = a.get(7).map(|s| s.parse().unwrap()).unwrap_or(((d + zone) * 2.3026 * 1.6) as usize + 20000);
             probe::run(d, back, zone, th, &a[6], limit);
+        }
+        "spectrum" => {
+            let lo: f64 = a[2].parse().unwrap();
+            let hi: f64 = a[3].parse().unwrap();
+            let th: usize = a[4].parse().unwrap();
+            let limit: usize = a.get(6).map(|s| s.parse().unwrap()).unwrap_or((hi * 2.3026 * 1.6) as usize + 20000);
+            probe::spectrum(lo, hi, th, limit, &a[5]);
+            eprintln!("spectrum {lo}-{hi} in {:.1}s", t0.elapsed().as_secs_f64());
         }
         _ => eprintln!("usage: hun hcount|squares ... (see the comment at the top of src/main.rs)"),
     }

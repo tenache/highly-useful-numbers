@@ -34,6 +34,12 @@ impl Steps {
             }
             q += 1;
         }
+        // HUN_GAP="lo,hi" removes the primes in [lo, hi] (a synthetic prime gap, Team A)
+        if let Some((lo, hi)) = crate::synthetic_gap() {
+            for m in (lo as usize)..=(hi as usize).min(limit.saturating_sub(1)) {
+                s[m] = false;
+            }
+        }
         let primes: Vec<u64> = (0..limit).filter(|&i| s[i]).map(|i| i as u64).collect();
         let lp: Vec<f64> = primes.iter().map(|&p| (p as f64).ln()).collect();
         let floor = 2f64.ln() / (limit as f64).ln();
