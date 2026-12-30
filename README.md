@@ -6,6 +6,8 @@
 
 Question: do HUN go on forever? They come in bursts, with long gaps.
 
+To explain anything here to Thomas, use the tree language in `study/tree_language.md`.
+
 ## Files
 - `search.py <minutes> <outdir> [workers]`: exact search. Writes `hnn.txt`, `digits.csv` and a log line per batch.
 - `check.py <outdir>`: checks a run against OEIS and the first search.
