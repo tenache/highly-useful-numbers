@@ -71,6 +71,20 @@ Thomas's framing: **it is a race between blacking out and creating new.** Yes, w
 - To black it out, prove that every node below some size loses its race. Checking node by node (done to
   95,900 digits, every candidate swapped out) colours a long stretch, never the infinite subtree.
 
+## R1, the open piece, three ways (30 December)
+R1 is what C3 still needs once the prime side is settled (Dudek plus the verified gap list). Pictures, in four
+levels each: `study/r1/r1_explained.html` (artifact "R1 in pictures").
+- **Shopping budget.** Each champion (HCN) has a little spare money: how far it can wander from the ideal path
+  and still be a champion. At each reset there is one thing worth buying, a second copy of the next prime; its
+  price is set by the prime gap. R1a: the money doesn't run out too fast as numbers grow. R1b: someone actually
+  spends it on that item, not on something else.
+- **The tree.** The champions follow a path close to the ideal path. To stop a new HUN at a reset, some champion
+  must already have grafted the next twig twice; the farther the twig, the further it must lean off the ideal
+  path. R1a: champions can always lean that far. R1b: they really lean toward that twig.
+- **The long jump.** The prime gap is a ditch, the champions' spare budget is the jump. Dudek says how wide the
+  ditch can be. R1a: the jump shrinks more slowly than the widest ditch. R1b: the jumper jumps forward across
+  the ditch, not sideways.
+
 ## Research words ↔ tree words
 | Research | Tree |
 | --- | --- |
@@ -81,6 +95,8 @@ Thomas's framing: **it is a race between blacking out and creating new.** Yes, w
 | gain | gained minus lost in the race at that node |
 | level-2 reset | a prime that appeared once starts appearing twice |
 | prime gap | a long stretch with no new twig to graft |
+| benefit (ben), largest benefit B | how far a champion leans off the ideal path; the biggest lean in a stretch |
+| price of q² | how far a champion must lean to carry the next twig twice |
 
 Current status of the research: `next_hun/night4/REPORT.md` (and later reports); this file holds the language,
 not the latest numbers.
