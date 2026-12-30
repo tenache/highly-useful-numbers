@@ -23,7 +23,26 @@ that lead n by exactly one at levels of S (and nowhere more).
   A-type HCN since P' was last used" fails on 292 of 330. Lemma T's necessary condition (P' used by some HCN
   below n) holds always, but on 6,263 of 6,276 steps, so it explains nothing.
 
-## 3. Next
+## 3. Same day, second round (`general.py`, `show_step.py`, `inject1.py`, `shift2.py`, `fits.py`)
+- **The record property is not needed.** On every pair of HCN n, n·P' from 962 to 6,000 digits (1,367 record
+  pairs, 195,622 other pairs), ΔL ≤ best admissible A_S. Min slack 6 (records), 16 (others).
+- **F is not needed either: |E| ≤ |A_S| on every pair** (min slack 6 and 15). Cleaner target: an injection
+  E → A_S.
+- Three pairings tried, none is it:
+  - d/P' + e_k (next in line at level k): pairs 6 of 964 E elements.
+  - "Swap P' for 2s" (same other drops, s extra 2s): s = t pairs 541 of 4,284, greedy 848; fully pairs 254 of
+    1,949 steps. It is exactly right on simple cases (1,305.5 digits: E {7,16} ↔ A {7,17+}, ...).
+  - "Fits under a payer" (g = d/P' divides some A_S element, maximum matching): all of E matched on 1,550 of
+    1,949 steps; 537 E elements have no A_S element above them at all.
+- Picture that may lead somewhere (theory/play): levels are separable. log n = Σ_k Θ(c_k) (Θ(c) = log of the
+  product of the first c primes) and log τ = Σ_k c_k·log(1 + 1/k). HCN are the record points of
+  M(x) = max{log τ : log n ≤ x}. Write s(w) = log τ(w) − M(log w −) (HCN iff s > 0). Then for a profile u,
+  s(r+1, u) − s(r, u) = log 2 − [M(x + log P') − M(x)], x = log of (r, u). So **E elements need the record curve
+  to grow by less than log 2 across one P' window, F elements need it to grow by more.** ΔL measures how the
+  record curve wobbles around its average slope (log 2 per log P near n). This suggests a proof through the
+  regularity of M (Ramanujan/Nicolas) rather than a pairing.
+
+## 4. Next
 - Main line: an explicit injection E → A_S ∪ F, guided by the d = n·P'/X shape: which A element does each E
   element "come from"?
 - Play track: the partition picture (Young-lattice counting of corners); and Thomas's tree (re-grafting P').
