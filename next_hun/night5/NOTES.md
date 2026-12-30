@@ -42,7 +42,25 @@ that lead n by exactly one at levels of S (and nowhere more).
   record curve wobbles around its average slope (log 2 per log P near n). This suggests a proof through the
   regularity of M (Ramanujan/Nicolas) rather than a pairing.
 
-## 4. Next
+## 4. Record-curve round (`curve.py`, `costs.py`; sizes from night4's estep files)
+- At every E element (4,284, 962–6,000 digits) the record curve grows by less than log 2 across one P' window,
+  but only just: G(x) ≥ −0.020 (log units; log 2 = 0.69), so short of doubling by under 3%. g = d/P' sits at
+  most 0.016 below the curve. A window holds 92–200 HCN. x = log g lies 0.07 to 2.25 P'-windows below log n.
+- Sizes by band (records, 22,001–96,000 digits): E nonempty on 2–8% of steps, mean |E| 2–5, max |E| 8, 24, 36,
+  8, 10, 17, 8, 5 per 10,000-digit band; min A_S where E > 0: 16, 29, 55, 26, 31, 52, 72, 106. E does not grow;
+  A_S does, slowly. Worst burst: 36 at 43,445 digits (A_S 59).
+- **What a burst is** (43,445 digits, `show_step.py 50000 43445.0074`): 31 of the 36 E elements are HCN *before*
+  n that use P' and have 2–3 fewer squares (2:−2, 2:−3). The sequence had P' in, then traded it for squares
+  (n has c_2 two or three higher); the HCN of the "P' era" all divide n' and come back as losses.
+- **Costs** (`costs.py`): with eps = log 2/log P' (P' free), every vector near n has a cost = sum of its moves
+  (lead or drop at level k: eps·log q − log(1+1/k) or the reverse). Loss(n'), E and A_S elements all have
+  |cost| < 0.014·log 2 at both steps examined: one thin band of near-optimal vectors. HCN membership is "cost
+  small for its position on the curve".
+- So the inequality |E| ≤ |A_S| is a comparison of two lattice-point counts in a thin cost band. The per-move
+  costs depend on where primes sit relative to Ramanujan's thresholds ((k+1)/k)^{1/eps}: this is Team A's
+  benefit framework (gamma), which is where a proof would come from.
+
+## 5. Next
 - Main line: an explicit injection E → A_S ∪ F, guided by the d = n·P'/X shape: which A element does each E
   element "come from"?
 - Play track: the partition picture (Young-lattice counting of corners); and Thomas's tree (re-grafting P').
