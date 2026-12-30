@@ -223,3 +223,31 @@ It is a short, self-contained proof, and it is also the first lemma of idea 2.1.
   The only public data is Greathouse's 153-term b-file; GitHub code and issue searches turned up
   nothing else.
 - No quantitative four exponentials bound.
+
+## Thomas's four picks (30 December, afternoon), read against what we now need
+Two open steps: **C3** (resets) needs an *upper bound on prime gaps* near the squaring threshold q ≈ P^0.585;
+the **counting step** (night 5) survives any single gap and breaks only under a global rearrangement, so it
+looks like it needs *average* regularity of primes.
+- **PALOMAR-2026-11-01-000028 v3, Dudek 2015 under RH** (https://github.com/sthubbar/goldbach-lean,
+  `entries/dudek2014`). Theorem 2: for every real x ≥ 2 there is a prime in [x − (4/π)√x·log x, x].
+  Theorem 1: [x, x + c√x·log x] holds more than √x primes. Theorem 3: (1 + ε)√x·log x for large x.
+  Each assumes Mathlib's `RiemannHypothesis` (now proved: Alpöge) **and one cited input, `HSWN70`**, a zero-count
+  bound from Hasanalizade–Shen–Wong (arXiv 2107.06506, Cor. 1.2), not proved in Lean; no registry entry proves it.
+  **Use:** an explicit constant valid from x = 2 is what makes C3 / Proposition G effective, so its threshold can
+  be joined to the computer certificate (to 95,900 digits). The Cramér entry (PALOMAR-2026-12-10-000052) has
+  only O(·), which can't be joined to a finite check. At q ≈ P^0.585 the bound gives a gap ≤ about P^0.29·log P:
+  the 0.29 of "γ < θ/2".
+- **PALOMAR-2026-10-28-000002 v3, Goldbach numbers in short intervals under RH** (same repo; a later version
+  2.19 log² x is PALOMAR-2026-12-14-000058). Goldbach itself plays no part in HCN (no sums of primes). It is an
+  upper bound on gaps between Goldbach numbers. Reusable: its Lean toolbox (explicit formula for ψ under RH,
+  sums over zeros, ψ → θ), which Dudek's entry is built on.
+- **PALOMAR-2026-12-24-000136 v1, Erdős–Hall, very close divisors** (https://github.com/GurdjieffTrader/lean-aportes).
+  A density statement about typical integers; HCN are a density-zero set, so the theorem says nothing about
+  them. Reusable lemmas: explicit Mertens bounds for Σ 1/p, a Bonferroni sieve, Turán's inequality. Low value now.
+- **PALOMAR-2026-12-25-000002 v1, few multiples of many primes (Erdős 1143)** (same repo). Reusable:
+  `FewMultiples.card_primesIn`, a count of primes in (αN, βN] from the prime number theorem: the kind of count
+  needed for "how many primes lie between two level thresholds". Low to medium.
+- **Found while checking: Erdős 233 under RH** (inside PALOMAR-2026-12-10-000052, sorry-free): Σ_{n<N} g_n² ≪
+  N log³ N, a mean-square bound on prime gaps. That is an *average* statement, the kind the counting step
+  seems to need. Caveat for all of these: the counting step's windows are about 30·log p long, far shorter than
+  √p·log p, so none applies at that scale as stated.
