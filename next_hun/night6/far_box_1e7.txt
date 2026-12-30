@@ -1,0 +1,25 @@
+901 windows (901 level-1)
+  window 0  0s  HCN so far 847
+  window 50  23s  HCN so far 43282
+  window 100  45s  HCN so far 85791
+  window 150  68s  HCN so far 128282
+  window 200  91s  HCN so far 170597
+  window 250  113s  HCN so far 212645
+  window 300  135s  HCN so far 254606
+  window 350  157s  HCN so far 296408
+  window 400  180s  HCN so far 338533
+  window 450  202s  HCN so far 380888
+  window 500  224s  HCN so far 423513
+  window 550  247s  HCN so far 466158
+  window 600  270s  HCN so far 508809
+  window 650  293s  HCN so far 551225
+  window 700  315s  HCN so far 593780
+  window 750  338s  HCN so far 636428
+  window 800  361s  HCN so far 679006
+  window 850  383s  HCN so far 721474
+  window 900  405s  HCN so far 763901
+763001 distinct HCN in 901 windows
+X 1e+07: last 8 windows, 400 HCN n.  Loss: median 44, max 322
+  squares swap (q_2 only)   : Box median 5364, min 0;  Box - Loss min -98, share < 0: 0.018;  min Box/Loss 0.00
+  q_2 + small primes        : Box median 90442, min 6061;  Box - Loss min 6060, share < 0: 0.000;  min Box/Loss 163.21
+  small-prime levels used: median 4.0

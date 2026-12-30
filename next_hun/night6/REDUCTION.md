@@ -81,3 +81,15 @@ Rereading Nicolas 1971 (`papers/hcn/nicolas_1971_repartition_hcn.pdf`, Theorem 3
 B ~ x^-gamma with gamma in a window around 0.2 (upper side for D1, lower side for R1a). That is a Diophantine
 statement about log 2, log 3, log 5, log 7. RH, now proved, covers the primes. A proof of D2 also has to show that
 the levels' resets do not all line up, which may be where the small-prime levels (the full family) come in.
+
+## 4. Next (proposed)
+1. **Literature on Nicolas's 1971 conjecture.** Has the HCN-counting exponent (proved bounds vs 1.2267) moved since
+   1971? Any progress on it is progress on D1. Search terms: "number of highly composite numbers", "Q(x)
+   highly composite", "Nicolas 1971 conjecture", "linear forms log 2 log 3 log 5 simultaneous approximation".
+2. **D2 far out: done at x = 10^7 (4.3·10^6 digits), see `FAR.md`.** In 901 exact windows (763,001 HCN), 400 sampled
+   HCN of the last 8 windows were tested. The squares swap alone fails for 1.8% of them. q_2 plus admissible small
+   primes (product < P) never fails: Box − Loss >= 6,060 and Box/Loss >= 163. Next: other sizes (10^8, 10^9), and
+   h-records instead of all HCN.
+3. **A conditional theorem.** "If c1 x^-gamma1 <= B <= c2 x^-gamma2 with gamma1 < 0.2925 and gamma2 large enough,
+   then HUNs are finite." This still needs a D2 argument (a lower bound on Box at level-2 resets) that uses only
+   the budget and the carrier structure.

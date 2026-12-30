@@ -42,3 +42,15 @@ thresholds x_k = (1+1/k)^(1/eps) and nothing else:
   0.32 seen between 96,000 digits and 2 million.
 - None of this is a proof: the windows are single samples at each size, and what has to be proved is the behaviour
   at every size.
+
+## D2 far out (`far_box.py`, `far_box_1e7.txt`, `far_box_1e7.npy`)
+- Every HCN in 901 consecutive exact windows from x = 10^7 (4.3·10^6 digits): 763,001 distinct HCN. All critical
+  values in the range are included, so the windows tile it exactly.
+- For 400 HCN sampled from the last 8 windows:
+  - Loss(n) = HCN d with c_1(d) = c_1(n) and c(d) <= c(n): median 44, max 322.
+  - Box(n,S), lower bound, counting only HCN inside the run.
+- **Squares swap alone** (S = {2}, m = n·q_2/P): Box < Loss for 1.8% of them (min −98). This is the caps problem:
+  earlier champions often sit one above n at a small-prime level.
+- **q_2 plus small primes** (next items < 50 at the top levels, partition respected, q_2 · product < P, a median of
+  4 small-prime levels): **no failure. Box − Loss >= 6,060 and Box/Loss >= 163.**
+- Caveats: one size; all HCN rather than h-records only (records are a subset); Box is a lower bound.
