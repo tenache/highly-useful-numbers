@@ -6,8 +6,8 @@ Thomas asked: build what can be built in Rust, since it is faster. Laptop until 
 - **Night 3's crash was the laptop running out of memory** (one job alone peaked at 49.7 GB). The generator now
   keeps only what it needs: same output, about 50 times less memory, and 1,000,000 digits runs in 0.8 GB.
 - **Every h-record from 962 to 70,000 digits (14,680) is ruled out by a level swap**, with exact data from 2 up.
-  Team B had 22,001. New Rust commands `certify` and `estep`; every record to 50,000 digits also rechecked by
-  brute force in Python (section 3.2).
+  Team B had 22,001. New Rust commands `certify` and `estep`; every record also rechecked by brute force in
+  Python, with no mismatch (section 3.2).
 - **Team B's open counting step holds on every pure step from 22,001 to 70,000 digits** (9,289 steps, margin ≥ 10).
 - **γ to 2,000,000 digits: 0.211 ± 0.010**, lower than Team A's 0.229 and drifting down, far below the 0.29 that RH
   needs.
@@ -62,7 +62,7 @@ Thomas asked: build what can be built in Rust, since it is faster. Laptop until 
     family.
   - **Rechecked by brute force** (`verify_sample.py`: numpy, no band trick, no Rust; recounts h(n), rebuilds m from
     the listed swap, checks m < n and the gain): all 5,082 records 962–21,900, 1,730 records 21,900–30,000 and
-    3,957 records 29,900–50,000 match, no mismatch.
+    3,957 records 29,900–50,000 and 3,952 records 49,900–70,000 match, no mismatch.
 - **Margins** (best swap per record, `cert_ex_962_50000.tsv`, `HUN_EXHAUSTIVE=2`):
 
 | Band (digits) | Records | Smallest best narrow gain | Smallest best of narrow, squares, active |
