@@ -92,7 +92,24 @@ that lead n by exactly one at levels of S (and nowhere more).
 - A per-step failure only lowers the lead: Δ_S(n') = Δ_S(n) + A_S − ΔL, and the lead is in the hundreds or more
   past 22,000 digits. A proof could allow rare bad steps if it controls their sum.
 
-## 6. Next
+## 6. How uneven must gaps be? (`gap_inject.py`, `culprit.py`; 1,305 digits)
+- **One long gap never breaks it.** Real primes with one gap set to 2–16 times the local mean (others in a
+  window of 60 shrunk to keep the span), at level 1 (around P), at level 2 (around the last squared prime), or
+  one at each, offsets −20..20: 232 worlds, 358,394 pairs, **0 failures** (`inject_1305.tsv`). Real primes here
+  reach 3.5·log p (level 1) and 3.0·log p (level 2).
+- **Clusters never break it either.** Runs of 3, 5 or 8 gaps shrunk to 0.1–0.5 of the mean, at level 2, at
+  level 1 followed by a gap of 1–8 times the mean, or both: 406 worlds, 537,246 pairs, **0 failures**
+  (`inject_cluster_1305.tsv`).
+- **The stretched-world failure (seed 17) is global.** Its level-1 window covers primes 1–870, i.e. all of them.
+  Transplanting its gaps into the real primes chunk by chunk (each chunk rescaled to its real span): primes
+  1–31, 391–511, both, 1–60 + 391–511, 1–31 + 300–600, 1–120 + 300–600: **no failure**; only all of 1–870
+  reproduces it. It needs a coincidence across many level boundaries at once, not one bad gap.
+- **Correction to section 5's reading:** the counting step is *not* gap-sensitive the way C3 is. C3 broke on one
+  real gap (22 after 1129); the counting step survives single gaps 16 times the mean and tight clusters, and
+  breaks only in a rearranged world. So "one tool for both" is weaker than I said: a proof of the counting step
+  could rest on average regularity of primes (prime number theorem in short intervals), not a worst-case gap bound.
+
+## 7. Next
 - Main line: an explicit injection E → A_S ∪ F, guided by the d = n·P'/X shape: which A element does each E
   element "come from"?
 - Play track: the partition picture (Young-lattice counting of corners); and Thomas's tree (re-grafting P').
