@@ -1,0 +1,22 @@
+
+## Run started 2026-12-29 18:03
+- 18:03 23537 digits, 15 records, 2 min | worst full gain 1598 [15, 10, 2] (lost 186) | worst narrow gain 1598 [15, 10, 2] | narrow fails 0 | squares-only < 0: 0
+- 18:05 23735 digits, 15 records, 2 min | worst full gain 1664 [15, 10, 2] (lost 202) | worst narrow gain 1664 [15, 10, 2] | narrow fails 0 | squares-only < 0: 0
+- 18:08 22979 digits, 18 records, 2 min | worst full gain 1701 [24, 15, 10, 2] (lost 231) | worst narrow gain 1701 [24, 15, 10, 2] | narrow fails 0 | squares-only < 0: 0
+- 18:11 25500 digits, 16 records, 2 min | worst full gain 5476 [15, 10, 5, 3] (lost 187) | worst narrow gain 1324 [15, 10, 2] | narrow fails 0 | squares-only < 0: 16
+- 18:14 65801 digits, 39 records, 32 min | worst full gain 4457 [7, 2] (lost 300) | worst narrow gain 2063 [2] | narrow fails 0 | squares-only < 0: 0
+- 18:47 9103 digits, 7 records, 0 min | worst full gain 6091 [22, 9, 2] (lost 53) | worst narrow gain 6091 [22, 9, 2] | narrow fails 0 | squares-only < 0: 0
+- 18:47 10512 digits, 7 records, 0 min | worst full gain 4446 [23, 14, 9, 3] (lost 89) | worst narrow gain 3659 [23, 14, 9, 2] | narrow fails 0 | squares-only < 0: 0
+- 18:48 12645 digits, 9 records, 0 min | worst full gain 10714 [23, 14, 9, 2] (lost 72) | worst narrow gain 10714 [23, 14, 9, 2] | narrow fails 0 | squares-only < 0: 0
+- 18:49 19425 digits, 13 records, 1 min | worst full gain 14391 [23, 5, 2] (lost 177) | worst narrow gain 5939 [23, 2] | narrow fails 0 | squares-only < 0: 0
+- 18:51 20315 digits, 13 records, 1 min | worst full gain 21070 [24, 5, 2] (lost 73) | worst narrow gain 5476 [24, 10, 2] | narrow fails 0 | squares-only < 0: 0
+- 18:53 21036 digits, 13 records, 2 min | worst full gain 14710 [23, 10, 3] (lost 172) | worst narrow gain 6846 [23, 10, 2] | narrow fails 0 | squares-only < 0: 13
+- 18:55 21127 digits, 14 records, 2 min | worst full gain 15746 [23, 10, 3] (lost 142) | worst narrow gain 7129 [23, 10, 2] | narrow fails 0 | squares-only < 0: 5
+- 18:57 28209 digits, 18 records, 3 min | worst full gain 19379 [24, 10, 4, 3] (lost 122) | worst narrow gain 7540 [24, 15, 10, 2] | narrow fails 0 | squares-only < 0: 7
+- 19:00 36766 digits, 23 records, 6 min | worst full gain 21956 [25, 15, 10, 2] (lost 168) | worst narrow gain 21956 [25, 15, 10, 2] | narrow fails 0 | squares-only < 0: 0
+- 19:06 45500 digits, 33 records, 11 min | worst full gain 27519 [25, 15, 2] (lost 231) | worst narrow gain 24838 [25, 15, 2] | narrow fails 0 | squares-only < 0: 9
+- 19:18 48650 digits, 29 records, 13 min | worst full gain 33787 [4, 2] (lost 164) | worst narrow gain 7098 [2] | narrow fails 0 | squares-only < 0: 0
+- 19:31 50700 digits, 30 records, 13 min | worst full gain 48579 [4, 2] (lost 121) | worst narrow gain 10558 [16, 2] | narrow fails 0 | squares-only < 0: 0
+- 19:45 51400 digits, 30 records, 14 min | worst full gain 23846 [16, 2] (lost 108) | worst narrow gain 23846 [16, 2] | narrow fails 0 | squares-only < 0: 0
+- 19:59 52518 digits, 31 records, 15 min | worst full gain 15409 [4, 2] (lost 141) | worst narrow gain 15327 [2] | narrow fails 0 | squares-only < 0: 0
+- 20:15 53579 digits, 33 records, 16 min | worst full gain 12027 [5, 2] (lost 183) | worst narrow gain 10765 [2] | narrow fails 0 | squares-only < 0: 0

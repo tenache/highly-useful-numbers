@@ -63,7 +63,8 @@ def pass2(j):
     if c[1]>=c[0]:return out|dict(gain_est=None,gain_exact=None)
     budget=LP[c[0]-1];K=int((c>0).sum());cost={k:LP[c[k-1]] for k in range(2,min(K+1,KM)+1)}   # levels up to one above the top
     cand=sorted([k for k in cost if cost[k]<budget],key=lambda k:cost[k])[:40]
-    best=None;bestx=None
+    best=None;bestx=None;bestn=None;sq=None
+    small={k for k in cost if c[k-1]<=2}      # levels whose next prime in line is 2, 3 or 5
     for r in range(1,5):
         for Ss in itertools.combinations(cand,r):
             if sum(cost[k] for k in Ss)>=budget:continue
@@ -72,9 +73,13 @@ def pass2(j):
             gs=ge+sum(v for b,v in cnt_s.items() if b&m==b)-(L_est-L_exact)
             if best is None or gs>best[1]:best=(ge,gs,Ss,m)
             if bestx is None or ge>bestx[0]:bestx=(ge,Ss)
+            if 2 in Ss and set(Ss)<=small|{2} and (bestn is None or ge>bestn[0]):bestn=(ge,Ss)   # narrow: square the next prime in line, plus 2, 3, 5
+            if Ss==(2,):sq=ge
     m=best[3];contrib=sel&((bits&m)==bits)|(usesP&~ex)
     return out|dict(gain_est=round(best[1],1),gain_sd=round(var_by_step(contrib)**.5,1),swap=list(best[2]),
-                    gain_exact=int(bestx[0]),swap_exact=list(bestx[1]),certain=not(P_in_sample or P_at_edge))
+                    gain_exact=int(bestx[0]),swap_exact=list(bestx[1]),certain=not(P_in_sample or P_at_edge),lost_exact=L_exact,
+                    gain_exact_narrow=None if bestn is None else int(bestn[0]),swap_exact_narrow=None if bestn is None else list(bestn[1]),
+                    gain_exact_sq=None if sq is None else int(sq))
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('D',type=float)
     ap.add_argument('--zone',type=float,default=.0015);ap.add_argument('--full',type=float,default=.05)
