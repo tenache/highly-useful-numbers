@@ -25,6 +25,8 @@ Rereading Nicolas 1971 (`papers/hcn/nicolas_1971_repartition_hcn.pdf`, Theorem 3
 - Level k moves the exponent of 3 if 3 divides k(k+1), and so on. The new directions come from levels with k+1
   prime (k = 2, 4, 6, 10, ...). Moving level k by j primes costs about theta_k log 2 · j^2 / (2 x^theta_k), so
   |j| <~ x^((theta_k − gamma)/2) when B ~ x^-gamma.
+- Nicolas's conjecture (1971, sec. 5): log Q(X)/log log X → 1 + (log(3/2) + log(5/4))/(4 log 2) = 1.2267, i.e. about
+  x^0.227 HCN per window. Our 5,229,690 HCN to 96,000 digits give 1.257.
 - **Heuristic exponent:** HCN per window ~ x^(sum over k+1 prime of (theta_k − gamma)/2), which is 0.265 at
   gamma = 0.20. Nicolas's own version, with levels 2 and 4 only, gives 0.277. Measured: max |Loss| ~ x^0.26
   (962–96,000 digits); HCN per window 306 at 96,000 digits, 599 at 1M, 813 at 1.5M, 819 at 2M digits (~x^0.32).
@@ -70,8 +72,8 @@ Rereading Nicolas 1971 (`papers/hcn/nicolas_1971_repartition_hcn.pdf`, Theorem 3
 | Piece | Needs | Status |
 |---|---|---|
 | Prime side of C3 | gaps near the squaring point | done at every size (Dudek + tables + data) |
-| R1a (jumper clears the ditch) | B >= c x^-gamma, gamma < 0.2925 | proved 0.302 under RH; measured 0.20–0.22 |
-| R1b (champions buy the next square) | carriers exist once the price < B | holds at every step past 5,000 digits (data) |
+| R1a (jumper clears the ditch) | B >= c x^-gamma, gamma < 0.2925 | proved 0.302 under RH; measured 0.14–0.17 at 4·10^6–4·10^10 digits (`FAR.md`) |
+| R1b (champions buy the next square) | carriers exist once the price < B | every step past 5,000 digits; ~48% of each window's HCN to 4·10^10 digits |
 | D1 (few losses) | B <= C x^-gamma', gamma' ~ 0.2 (then Lemma W) | open; Nicolas's 1971 conjecture territory |
 | D2 (many gains) | Box(n,S) >= U for some admissible S | min Box/Loss >= 90 at 100k–400k digits (full family) |
 
