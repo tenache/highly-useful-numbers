@@ -28,13 +28,50 @@ Thomas asked: build what can be built in Rust, since it is faster. Laptop until 
 | Sweep 1,500,000 | 252 | 0 | 2 (+8 unsure) | 0 | 70 s, 1.13 GB |
 | Sweep 2,000,000 | 248 | 0 | 1 (+7 unsure) | 1 | 188 s, 1.45 GB |
 | **Zone 100,000–101,800** | **103,442** | **0** | **2,423 (2.3%)** | **0** | 338 s, 0.31 GB |
+| **Zone 150,000–152,200** | **239,158** | **0** | **462 (0.19%)** | 1,420 | 2,037 s, 0.48 GB |
 
 - **The full family rules out every HCN tested, up to 2,000,000 digits.**
 - In the 100,000-digit zone the active-failure share is flat: 2.0–2.9% in every 150-digit stretch (worst gain −9 to −13).
   So the large swings between night 3's single zones (0.4% at 30k, 10.1% at 40k, 8.6% at 160k) are not clustering
-  inside a zone at this scale: they vary from one size to another.
+  inside a zone at this scale: they vary from one size to another (2.3% at 100,000, 0.19% at 150,000).
 
-- **Zone 150,000–152,200** (239,158 HCN): full family fails 0; active 462 (0.19%); narrow 1,420. 2,037 s, 0.48 GB.
+### 3.2 The certificate, extended past Team B's 22,001 digits (`cert_*.tsv`, `certify.log`)
+- Exact data to 50,000 digits (`hun gen`, `hun hcount2`). To 30,000 digits (1,465,781 HCN) it equals Team B's
+  data on all 1,064,888 shared rows (levels and h).
+- **Every h-record from 962 to 50,000 digits (10,748 records) is ruled out by a level swap**:
+  - Team B's 5,104 to 22,001 again, now by direct swaps instead of their inheritance argument;
+  - 1,730 from 21,900 to 30,000, and 3,957 from 29,900 to 50,000, all by the narrow family.
+- **Margins** (best swap per record, `cert_ex_962_50000.tsv`, `HUN_EXHAUSTIVE=2`):
+
+| Band (digits) | Records | Smallest best narrow gain | Smallest best of narrow, squares, active |
+|---|---|---|---|
+| 962–5,200 | 1,216 | −27 (4 records need the full family) | −27 |
+| 5,200–9,000 | 998 | 528 | 528 |
+| 9,000–15,000 | 1,357 | 2,744 | 2,744 |
+| 15,000–22,001 | 1,533 | 2,001 | 5,316 |
+| 22,001–30,000 | 1,708 | 766 | 766 |
+| 30,000–40,000 | 2,096 | 13,589 | 23,797 |
+| 40,000–50,000 | 1,840 | 2,944 | 18,992 |
+
+- The tightest spot past 5,200 digits is at 23,039 digits, just before 593 is squared: the best narrow swap
+  (add 3, 5, 593) gains 766, and `estep`'s best level set S = {2, 10, 15} has Δ_S = 766 too (the two tools agree).
+  The gain then grows along the next pure steps (782, 803, 819), as inheritance says.
+
+### 3.3 Team B's counting step past 22,001 digits (`estep_*.tsv`)
+**On every pure step from 22,001 to 50,000 digits (5,445 steps), margin |A_S| + |F| − |E| ≥ 10 and Δ_S ≥ 0**, so
+Corollary A rules out each n' with the same S as n.
+
+| Band (digits) | Pure steps | Largest \|E\| | Steps where Loss grows | Min margin there | Min Δ_S there |
+|---|---|---|---|---|---|
+| 15,000–22,001 (Team B) | 1,492 | 13 | 67 | 26 | 5,427 |
+| 22,001–30,000 | 1,645 | 8 | 126 | 10 | 875 |
+| 29,900–35,000 | 1,015 | 19 | 38 | 39 | 33,203 |
+| 35,000–40,000 | 992 | 24 | 48 | 28 | 39,380 |
+| 40,000–45,000 | 980 | 36 | 62 | 23 | 66,957 |
+| 45,000–50,000 | 813 | 26 | 17 | 38 | 27,640 |
+
+- The largest |E| creeps up (13 → 36) but stays far below the margin; mean |E| stays 0.17.
+- The dip to Δ_S = 875 at 22,001–30,000 is a single low point; it is back above 18,000 after.
 
 ### 3.4 γ, measured to 2,000,000 digits (`gamma/`, Team A's own `analyse_agg.py`)
 Team A's 42 sizes (1,000–260,000 digits) plus 10 new ones from 300,000 to 2,000,000 digits, same windows
@@ -51,12 +88,11 @@ Team A's 42 sizes (1,000–260,000 digits) plus 10 new ones from 300,000 to 2,00
 - It is now slightly below Nicolas's expected 0.227. With ±0.01–0.03 this is not yet a disagreement.
 - The median level-2 reach goes from y^0.633 (all sizes) to y^0.505 (from 34,000 digits): toward RH's gap scale y^0.5.
 
-### 3.2 The certificate, extended past Team B's 22,001 digits (`cert_*.tsv`, `certify.log`)
-- Exact data to 30,000 digits: 1,465,781 HCN. Equal to Team B's on all 1,064,888 shared rows (levels and h).
-- **Every h-record from 962 to 30,000 digits is ruled out by a level swap**: Team B's 5,104 to 22,001 again, now
-  by direct swaps instead of their inheritance argument, plus all 1,730 from 21,900 to 30,000.
-
-### 3.3 Team B's counting step past 22,001 digits (`estep_22001_30000.tsv`)
-- 1,645 pure steps; |E| ≤ 8 (mean 0.17); **margin |A_S| + |F| − |E| ≥ 10 and Δ_S ≥ 0 on every step.**
-- At the 126 steps where Loss grows, the smallest Δ_S is 875, against 5,427 in Team B's 15,000–22,001 band. The
-  minimum does not grow steadily with size.
+### 3.5 C3 at level-2 resets, to 50,000 digits (`c3_50000.txt`, `c3_resets.py`)
+- 152 level-2 resets from 962 to 50,000 digits (Team B had 88 to 22,001; this count agrees there).
+- **C3 with Team A's active family (next-in-line primes at levels 2–5, no small primes) fails at 10 resets, all
+  below 9,000 digits** (9 of 30 in 962–5,200, 1 of 9 in 5,200–9,000). **It holds at all 113 resets from 9,000 to
+  50,000 digits.**
+- At the other records the active family fails 2.4% of the time.
+- The gap after the last squared prime does not predict the failures (AUC 0.55, permutation p = 0.60), as Team B
+  found on 88 resets. It matters for the proof (Proposition G), not for what happens at these sizes.
