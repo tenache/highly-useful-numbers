@@ -1,0 +1,7 @@
+# Data from the teams (rebuilt by hun gen / hcount2): kept on this computer only
+work_team*/**/*.npy
+work_team*/**/*.npz
+work_team*/**/*.pkl
+work_team*/*.npy
+work_team*/*.npz
+work_team*/*.pkl
