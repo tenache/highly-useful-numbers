@@ -5,13 +5,14 @@ Thomas asked: build what can be built in Rust, since it is faster. Laptop until 
 ## Summary
 - **Night 3's crash was the laptop running out of memory** (one job alone peaked at 49.7 GB). The generator now
   keeps only what it needs: same output, about 50 times less memory, and 1,000,000 digits runs in 0.8 GB.
-- **Every h-record from 962 to 50,000 digits (10,748) is ruled out by a level swap**, with exact data from 2 up.
-  Team B had 22,001. New Rust commands `certify` and `estep`; every new record also rechecked by brute force in
-  Python (section 3.2).
-- **Team B's open counting step holds on every pure step from 22,001 to 50,000 digits** (5,445 steps, margin ≥ 10).
+- **Every h-record from 962 to 70,000 digits (14,680) is ruled out by a level swap**, with exact data from 2 up.
+  Team B had 22,001. New Rust commands `certify` and `estep`; every record to 50,000 digits also rechecked by
+  brute force in Python (section 3.2).
+- **Team B's open counting step holds on every pure step from 22,001 to 70,000 digits** (9,325 steps, margin ≥ 10).
 - **γ to 2,000,000 digits: 0.211 ± 0.010**, lower than Team A's 0.229 and drifting down, far below the 0.29 that RH
   needs.
-- **C3 holds at all 113 level-2 resets from 9,000 to 50,000 digits**; its 10 failures are all below 9,000.
+- **C3 holds at 140 of the 141 level-2 resets from 9,000 to 70,000 digits. The one failure is at the reset that
+  squares 1129, where the maximal prime gap of 22 begins** (1129 → 1151). The small primes still rescue that record.
 - **R1b (jump form) holds four times further out**: every jump costing ≤ 0.2·B is taken (2,175 steps).
 - **A prime gap 19 times the natural size breaks the small-prime-free swaps** for up to 97% of records while it is
   crossed (no effect in the real world): the first direct look at why Proposition G needs a gap bound.
@@ -54,9 +55,13 @@ Thomas asked: build what can be built in Rust, since it is faster. Laptop until 
 ### 3.2 The certificate, extended past Team B's 22,001 digits (`cert_*.tsv`, `certify.log`)
 - Exact data to 50,000 digits (`hun gen`, `hun hcount2`). To 30,000 digits (1,465,781 HCN) it equals Team B's
   data on all 1,064,888 shared rows (levels and h).
-- **Every h-record from 962 to 50,000 digits (10,748 records) is ruled out by a level swap**:
+- **Every h-record from 962 to 70,000 digits (14,680 records) is ruled out by a level swap**:
   - Team B's 5,104 to 22,001 again, now by direct swaps instead of their inheritance argument;
-  - 1,730 from 21,900 to 30,000, and 3,957 from 29,900 to 50,000, all by the narrow family.
+  - 1,730 from 21,900 to 30,000, 3,957 from 29,900 to 50,000 and 3,952 from 49,900 to 70,000, all by the narrow
+    family.
+  - **Rechecked by brute force** (`verify_sample.py`: numpy, no band trick, no Rust; recounts h(n), rebuilds m from
+    the listed swap, checks m < n and the gain): all 5,082 records 962–21,900, 1,730 records 21,900–30,000 and
+    3,957 records 29,900–50,000 match, no mismatch.
 - **Margins** (best swap per record, `cert_ex_962_50000.tsv`, `HUN_EXHAUSTIVE=2`):
 
 | Band (digits) | Records | Smallest best narrow gain | Smallest best of narrow, squares, active |
@@ -68,13 +73,15 @@ Thomas asked: build what can be built in Rust, since it is faster. Laptop until 
 | 22,001–30,000 | 1,708 | 766 | 766 |
 | 30,000–40,000 | 2,096 | 13,589 | 23,797 |
 | 40,000–50,000 | 1,840 | 2,944 | 18,992 |
+| 50,000–60,000 | 1,981 | 1,383 | 8,617 |
+| 60,000–70,000 | 1,951 | 246 (64,865 digits, gap of 18 after 1069) | 710 (69,890, the gap after 1129) |
 
 - The tightest spot past 5,200 digits is at 23,039 digits, just before 593 is squared: the best narrow swap
   (add 3, 5, 593) gains 766, and `estep`'s best level set S = {2, 10, 15} has Δ_S = 766 too (the two tools agree).
   The gain then grows along the next pure steps (782, 803, 819), as inheritance says.
 
 ### 3.3 Team B's counting step past 22,001 digits (`estep_*.tsv`)
-**On every pure step from 22,001 to 50,000 digits (5,445 steps), margin |A_S| + |F| − |E| ≥ 10 and Δ_S ≥ 0**, so
+**On every pure step from 22,001 to 70,000 digits (9,325 steps), margin |A_S| + |F| − |E| ≥ 10 and Δ_S ≥ 0**, so
 Corollary A rules out each n' with the same S as n.
 
 | Band (digits) | Pure steps | Largest \|E\| | Steps where Loss grows | Min margin there | Min Δ_S there |
@@ -85,6 +92,10 @@ Corollary A rules out each n' with the same S as n.
 | 35,000–40,000 | 992 | 24 | 48 | 28 | 39,380 |
 | 40,000–45,000 | 980 | 36 | 62 | 23 | 66,957 |
 | 45,000–50,000 | 813 | 26 | 17 | 38 | 27,640 |
+| 49,900–55,000 | 997 | 8 | 16 | 39 | 12,981 |
+| 55,000–60,000 | 968 | 8 | 25 | 25 | 14,743 |
+| 60,000–65,000 | 959 | 5 | 28 | 26 | 37,894 |
+| 65,000–70,000 | 956 | 10 | 59 | 32 | 4,649 |
 
 - The largest |E| creeps up (13 → 36) but stays far below the margin; mean |E| stays 0.17.
 - The dip to Δ_S = 875 at 22,001–30,000 is a single low point; it is back above 18,000 after.
@@ -112,6 +123,19 @@ Team A's 42 sizes (1,000–260,000 digits) plus 10 new ones from 300,000 to 2,00
 - At the other records the active family fails 2.4% of the time.
 - The gap after the last squared prime does not predict the failures (AUC 0.55, permutation p = 0.60), as Team B
   found on 88 resets. It matters for the proof (Proposition G), not for what happens at these sizes.
+
+- **To 70,000 digits** (`c3_70000.txt`): 180 resets; the active family fails at 11. Past 9,000 digits it fails
+  once, at 69,889.9 digits, **the reset that squares 1129, where the maximal prime gap of 22 begins (1129 → 1151;
+  natural gaps there are about 7)**. Best active swap: −135 (adding 149); the square of 1151 alone: −254. The small
+  primes rescue the record (2, 5, 1151: +710), and the active gain then climbs by about 1 per record.
+- **The mechanism, visible in the resets before it:** past about 67,000 digits the best active swap is just the next
+  square, and its gain shrinks reset by reset along the run of squares (1091 → 1129: 6,006, 5,047, 3,179, 1,763,
+  1,415, 807, 575, 413). A long gap at the end of a run then leaves nothing: −135.
+- **The other tight spots also sit at large gaps:** the gap of 14 after 839 left an active gain of only 16
+  (42,331 digits); the gap of 18 after 1069 gives the tightest narrow gain past 60,000 digits (246, at 64,865).
+- So gaps matter together with where the record sits in a run of squares, which is why the gap alone predicts
+  little across all resets (AUC 0.59, p = 0.34 on 180). This is Proposition G's gap dependence, seen in the real
+  primes, and the same effect as the gap-130 world (3.7).
 
 ### 3.6 R1b, the synthetic-gap test, four times further out (`gap/`, `gap.sh`)
 Team A removed the primes after 271 (5,200–13,500 digits). Here: the primes after 997, up to 1030, 1060 or 1090
