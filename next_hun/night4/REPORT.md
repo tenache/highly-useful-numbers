@@ -46,11 +46,12 @@ Thomas asked: build what can be built in Rust, since it is faster. Laptop until 
 | **Zone 100,000–101,800** | **103,442** | **0** | **2,423 (2.3%)** | **0** | 338 s, 0.31 GB |
 | **Zone 150,000–152,200** | **239,158** | **0** | **462 (0.19%)** | 1,420 | 2,037 s, 0.48 GB |
 | **Zone 250,000–252,800** | **224,996** | **0** | **3,061 (1.36%)** | 493 | 1,546 s, 0.40 GB |
+| **Zone 400,000–403,500** | **302,673** | **0** | **5,042 (1.67%)** | 0 | 3,136 s, 0.62 GB |
 
 - **The full family rules out every HCN tested, up to 2,000,000 digits.**
 - In the 100,000-digit zone the active-failure share is flat: 2.0–2.9% in every 150-digit stretch (worst gain −9 to −13).
   So the large swings between night 3's single zones (0.4% at 30k, 10.1% at 40k, 8.6% at 160k) are not clustering
-  inside a zone at this scale: they vary from one size to another (2.3% at 100,000, 0.19% at 150,000, 1.36% at 250,000).
+  inside a zone at this scale: they vary from one size to another (2.3% at 100,000, 0.19% at 150,000, 1.36% at 250,000, 1.67% at 400,000).
 
 ### 3.2 The certificate, extended past Team B's 22,001 digits (`cert_*.tsv`, `certify.log`)
 - Exact data to 50,000 digits (`hun gen`, `hun hcount2`). To 30,000 digits (1,465,781 HCN) it equals Team B's
