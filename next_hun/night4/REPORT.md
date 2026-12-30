@@ -12,7 +12,9 @@ Thomas asked: build what can be built in Rust, since it is faster. Laptop until 
 - **γ to 2,000,000 digits: 0.211 ± 0.010**, lower than Team A's 0.229 and drifting down, far below the 0.29 that RH
   needs.
 - **C3 holds at 140 of the 141 level-2 resets from 9,000 to 70,000 digits. The one failure is at the reset that
-  squares 1129, where the maximal prime gap of 22 begins** (1129 → 1151). The small primes still rescue that record.
+  squares 1129, where the maximal prime gap of 22 begins** (1129 → 1151), right after a run of squares had worn the
+  gain down. The small primes still rescue that record. At the next maximal gap (34, after 1327, near 94,000
+  digits) a cube of 53 carries the swap and C3 holds.
 - **R1b (jump form) holds four times further out**: every jump costing ≤ 0.2·B is taken (2,175 steps).
 - **A prime gap 19 times the natural size breaks the small-prime-free swaps** for up to 97% of records while it is
   crossed (no effect in the real world): the first direct look at why Proposition G needs a gap bound.
@@ -60,9 +62,13 @@ Thomas asked: build what can be built in Rust, since it is faster. Laptop until 
   - Team B's 5,104 to 22,001 again, now by direct swaps instead of their inheritance argument;
   - 1,730 from 21,900 to 30,000, 3,957 from 29,900 to 50,000 and 3,952 from 49,900 to 70,000, all by the narrow
     family.
+  - **Also 89,000–95,900 digits (1,298 records, all by the narrow family)**, around the next maximal prime gap
+    (`window96.sh`): h computed exactly for the rows from 86,000 digits on, which fixes record status from 89,000
+    on (every true record has h above all earlier rows). 70,000–89,000 is not covered yet.
   - **Rechecked by brute force** (`verify_sample.py`: numpy, no band trick, no Rust; recounts h(n), rebuilds m from
     the listed swap, checks m < n and the gain): all 5,082 records 962–21,900, 1,730 records 21,900–30,000 and
-    3,957 records 29,900–50,000 and 3,952 records 49,900–70,000 match, no mismatch.
+    3,957 records 29,900–50,000 and 3,952 records 49,900–70,000 match, no mismatch; and a sample of 40 in
+    89,000–95,900 (whose brute-force h also equals the window's h).
 - **Margins** (best swap per record, `cert_ex_962_50000.tsv`, `HUN_EXHAUSTIVE=2`):
 
 | Band (digits) | Records | Smallest best narrow gain | Smallest best of narrow, squares, active |
@@ -101,6 +107,8 @@ Corollary A rules out each n' with the same S as n.
 - The largest |E| creeps up (13 → 36) but stays far below the margin; mean |E| stays 0.17.
 - The dip to Δ_S = 875 at 22,001–30,000 is a single low point; it is back above 18,000 after.
 
+- Window 89,000–95,900 digits: 1,284 pure steps, margin ≥ 63, Δ_S ≥ 99,724, |E| ≤ 5.
+
 ### 3.4 γ, measured to 2,000,000 digits (`gamma/`, Team A's own `analyse_agg.py`)
 Team A's 42 sizes (1,000–260,000 digits) plus 10 new ones from 300,000 to 2,000,000 digits, same windows
 (D to D+120), same code (checked identical to Team A's build).
@@ -134,6 +142,11 @@ Team A's 42 sizes (1,000–260,000 digits) plus 10 new ones from 300,000 to 2,00
   1,415, 807, 575, 413). A long gap at the end of a run then leaves nothing: −135.
 - **The other tight spots also sit at large gaps:** the gap of 14 after 839 left an active gain of only 16
   (42,331 digits); the gap of 18 after 1069 gives the tightest narrow gain past 60,000 digits (246, at 64,865).
+- **The next maximal gap, 34 after 1327, does not break C3** (`window96.txt`). Its reset (94,367.5 digits) has
+  best active gain 166,907, from a cube: 53 is next in line at level 3 (swap adds 53 and 1361). Even the square of
+  1361 alone gains 1,351. At 1129 no higher level offered a lead (past 67,000 digits the best active swap was a
+  bare square), and that is when the gap won. This is Team B's Lemma D in action: a swap only wins HCN that lead
+  n at one of its levels, so C3 at a large gap needs a lead at some level (R1).
 - So gaps matter together with where the record sits in a run of squares, which is why the gap alone predicts
   little across all resets (AUC 0.59, p = 0.34 on 180). This is Proposition G's gap dependence, seen in the real
   primes, and the same effect as the gap-130 world (3.7).
@@ -182,3 +195,18 @@ and gap 130 (272–400, about 19 times the natural gap). Team A tested gap 60 to
   freezing lemma), a large enough prime gap would leave records with no active swap: this is why Proposition G
   needs a bound on prime gaps**, and it is the first direct look at it.
 - Full table: `gapworld/result.txt`.
+
+## 4. Next steps (suggested)
+1. **Look at the 1129 reset closely**: which HCN does the best active swap lose and win there, and why no level 3–5
+   lead exists from 67,000 digits on (Lemma D). This is C3's open case in the real primes, and a concrete target
+   for R1 (a lead at some level).
+2. **Close 70,000–89,000 digits** in the certificate (`certify.sh 89000 69900 12 70000` takes about an hour now).
+3. **Freeze the small primes** in the gap worlds (the active family at larger sizes): the asymptotic test of C3's
+   gap dependence that Team A asked for. The 1129 reset suggests real gaps already reach it.
+4. **Write Theorem A and the certificate method up** for Lean (Team B's sketches, `certify`'s swap per record).
+
+## 5. Files
+- Code: `rust/src/` (`certify.rs`, `estep.rs`, the lean `gen.rs`), branch `next-hun-search`.
+- Data kept on this computer only (ignored by git, rebuilt by `hun gen` / `hcount2`): `night4/data/` (about 1 GB).
+- Scripts: `guard.ps1`, `queue.sh`, `certify.sh`, `gamma.sh`, `gap.sh`, `gapworld.sh`, `window96.sh`,
+  `c3_resets.py`, `verify_sample.py`, `window96.py`.

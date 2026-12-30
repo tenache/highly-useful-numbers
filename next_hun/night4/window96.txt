@@ -1,0 +1,15 @@
+records 89,000-95,900 digits: 1298; not ruled out (narrow, squares, active, full): 0; families used: narrow 1298, squares 0, active 0, full 0
+smallest certificate gain (first swap found): 1351 at 94367.5137 digits (narrow, (1361,))
+estep: 1284 pure steps, min margin 63, min Delta_S 99724, max |E| 5
+
+level-2 resets: digits, prime squared, gap to the next prime, best active, best narrow, squares only
+    89669.1   1291  gap   6  active   64621 (53, 163)    narrow   57848 (2, 5, 1297)     squares    3110 (1297,)
+    90150.5   1297  gap   4  active   75019 (53, 163)    narrow   59632 (2, 5, 1301)     squares    2598 (1301,)
+    90669.3   1301  gap   2  active   86671 (53, 163)    narrow   62600 (2, 5, 1303)     squares    2781 (1303,)
+    91151.1   1303  gap   4  active   98725 (53, 163)    narrow   65148 (2, 5, 1307)     squares    2677 (1307,)
+    91606.5   1307  gap  12  active  112042 (53, 163)    narrow   66425 (2, 5, 1319)     squares    1634 (1319,)
+    92301.7   1319  gap   2  active  132156 (53, 163)    narrow   69965 (2, 5, 1321)     squares    1728 (1321,)
+    92938.6   1321  gap   6  active  153469 (53, 163)    narrow   72895 (2, 5, 1327)     squares    2355 (1327,)
+    93969.7   1321  gap   6  active  162069 (53, 1327)   narrow   88709 (2, 5, 1327)     squares    4964 (1327,)
+    94367.5   1327  gap  34  active  166907 (53, 1361)   narrow   87805 (2, 5, 1361)     squares    1351 (1361,)
+    95236.1   1321  gap   6  active   20093 (1327,)      narrow  122398 (2, 5, 1327)     squares   20093 (1327,)
