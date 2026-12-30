@@ -74,7 +74,7 @@ Rereading Nicolas 1971 (`papers/hcn/nicolas_1971_repartition_hcn.pdf`, Theorem 3
 | Prime side of C3 | gaps near the squaring point | done at every size (Dudek + tables + data) |
 | R1a (jumper clears the ditch) | B >= c x^-gamma, gamma < 0.2925 | proved 0.302 under RH; measured 0.14–0.17 at 4·10^6–4·10^10 digits (`FAR.md`) |
 | R1b (champions buy the next square) | carriers exist once the price < B | every step past 5,000 digits; ~48% of each window's HCN to 4·10^10 digits |
-| D1 (few losses) | B <= C x^-gamma', gamma' ~ 0.2 (then Lemma W) | open; Nicolas's 1971 conjecture territory |
+| D1 (few losses) | B <= C x^-gamma', gamma' ~ 0.2 (then Lemma W) | open; provable today: gamma' = 0.0975 (Nicolas 1971 Thm 1 with RH and mu(log3/log2) <= 3); that method's ceiling is 0.195 (`research/2026-12-30-hcn-count-literature.md`) |
 | D2 (many gains) | Box(n,S) >= U for some admissible S | min Box/Loss >= 90 at 100k–400k digits (full family) |
 
 **One sentence:** the finiteness of HUNs now rests on Nicolas's budget B being of size x^-0.2 from both sides,
@@ -83,6 +83,7 @@ statement about log 2, log 3, log 5, log 7. RH, now proved, covers the primes. A
 the levels' resets do not all line up, which may be where the small-prime levels (the full family) come in.
 
 ## 4. Next (proposed)
+*Done 30 December, night: `research/2026-12-30-hcn-count-literature.md`.*
 1. **Literature on Nicolas's 1971 conjecture.** Has the HCN-counting exponent (proved bounds vs 1.2267) moved since
    1971? Any progress on it is progress on D1. Search terms: "number of highly composite numbers", "Q(x)
    highly composite", "Nicolas 1971 conjecture", "linear forms log 2 log 3 log 5 simultaneous approximation".

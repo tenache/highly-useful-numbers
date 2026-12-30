@@ -7,3 +7,6 @@ test_run/
 hunlean/.lake/
 lean_setup.log
 rust/target*/
+
+# downloaded papers (copyrighted, local only)
+reference/papers/
