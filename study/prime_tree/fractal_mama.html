@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>El fractal de los números</title>
+<meta name="claude:search" content="Una rueda de todos los números enteros, pensada para el celular: cada número es un camino de primos desde el centro y cada porción es tan ancha como la parte de los números que cuelga de ella. Se toca una porción para entrar y se ve que adentro está el mismo dibujo otra vez, como un fractal. Explicación en español, con botones grandes.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1b1d21,#eef0f3);--soft:light-dark(#5b6068,#a9afb8);--card:light-dark(#f3f4f6,#1d2026);--line:light-dark(#d5d8dd,#343842);--rest:light-dark(#e4e6ea,#2a2e36);--hub:light-dark(#1b1d21,#eef0f3);--hubt:light-dark(#ffffff,#121417)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+main{max-width:620px;margin:0 auto;padding:14px 16px 40px}
+h1{font-size:clamp(30px,8vw,42px);line-height:1.05;margin:6px 0 6px;font-weight:700}
+p{margin:0 0 10px}
+.lead{color:var(--soft);font-size:16px}
+#crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 4px;font-size:16px}
+#crumbs button{font:inherit;font-weight:600;min-height:40px;min-width:40px;padding:4px 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#crumbs button.on{background:var(--hub);color:var(--hubt);border-color:var(--hub)}
+#crumbs span{color:var(--soft)}
+#wheel{width:100%;aspect-ratio:1;display:block;touch-action:manipulation}
+#wheel path{cursor:pointer;stroke:var(--bg);stroke-width:1.2}
+#wheel path.rest{cursor:default;fill:var(--rest)}
+#wheel text{text-anchor:middle;dominant-baseline:central;font-weight:600;pointer-events:none;fill:#1b1d21}
+#wheel text.w{fill:#fff}
+#wheel .hub{fill:var(--hub)}#wheel .hubt{fill:var(--hubt);font-weight:700}
+#g{transform-origin:0 0}
+.pop{animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.55);opacity:.2}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}
+#nav{display:flex;gap:10px;margin:8px 0 14px}
+#nav button,.try button{font:inherit;font-weight:600;min-height:46px;padding:6px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#nav button:disabled{opacity:.4}
+button:focus-visible{outline:3px solid #257de0;outline-offset:2px}
+#cap{background:var(--card);border-radius:16px;padding:16px}
+#num{font-size:clamp(26px,7vw,34px);font-weight:700;line-height:1.1;margin-bottom:6px;overflow-wrap:anywhere}
+#twin{display:flex;gap:14px;align-items:center;margin-top:12px}
+#mini{width:112px;height:112px;flex:none}
+#mini path{stroke:var(--card);stroke-width:2}
+#mini text{text-anchor:middle;dominant-baseline:central;font-weight:700}
+#twin p{margin:0}
+.try{margin:22px 0 8px}
+.try div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+h2{font-size:22px;margin:26px 0 8px}
+ol{padding-left:22px;margin:0}li{margin-bottom:8px}
+.small{font-size:14px;color:var(--soft)}
+b.c2{color:#257de0}
+</style></head><body><main>
+<h1>El fractal de los números</h1>
+<p class="lead">Cada porción es un número. Tocá una para entrar en ella: adentro vas a encontrar otra vez el mismo dibujo.</p>
+<div id="crumbs"></div>
+<svg id="wheel" viewBox="-305 -305 610 610" role="img" aria-label="Rueda de los números"><g id="g"></g></svg>
+<div id="nav"><button id="back">← Atrás</button><button id="home">Volver al centro</button></div>
+<div id="cap"><div id="num"></div><p id="say"></p><div id="twin"><svg id="mini" viewBox="-102 -102 204 204"></svg><p id="twinsay"></p></div></div>
+<div class="try"><b>Probá estos:</b><div id="tries"></div></div>
+<h2>Cómo se lee</h2>
+<ol>
+<li>El <b>centro</b> es el 1.</li>
+<li>Cada paso hacia afuera <b>multiplica por un primo</b> (2, 3, 5, 7…), nunca por uno más chico que el paso anterior. Así, el 12 es 2 → 2 → 3, y cada número aparece una sola vez.</li>
+<li>Cada porción es tan ancha como <b>la parte de todos los números que cuelgan de ella</b>. El 2 se lleva media rueda, porque la mitad de los números son pares.</li>
+<li>Lo que cuelga de un número depende sólo de <b>su último primo</b>. Por eso el 2 es la rueda entera otra vez, y el 6 (2 → 3) tiene el mismo dibujo que el 3: es un fractal.</li>
+</ol>
+<p class="small" style="margin-top:12px">Las porciones grises son demasiado finitas para dibujarlas acá; al entrar en una rama aparecen.</p>
+</main>
+<script>
+{
+const PAL=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17','#6a4ce2','#ec4647'],OTHER='#b4b4b4',DARK=new Set([2,13,17]);
+const D=5,T=2500,W=50;
+const primes=(()=>{const n=60000,s=new Uint8Array(n+1),r=[];for(let i=2;i<=n;i++){if(!s[i]){r.push(i);for(let j=i*i;j<=n;j+=i)s[j]=1}}return r})();
+const idx=new Map(primes.map((p,i)=>[p,i]));
+const col=p=>idx.get(p)<PAL.length?PAL[idx.get(p)]:OTHER;
+const cache=new Map();
+function build(minP){
+  if(cache.has(minP))return cache.get(minP);
+  const items=[];
+  (function grow(path,Pn,ring,a0,share){
+    if(ring>D)return;
+    let cur=a0,acc=1,used=0,i=idx.get(Pn);
+    for(;i<primes.length;i++){
+      const p=primes[i],c=share*acc/p;
+      if(c<1/T)break;
+      const np=path.concat(p);
+      items.push({ring,a0:cur,span:c*2*Math.PI,p,path:np});
+      grow(np,p,ring+1,cur,c);
+      cur+=c*2*Math.PI;used+=c;acc*=1-1/p;
+    }
+    const rest=share-used;
+    if(rest>1e-12)items.push({ring,a0:cur,span:rest*2*Math.PI,p:null,path});
+  })([],minP,1,0,1);
+  cache.set(minP,items);return items;
+}
+const pol=(r,a)=>[r*Math.cos(a-Math.PI/2),r*Math.sin(a-Math.PI/2)];
+const f=x=>x.toFixed(2);
+function wedge(r0,r1,a0,a1){
+  if(a1-a0>2*Math.PI-1e-6)a1=a0+2*Math.PI-1e-4;
+  const big=a1-a0>Math.PI?1:0,[x0,y0]=pol(r0,a0),[x1,y1]=pol(r1,a0),[x2,y2]=pol(r1,a1),[x3,y3]=pol(r0,a1);
+  return `M${f(x0)} ${f(y0)}L${f(x1)} ${f(y1)}A${r1} ${r1} 0 ${big} 1 ${f(x2)} ${f(y2)}L${f(x3)} ${f(y3)}A${r0} ${r0} 0 ${big} 0 ${f(x0)} ${f(y0)}Z`;
+}
+const prod=a=>a.reduce((x,p)=>x*BigInt(p),1n);
+const fmt=n=>n.toLocaleString('es-AR');
+const nm=path=>path.length?fmt(prod(path)):'1';
+let root=[];
+function drawWheel(){
+  const minP=root.length?root[root.length-1]:2,items=build(minP),g=document.getElementById('g');
+  let h='',t='';
+  items.forEach((it,k)=>{
+    const r0=it.ring*W+2,r1=(it.p===null?D+1:it.ring+1)*W;
+    const d=wedge(r0,r1,it.a0,it.a0+it.span);
+    h+=it.p===null?`<path class="rest" d="${d}"/>`:`<path d="${d}" fill="${col(it.p)}" data-k="${k}"/>`;
+    if(it.p===null)return;
+    const lab=String(it.p),rm=(r0+r1)/2,sp=it.span,fs=Math.min(0.75*rm*sp,0.8*W/(0.62*lab.length),0.5*W);
+    if(fs<9)return;
+    const am=it.a0+sp/2,[tx,ty]=pol(rm,am);let deg=am*180/Math.PI-90;const dd=((deg%360)+360)%360;if(dd>90&&dd<270)deg+=180;
+    t+=`<text x="${f(tx)}" y="${f(ty)}" font-size="${f(fs)}" class="${DARK.has(it.p)?'w':''}" transform="rotate(${f(deg)} ${f(tx)} ${f(ty)})">${lab}</text>`;
+  });
+  const c=nm(root),cf=Math.min(30,1.6*W/(0.6*c.length));
+  g.innerHTML=h+`<circle class="hub" r="${W-2}"/><text class="hubt" x="0" y="0" font-size="${f(cf)}">${c}</text>`+t;
+  g.classList.remove('pop');void g.getBoundingClientRect();g.classList.add('pop');
+}
+function drawMini(minP,label){
+  const items=build(minP).filter(it=>it.ring<=3),R=100/4;
+  let h='';
+  items.forEach(it=>{const r0=it.ring*R,r1=(it.p===null?4:it.ring+1)*R;
+    h+=`<path d="${wedge(r0,r1,it.a0,it.a0+it.span)}" fill="${it.p===null?'var(--rest)':col(it.p)}"/>`});
+  document.getElementById('mini').innerHTML=h+`<circle r="${R-1}" fill="var(--hub)"/><text y="0" font-size="${label.length>3?11:16}" fill="var(--hubt)">${label}</text>`;
+}
+function share(path){let sh=1,i=0;for(const p of path){let pr=1;const j=idx.get(p);for(;i<j;i++)pr*=1-1/primes[i];sh=sh*pr/p;i=j}return sh}
+function shareText(s){
+  if(Math.abs(s-0.5)<1e-9)return 'la mitad de todos los números';
+  const n=Math.round(1/s);
+  return Math.abs(1/s-n)<1e-6?`uno de cada ${fmt(n)} números`:`más o menos uno de cada ${fmt(n)} números`;
+}
+function caption(){
+  const num=document.getElementById('num'),say=document.getElementById('say'),ts=document.getElementById('twinsay');
+  if(!root.length){
+    num.textContent='1, el centro';
+    say.textContent='De acá sale todo: cada porción del primer anillo es un primo (2, 3, 5, 7…), y desde cada una se sigue multiplicando hacia afuera.';
+    drawMini(2,'2');
+    ts.innerHTML='Este chiquito es lo que cuelga del <b class="c2">2</b>. ¿Ves que es igual a la rueda entera? Tocá el 2 y fijate.';
+    return;
+  }
+  const n=nm(root),p=root[root.length-1];
+  num.textContent=root.length>1?`${n} = ${root.join(' × ')}`:`${n}`;
+  let s=`Acá cuelgan ${shareText(share(root))}: ${n} multiplicado por números que no usan primos menores que ${p}.`;
+  say.textContent=s;
+  if(p===2){drawMini(2,'1');ts.innerHTML=`Su dibujo es <b>la rueda entera otra vez</b>, la misma que sale del 1 (el chiquito). Entrá en otro 2 y vuelve a pasar: no se termina nunca.`}
+  else if(root.length===1){drawMini(p,nm([2,p]));ts.innerHTML=`El chiquito es lo que cuelga del ${nm([2,p])} (2 × ${p}): <b>el mismo dibujo</b>. Pasa con todo número cuyo último primo sea el ${p}.`}
+  else{drawMini(p,String(p));ts.innerHTML=`El chiquito es lo que cuelga del ${p}: <b>el mismo dibujo</b>, porque los dos terminan en ${p}.`}
+}
+function crumbs(){
+  const c=document.getElementById('crumbs');
+  const steps=[[]].concat(root.map((_,i)=>root.slice(0,i+1)));
+  c.innerHTML=steps.map((p,i)=>`${i?'<span>›</span>':''}<button data-i="${i}" class="${i===steps.length-1?'on':''}">${nm(p)}</button>`).join('');
+  c.querySelectorAll('button').forEach(b=>b.onclick=()=>go(root.slice(0,+b.dataset.i)));
+}
+function go(path){
+  root=path;drawWheel();caption();crumbs();
+  document.getElementById('back').disabled=!root.length;
+  document.getElementById('home').disabled=!root.length;
+  try{history.replaceState(null,'',root.length?'#n'+root.join('-'):location.pathname)}catch(e){}
+}
+document.getElementById('wheel').addEventListener('click',e=>{
+  const k=e.target.dataset&&e.target.dataset.k;if(k===undefined)return;
+  const it=build(root.length?root[root.length-1]:2)[+k];if(!it||it.p===null)return;
+  go(root.concat(it.path));
+});
+document.getElementById('back').onclick=()=>go(root.slice(0,-1));
+document.getElementById('home').onclick=()=>go([]);
+const TRY=[[2],[2,2],[3],[2,3],[5],[2,3,5]];
+document.getElementById('tries').innerHTML=TRY.map((p,i)=>`<button data-i="${i}">${nm(p)}</button>`).join('');
+document.querySelectorAll('#tries button').forEach(b=>b.onclick=()=>{go(TRY[+b.dataset.i]);document.getElementById('crumbs').scrollIntoView({behavior:'smooth'})});
+let start=[];
+const m=location.hash.match(/^#n([0-9-]+)$/);
+if(m){const h=m[1].split('-').map(Number);if(h.every((p,i)=>idx.has(p)&&(i===0||p>=h[i-1])))start=h}
+go(start);
+}
+</script></body></html>
