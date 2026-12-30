@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>El fractal de los números</title>
-<meta name="claude:search" content="Una rueda de todos los números enteros, pensada para el celular: cada número es un camino de primos desde el centro y cada porción es tan ancha como la parte de los números que cuelga de ella. Se toca una porción para entrar y se ve que adentro está el mismo dibujo otra vez, como un fractal. Explicación en español, con botones grandes.">
+<meta name="claude:search" content="Una rueda de todos los números enteros, pensada para el celular: cada número es un camino de primos desde el centro y cada porción es tan ancha como la parte de los números que cuelga de ella. Se toca una porción para entrar y se ve que adentro está el mismo dibujo otra vez, como un fractal. Un buscador muestra el único lugar de cualquier número hasta un millón. Explicación en español, con botones grandes.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">
@@ -45,10 +45,18 @@ button:focus-visible{outline:3px solid #257de0;outline-offset:2px}
 h2{font-size:22px;margin:26px 0 8px}
 ol{padding-left:22px;margin:0}li{margin-bottom:8px}
 .small{font-size:14px;color:var(--soft)}
+#once{font-size:17px;background:#257de0;color:#fff;border-radius:16px;padding:14px 16px;margin:10px 0 12px}
+#once b{display:block;font-size:21px;line-height:1.2;margin-bottom:4px}
+#find{margin:4px 0 6px}#find label{font-weight:600;display:block;margin-bottom:6px}#find div{display:flex;gap:8px}
+#find input{font:inherit;font-size:17px;flex:1;min-height:46px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#find button{font:inherit;font-weight:600;min-height:46px;padding:6px 18px;border-radius:12px;border:0;background:var(--hub);color:var(--hubt)}
+#qmsg{font-size:15px;color:var(--soft);margin:6px 0 0;min-height:1.5em}
 b.c2{color:#257de0}
 </style></head><body><main>
 <h1>El fractal de los números</h1>
+<p id="once"><b>Acá está cada número entero, exactamente una vez.</b> Ninguno falta y ninguno se repite: el 7, el 360, el 1.000.000… cada uno tiene su único lugar.</p>
 <p class="lead">Cada porción es un número. Tocá una para entrar en ella: adentro vas a encontrar otra vez el mismo dibujo.</p>
+<form id="find"><label for="q">¿Dónde está tu número?</label><div><input id="q" type="number" inputmode="numeric" min="1" max="1000000" placeholder="por ejemplo 360"><button>Buscar</button></div><p id="qmsg"></p></form>
 <div id="crumbs"></div>
 <svg id="wheel" viewBox="-305 -305 610 610" role="img" aria-label="Rueda de los números"><g id="g"></g></svg>
 <div id="nav"><button id="back">← Atrás</button><button id="home">Volver al centro</button></div>
@@ -57,7 +65,8 @@ b.c2{color:#257de0}
 <h2>Cómo se lee</h2>
 <ol>
 <li>El <b>centro</b> es el 1.</li>
-<li>Cada paso hacia afuera <b>multiplica por un primo</b> (2, 3, 5, 7…), nunca por uno más chico que el paso anterior. Así, el 12 es 2 → 2 → 3, y cada número aparece una sola vez.</li>
+<li>Cada paso hacia afuera <b>multiplica por un primo</b> (2, 3, 5, 7…), nunca por uno más chico que el paso anterior. Así, el 12 es 2 → 2 → 3.</li>
+<li><b>Cada número aparece una sola vez</b>, porque se escribe de una única manera como producto de primos ordenados de menor a mayor (360 = 2 × 2 × 2 × 3 × 3 × 5, y no hay otra). Ese orden es el camino: un solo camino, un solo lugar.</li>
 <li>Cada porción es tan ancha como <b>la parte de todos los números que cuelgan de ella</b>. El 2 se lleva media rueda, porque la mitad de los números son pares.</li>
 <li>Lo que cuelga de un número depende sólo de <b>su último primo</b>. Por eso el 2 es la rueda entera otra vez, y el 6 (2 → 3) tiene el mismo dibujo que el 3: es un fractal.</li>
 </ol>
@@ -67,7 +76,7 @@ b.c2{color:#257de0}
 {
 const PAL=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17','#6a4ce2','#ec4647'],OTHER='#b4b4b4',DARK=new Set([2,13,17]);
 const D=5,T=2500,W=50;
-const primes=(()=>{const n=60000,s=new Uint8Array(n+1),r=[];for(let i=2;i<=n;i++){if(!s[i]){r.push(i);for(let j=i*i;j<=n;j+=i)s[j]=1}}return r})();
+const primes=(()=>{const n=1000000,s=new Uint8Array(n+1),r=[];for(let i=2;i<=n;i++){if(!s[i]){r.push(i);for(let j=i*i;j<=n;j+=i)s[j]=1}}return r})();
 const idx=new Map(primes.map((p,i)=>[p,i]));
 const col=p=>idx.get(p)<PAL.length?PAL[idx.get(p)]:OTHER;
 const cache=new Map();
@@ -170,9 +179,17 @@ document.getElementById('home').onclick=()=>go([]);
 const TRY=[[2],[2,2],[3],[2,3],[5],[2,3,5]];
 document.getElementById('tries').innerHTML=TRY.map((p,i)=>`<button data-i="${i}">${nm(p)}</button>`).join('');
 document.querySelectorAll('#tries button').forEach(b=>b.onclick=()=>{go(TRY[+b.dataset.i]);document.getElementById('crumbs').scrollIntoView({behavior:'smooth'})});
+function factor(n){const r=[];for(let p=2;p*p<=n;p++)while(n%p===0){r.push(p);n/=p}if(n>1)r.push(n);return r}
+document.getElementById('find').addEventListener('submit',e=>{e.preventDefault();
+  const v=Math.round(+document.getElementById('q').value),msg=document.getElementById('qmsg');
+  if(!(v>=1&&v<=1000000)){msg.textContent='Probá con un número entre 1 y 1.000.000.';return}
+  const p=factor(v);go(p);
+  msg.textContent=v===1?'El 1 es el centro.':`Su camino desde el centro: ${p.join(' → ')}. Es su único lugar en la rueda.`;
+  document.getElementById('crumbs').scrollIntoView({behavior:'smooth'});
+});
 let start=[];
 const m=location.hash.match(/^#n([0-9-]+)$/);
 if(m){const h=m[1].split('-').map(Number);if(h.every((p,i)=>idx.has(p)&&(i===0||p>=h[i-1])))start=h}
 go(start);
 }
-</script></body></html>
+</script><script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script></body></html>
