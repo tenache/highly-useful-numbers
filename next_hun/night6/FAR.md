@@ -54,3 +54,27 @@ thresholds x_k = (1+1/k)^(1/eps) and nothing else:
 - **q_2 plus small primes** (next items < 50 at the top levels, partition respected, q_2 · product < P, a median of
   4 small-prime levels): **no failure. Box − Loss >= 6,060 and Box/Loss >= 163.**
 - Caveats: one size; all HCN rather than h-records only (records are a subset); Box is a lower bound.
+
+## Cross-check against Flammenkamp's budget file (30 December, night)
+
+Flammenkamp publishes an upper bound of max benefit/eps² for each of the first 4,198,891 SHCN windows (one
+byte each, in steps of 3.5/256 = 0.0137; `reference/flammenkamp/max_x2b_upper_bound`, local only).
+`flam_check.py` maps our level-1 windows (prime p, eps = log 2/log p) to his window index and compares.
+- **All 13 of our windows in his range (x = 10^7 to 6.3·10^7) agree:** our exact B/eps² sits below his
+  bound by less than one byte step every time (for example 1.7133 against 1.7227, 1.4756 against 1.4766).
+  This is an independent check of `far_window.py`.
+- **The budget behaves like eps² = (log 2/log x)², with a slow extra decline.** Median B/eps²:
+
+| x | Flammenkamp (all windows, upper bound) | ours (sampled windows, exact) |
+| --- | --- | --- |
+| 10^2–10^5 | 2.2–2.4 | |
+| 10^6–10^7 | 2.0 | |
+| 10^7–8·10^7 | 1.75–1.79 | 1.71 (10^7) |
+| 10^8 / 10^9 / 10^10 / 10^11 | | 1.57 / 1.27 / 1.12 / 0.98 |
+
+  So the "x^-0.14 to x^-0.17" fits are mostly the (log x)^-2 factor: B/eps² itself only halves between 10^7
+  and 10^11 (about x^-0.06). Theory (Nicolas, Theorem 1) forces B/eps² to fall eventually like a power of x,
+  but at every size anyone has computed it falls slowly.
+- **Consequence for D1:** a route through "B <= C x^-0.2" would need B/eps² to fall like x^-0.2·(log x)²,
+  far faster than observed. D1 should be attacked by counting losses directly. For R1a this is good news:
+  the budget is much larger than the danger line.

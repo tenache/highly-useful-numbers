@@ -109,15 +109,14 @@ and 5 (level 4) varying.
 2. **For D1, swaps with more levels.** Nicolas's swap uses only levels 1 and 2. Adding level 4 (factor 5/4)
    brings in a second direction. Chudnovsky's n-log bound controls the joint approximation, and the window
    constraint changes. Worth working out whether the ceiling then passes 0.2.
-3. **Cross-check our budget against Flammenkamp's file** (cheap, and fully independent).
+3. **Cross-check our budget against Flammenkamp's file.** Done: 13 of 13 windows agree, and the budget
+   behaves like (log x)^-2 with a slow extra decline (`next_hun/night6/FAR.md`, last section).
 
 ## Papers I couldn't access
 
 - T. H. Tran, "Nombres hautement composés de Ramanujan généralisés", C. R. Acad. Sci. Paris Sér. A–B 282
   (1976), no. 17, A939–A942. The conditional proof of the conjecture. Not online (Comptes rendus of 1976
   aren't on Gallica or Numdam).
-- G. Rhin, "Approximants de Padé et mesures effectives d'irrationalité", Séminaire de Théorie des Nombres,
-  Paris 1985–86, Progr. Math. 71, Birkhäuser (1987), 155–164. Paywalled; superseded by the 2026 bounds.
 - N. I. Feldman, "Improved estimate for a linear form of the logarithms of algebraic numbers", Mat. Sb.
   75 (1968). Superseded.
 - C. J. Mozzochi, "On the difference between consecutive primes", J. Number Theory 24 (1986). Superseded
@@ -126,3 +125,5 @@ and 5 (level 4) varying.
   `reference/papers/`, but this laptop has no PostScript reader (Ghostscript isn't installed).
 - Not fetched, but open access: Bouchelaghem–He–Li–Wu, J. Korean Math. Soc. 61 (2024) 293–307
   (https://jkms.kms.or.kr/journal/view.html?uid=2943); Erdős–Nicolas 1975 (Numdam).
+- Since found by Thomas (in the inbox, 30 December): G. Rhin, "Approximants de Padé et mesures effectives
+  d'irrationalité" (1987). Superseded by the 2026 bounds.
