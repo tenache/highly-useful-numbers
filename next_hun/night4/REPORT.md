@@ -20,4 +20,26 @@ Thomas asked: build what can be built in Rust, since it is faster. Laptop until 
 | `night4/guard.ps1`: runs a job, logs peak memory, kills it below 6 GB free or at 08:40 | used for every job tonight |
 
 ## 3. Results
-(filled in below as the runs finish)
+### 3.1 The jobs night 3 lost, and larger sweeps (`queue.log`)
+| Job | HCN in zone | Full family fails | Active fails | Narrow fails | Time, peak memory |
+|---|---|---|---|---|---|
+| Sweep 700,000 (rerun, 8 threads, old generator) | 233 | 0 | 2 | 1 | 49.7 GB |
+| Sweep 1,000,000 | 191 | 0 | 0 | 1 | 73 s, 0.82 GB |
+| Sweep 1,500,000 | 252 | 0 | 2 (+8 unsure) | 0 | 70 s, 1.13 GB |
+| Sweep 2,000,000 | 248 | 0 | 1 (+7 unsure) | 1 | 188 s, 1.45 GB |
+| **Zone 100,000–101,800** | **103,442** | **0** | **2,423 (2.3%)** | **0** | 338 s, 0.31 GB |
+
+- **The full family rules out every HCN tested, up to 2,000,000 digits.**
+- In the 100,000-digit zone the active-failure share is flat: 2.0–2.9% in every 150-digit stretch (worst gain −9 to −13).
+  So the large swings between night 3's single zones (0.4% at 30k, 10.1% at 40k, 8.6% at 160k) are not clustering
+  inside a zone at this scale: they vary from one size to another.
+
+### 3.2 The certificate, extended past Team B's 22,001 digits (`cert_*.tsv`, `certify.log`)
+- Exact data to 30,000 digits: 1,465,781 HCN. Equal to Team B's on all 1,064,888 shared rows (levels and h).
+- **Every h-record from 962 to 30,000 digits is ruled out by a level swap**: Team B's 5,104 to 22,001 again, now
+  by direct swaps instead of their inheritance argument, plus all 1,730 from 21,900 to 30,000.
+
+### 3.3 Team B's counting step past 22,001 digits (`estep_22001_30000.tsv`)
+- 1,645 pure steps; |E| ≤ 8 (mean 0.17); **margin |A_S| + |F| − |E| ≥ 10 and Δ_S ≥ 0 on every step.**
+- At the 126 steps where Loss grows, the smallest Δ_S is 875, against 5,427 in Team B's 15,000–22,001 band. The
+  minimum does not grow steadily with size.
