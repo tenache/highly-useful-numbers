@@ -5,8 +5,10 @@ param(
     [Parameter(Mandatory)] [string] $Exe,
     [Parameter(Mandatory)] [string] $ArgLine,
     [double] $MinFreeGB = 6,
-    [string] $ErrFile = ""
+    [string] $ErrFile = "",
+    [string] $StopAt = ""   # "HH:mm": kill the job at this time of day
 )
+$deadline = if ($StopAt) { [datetime]::ParseExact($StopAt, "HH:mm", $null) } else { [datetime]::MaxValue }
 $psi = New-Object System.Diagnostics.ProcessStartInfo
 $psi.FileName = $Exe
 $psi.Arguments = $ArgLine
@@ -23,7 +25,8 @@ while (-not $p.HasExited) {
     try { $p.Refresh(); $ws = $p.WorkingSet64 / 1GB; if ($ws -gt $peak) { $peak = $ws } } catch {}
     $free = (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1MB
     if ($free -lt $minFree) { $minFree = $free }
-    if ($free -lt $MinFreeGB) { try { $p.Kill() } catch {}; $killed = $true; break }
+    if ($free -lt $MinFreeGB) { try { $p.Kill() } catch {}; $killed = "free memory below $MinFreeGB GB"; break }
+    if ((Get-Date) -gt $deadline) { try { $p.Kill() } catch {}; $killed = "past $StopAt"; break }
     Start-Sleep -Milliseconds 1000
 }
 $p.WaitForExit()
@@ -31,4 +34,4 @@ $err = $errTask.Result
 if ($ErrFile) { Add-Content -Path $ErrFile -Value $err -Encoding utf8 }
 $code = if ($killed) { -1 } else { $p.ExitCode }
 $secs = ((Get-Date) - $t0).TotalSeconds
-"rc={0} secs={1:N0} peak_GB={2:N2} min_free_GB={3:N1}{4}" -f $code, $secs, $peak, $minFree, $(if ($killed) { " KILLED (free memory below $MinFreeGB GB)" } else { "" })
+"rc={0} secs={1:N0} peak_GB={2:N2} min_free_GB={3:N1}{4}" -f $code, $secs, $peak, $minFree, $(if ($killed) { " KILLED ($killed)" } else { "" })

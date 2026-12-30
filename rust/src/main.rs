@@ -5,9 +5,10 @@
 //!
 //!   hun hcount  <levels.npy> <out_h.npy> [threads]
 //!       h[j] = how many table rows i <= j divide row j (the table starts at 2, so U = h + 1).
-//!   hun hcount2 <levels.npy> <out_h.npy> [threads]
+//!   hun hcount2 <levels.npy> <out_h.npy> [threads] [prev_levels.npy prev_h.npy]
 //!       The same h, exact and much faster (Team B): every row before f(j) = min_k (first row whose running
-//!       maximum of c_k exceeds c_k(j)) divides row j, so only the band [f(j), j] is scanned.
+//!       maximum of c_k exceeds c_k(j)) divides row j, so only the band [f(j), j] is scanned. With a previous
+//!       run's levels and h (a prefix of these rows, checked), only the new rows are counted.
 //!   hun squares <levels.npy> <h.npy> <dg.npy> <out.tsv> [threads]
 //!       For every h-record past 961 digits, the best level swap of three kinds (as squares.py):
 //!       full (1-4 added primes from the first 15 and the next prime at each level), narrow (next 1-3
@@ -191,7 +192,18 @@ fn main() {
                 }
                 pm[j] = cur;
             }
-            let h = par_map(n, th, 256, |j| {
+            let mut start = 0usize;
+            let mut prev_h: Vec<i64> = Vec::new();
+            if let (Some(pl), Some(ph)) = (a.get(5), a.get(6)) {
+                let prows = load_levels(pl);
+                prev_h = npy::read_i64_1d(ph).unwrap();
+                assert_eq!(prows.len(), prev_h.len(), "previous levels and h differ in length");
+                assert!(prows.len() <= n && prows.iter().zip(rows.iter()).all(|(x, y)| x == y), "previous levels are not a prefix of these");
+                start = prows.len();
+                eprintln!("hcount2: reusing h of the first {start} rows");
+            }
+            let hn = par_map(n - start, th, 256, |t| {
+                let j = start + t;
                 let mut f = j;
                 for k in 0..KL {
                     let v = rows[j][k] + 1;
@@ -208,6 +220,8 @@ fn main() {
                 }
                 f as i64 + count_div(&rows[f..=j], &rows[j])
             });
+            let mut h = prev_h;
+            h.extend(hn);
             npy::write_i64_1d(&a[3], &h).unwrap();
             eprintln!("hcount2: {} rows in {:.1}s", n, t0.elapsed().as_secs_f64());
         }
