@@ -2,6 +2,21 @@
 
 Thomas asked: build what can be built in Rust, since it is faster. Laptop until 9 am.
 
+## Summary
+- **Night 3's crash was the laptop running out of memory** (one job alone peaked at 49.7 GB). The generator now
+  keeps only what it needs: same output, about 50 times less memory, and 1,000,000 digits runs in 0.8 GB.
+- **Every h-record from 962 to 50,000 digits (10,748) is ruled out by a level swap**, with exact data from 2 up.
+  Team B had 22,001. New Rust commands `certify` and `estep`; every new record also rechecked by brute force in
+  Python (section 3.2).
+- **Team B's open counting step holds on every pure step from 22,001 to 50,000 digits** (5,445 steps, margin ≥ 10).
+- **γ to 2,000,000 digits: 0.211 ± 0.010**, lower than Team A's 0.229 and drifting down, far below the 0.29 that RH
+  needs.
+- **C3 holds at all 113 level-2 resets from 9,000 to 50,000 digits**; its 10 failures are all below 9,000.
+- **R1b (jump form) holds four times further out**: every jump costing ≤ 0.2·B is taken (2,175 steps).
+- **A prime gap 19 times the natural size breaks the small-prime-free swaps** for up to 97% of records while it is
+  crossed (no effect in the real world): the first direct look at why Proposition G needs a gap bound.
+- **The full swap family rules out every HCN tested, in zones and sweeps up to 2,000,000 digits.**
+
 ## 1. What happened to night 3
 - The laptop crashed at 03:20 (Windows: "restarted without shutting down cleanly", event 41).
 - The first queue (10,000–200,000 digits) and the sweep to 500,000 digits had finished; the 700,000-digit sweep
