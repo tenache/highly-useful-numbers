@@ -96,3 +96,23 @@ Team A's 42 sizes (1,000–260,000 digits) plus 10 new ones from 300,000 to 2,00
 - At the other records the active family fails 2.4% of the time.
 - The gap after the last squared prime does not predict the failures (AUC 0.55, permutation p = 0.60), as Team B
   found on 88 resets. It matters for the proof (Proposition G), not for what happens at these sizes.
+
+### 3.6 R1b, the synthetic-gap test, four times further out (`gap/`, `gap.sh`)
+Team A removed the primes after 271 (5,200–13,500 digits). Here: the primes after 997, up to 1030, 1060 or 1090
+(next prime 1031, 1061, 1091: gaps 34, 64, 94, where natural gaps are about 7), over 57,000–70,500 digits, plus
+an unmodified control. While y is in the gap, carrying q'² is a pure jump of cost ε·ln(q'/y).
+
+**Steps where some HCN carries q'², by the jump's cost:**
+
+| Cost of the jump | Gap 34 | Gap 64 | Gap 94 | No gap |
+|---|---|---|---|---|
+| ≤ 0.1·B | 100% (356 steps) | 100% (335) | 100% (388) | 100% (2,302) |
+| 0.1–0.2·B | 100% (317) | 100% (362) | 100% (417) | 100% (10) |
+| 0.2–0.3·B | — | 94% (444) | 100% (240) | — |
+| 0.3–0.4·B | — | 15% (119) | 49% (470) | — |
+| ≥ 0.4·B | — | — | 0% (371) | — |
+
+- **HCN jump a gap up to 13 times the natural size every time the jump costs at most 0.2·B (2,175 steps)**, the same
+  allocation constant Team A found at a quarter of the size. The first HCN carrying q'² comes at 0.20, 0.32 and
+  0.39·B (Team A: 0.30–0.52).
+- So R1b in jump form ("the chain uses every jump of cost ≤ c·B", c ≈ 0.2) holds at this size too.

@@ -1,0 +1,20 @@
+== 998_1030: steps in scope 673, gap sizes [np.int64(34)]
+   cost/B [0.0,0.1):  356 steps, q'^2 carried by some HCN: 1.00
+   cost/B [0.1,0.2):  317 steps, q'^2 carried by some HCN: 1.00
+   first step with an HCN carrying q'^2: y = 997.1, q' = 1031, cost/B = 0.20, B = 9.99e-03
+== 998_1060: steps in scope 1260, gap sizes [np.int64(64)]
+   cost/B [0.0,0.1):  335 steps, q'^2 carried by some HCN: 1.00
+   cost/B [0.1,0.2):  362 steps, q'^2 carried by some HCN: 1.00
+   cost/B [0.2,0.3):  444 steps, q'^2 carried by some HCN: 0.94
+   cost/B [0.3,0.4):  119 steps, q'^2 carried by some HCN: 0.15
+   first step with an HCN carrying q'^2: y = 1001.5, q' = 1061, cost/B = 0.32, B = 1.07e-02
+== 998_1090: steps in scope 1886, gap sizes [np.int64(94)]
+   cost/B [0.0,0.1):  388 steps, q'^2 carried by some HCN: 1.00
+   cost/B [0.1,0.2):  417 steps, q'^2 carried by some HCN: 1.00
+   cost/B [0.2,0.3):  240 steps, q'^2 carried by some HCN: 1.00
+   cost/B [0.3,0.4):  470 steps, q'^2 carried by some HCN: 0.49
+   cost/B [0.4,0.6):  371 steps, q'^2 carried by some HCN: 0.00
+   first step with an HCN carrying q'^2: y = 1017.8, q' = 1091, cost/B = 0.39, B = 1.05e-02
+== none: steps in scope 2315, gap sizes [np.int64(2), np.int64(4), np.int64(6), np.int64(8), np.int64(10), np.int64(12)]
+   cost/B [0.0,0.1): 2302 steps, q'^2 carried by some HCN: 1.00
+   cost/B [0.1,0.2):   10 steps, q'^2 carried by some HCN: 1.00
