@@ -113,3 +113,32 @@ that lead n by exactly one at levels of S (and nowhere more).
 - Main line: an explicit injection E → A_S ∪ F, guided by the d = n·P'/X shape: which A element does each E
   element "come from"?
 - Play track: the partition picture (Young-lattice counting of corners); and Thomas's tree (re-grafting P').
+
+## 7. C3 made explicit with Dudek (30 December, evening; `c3_dudek.py`)
+Dudek 2015 Thm 2 under RH (PALOMAR-2026-11-01-000028, plus the zero count HSWN70 as a hypothesis): for every
+t ≥ 2 a prime lies in [t − D(t), t], D(t) = (4/π)√t·ln t. At a level-2 reset the next prime q past y then costs at
+most W = ε·ln(1 + D(y)/y). Compared with the largest benefit B of the step (52 + 42 sizes, 2,585 steps,
+1,000 to 2,000,000 digits; fit B ≈ 0.085·x^−0.202 from 34k digits, 0.102·x^−0.217 overall):
+
+| x (largest prime) | ≈ digits | Dudek's worst cost / B | cost of a ln²y gap / B |
+|---|---|---|---|
+| 10^5.3 | 10^5.0 (certificate end) | 1.78 | 0.30 |
+| 10^7 | 10^6.6 | 1.34 | 0.09 |
+| 10^8 | 10^7.6 | 1.11 | 0.04 |
+| 10^10 | 10^9.6 | 0.75 | 0.01 |
+| 10^15 | 10^14.6 | 0.27 | 0 |
+| 10^20 | 10^19.6 | 0.09 | 0 |
+
+- Measured (real primes): the actual next prime costs a median 0.017·B and at most 0.084·B from 34k digits
+  (0.033·B from 300k). Data: q is squared 99% of the time when its cost ≤ 0.1·B.
+- **Dudek alone gets W ≤ B from about x = 10^8.5 (≈ 10^8 digits) and W ≤ 0.1·B from about x = 10^20.**
+- **Below that, known primes do it.** Maximal prime gaps are verified up to 4·10^18 (Oliveira e Silva, Herzog,
+  Pardi, Math. Comp. 83, 2014, the same paper as the Goldbach entry's `EvenGoldbachUpTo`); every one is
+  < ln² p. That covers y ≤ 4·10^18, i.e. x ≤ 10^31.8, where a ln² y gap costs ≤ 0.1·B from x ≈ 10^7.
+  Overlap with Dudek (from 10^20) is wide. So **the prime side of C3 is explicit at every size**:
+  certificate (to 95,900 digits) → real primes → verified gap tables (to x = 10^31.8) → Dudek.
+- **What is not explicit: R1**, the HCN side. These ratios use the *measured* B (γ ≈ 0.20–0.22) and the
+  *measured* allocation (cost ≤ 0.1·B ⇒ squared). Provably, Theorem B under RH only gives B ≳ x^−0.302; then
+  W/B ~ x^{0.0098}·(ln x)^C grows and Dudek never closes it (the exponent 0.302 vs θ/2 = 0.2925, as in plan3).
+  No explicit constant fixes an exponent. C3 now waits only on R1: a lower bound B ≥ x^{−γ} with γ < 0.2925
+  (any γ < θ/2 works with Dudek; 0.227 is Nicolas's prediction), plus allocation (R1b).
