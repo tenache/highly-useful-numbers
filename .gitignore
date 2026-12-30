@@ -6,3 +6,4 @@ state.pkl
 test_run/
 hunlean/.lake/
 lean_setup.log
+rust/target*/
