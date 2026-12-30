@@ -1,0 +1,1681 @@
+   1099.3 r=362 |L|=65->73 |E|=8 |F|=0  c(n)[2..6]=[np.int32(26), np.int32(9), np.int32(5), np.int32(4), np.int32(3)]
+     E: idx    +34 (rel. to n)  d/P' levels - c(n): 9:-1 10:-1 15:-1 16:-1 17:-1 18:-1
+     E: idx    +41 (rel. to n)  d/P' levels - c(n): 10:-1 14:-1 15:-1 16:-1 17:-1 18:-1
+     E: idx    +45 (rel. to n)  d/P' levels - c(n): 9:-1 10:-1 16:-1 17:-1 18:-1
+     E: idx    +48 (rel. to n)  d/P' levels - c(n): 10:-1 15:-1 16:-1 17:-1 18:-1
+     E: idx    +53 (rel. to n)  d/P' levels - c(n): 14:-1 15:-1 16:-1 17:-1 18:-1
+     E: idx    +57 (rel. to n)  d/P' levels - c(n): 10:-1 16:-1 17:-1 18:-1
+     E: idx    +62 (rel. to n)  d/P' levels - c(n): 15:-1 16:-1 17:-1 18:-1
+     E: idx    +73 (rel. to n)  d/P' levels - c(n): 16:-1 17:-1 18:-1
+   1129.1 r=371 |L|=65->67 |E|=2 |F|=0  c(n)[2..6]=[np.int32(25), np.int32(9), np.int32(6), np.int32(4), np.int32(3)]
+     E: idx    +48 (rel. to n)  d/P' levels - c(n): 4:-1 15:-1 16:-1
+     E: idx    +81 (rel. to n)  d/P' levels - c(n): 15:-1 16:-1
+   1168.7 r=382 |L|=77->71 |E|=1 |F|=7  c(n)[2..6]=[np.int32(26), np.int32(9), np.int32(6), np.int32(4), np.int32(3)]
+     E: idx    +85 (rel. to n)  d/P' levels - c(n): 15:-1 16:-1
+     F: idx   -239  g levels - c(n): 2:-2 4:-1 5:-1 7:-1 10:-1 16:-1
+     F: idx   -228  g levels - c(n): 2:-2 4:-1 5:-1 7:-1 10:-1
+     F: idx   -221  g levels - c(n): 2:-2 4:-1 5:-1 7:-1 16:-1
+     F: idx   -214  g levels - c(n): 2:-2 4:-1 5:-1 7:-1
+     F: idx   -192  g levels - c(n): 2:-2 5:-1 7:-1 10:-1
+     F: idx   -185  g levels - c(n): 2:-2 5:-1 7:-1 16:-1
+     F: idx   -176  g levels - c(n): 2:-2 5:-1 7:-1
+   1232.4 r=400 |L|=80->82 |E|=3 |F|=1  c(n)[2..6]=[np.int32(27), np.int32(9), np.int32(6), np.int32(4), np.int32(3)]
+     E: idx    +61 (rel. to n)  d/P' levels - c(n): 4:-1 16:-1
+     E: idx    +90 (rel. to n)  d/P' levels - c(n): 15:-1 16:-1
+     E: idx   +102 (rel. to n)  d/P' levels - c(n): 16:-1
+     F: idx   -117  g levels - c(n): 2:-1 7:-1 14:-1 15:-1 16:-1
+   1255.1 r=406 |L|=91->90 |E|=3 |F|=4  c(n)[2..6]=[np.int32(28), np.int32(9), np.int32(6), np.int32(4), np.int32(3)]
+     E: idx    -90 (rel. to n)  d/P' levels - c(n): 2:-2 5:-1 7:-1 10:-1
+     E: idx    -83 (rel. to n)  d/P' levels - c(n): 2:-2 5:-1 7:-1 16:-1
+     E: idx    -73 (rel. to n)  d/P' levels - c(n): 2:-2 5:-1 7:-1
+     F: idx   -337  g levels - c(n): 2:-4 7:-1 10:-1 15:-1 16:-1
+     F: idx   -280  g levels - c(n): 2:-3 5:-1 7:-1 10:-1
+     F: idx   -272  g levels - c(n): 2:-3 5:-1 7:-1 16:-1
+     F: idx   -262  g levels - c(n): 2:-3 5:-1 7:-1
+   1265.4 r=409 |L|=89->81 |E|=2 |F|=10  c(n)[2..6]=[np.int32(28), np.int32(9), np.int32(6), np.int32(4), np.int32(3)]
+     E: idx    +53 (rel. to n)  d/P' levels - c(n): 4:-1 10:-1 16:-1
+     E: idx    +66 (rel. to n)  d/P' levels - c(n): 4:-1 10:-1
+     F: idx   -364  g levels - c(n): 2:-4 4:-1 7:-1 10:-1 16:-1
+     F: idx   -351  g levels - c(n): 2:-4 4:-1 7:-1 10:-1
+     F: idx   -345  g levels - c(n): 2:-4 4:-1 7:-1 16:-1
+     F: idx   -336  g levels - c(n): 2:-4 4:-1 10:-1 16:-1
+     F: idx   -334  g levels - c(n): 2:-4 4:-1 7:-1
+     F: idx   -328  g levels - c(n): 2:-4 4:-1 10:-1
+     F: idx   -323  g levels - c(n): 2:-4 7:-1 10:-1 16:-1
+     F: idx   -312  g levels - c(n): 2:-4 7:-1 10:-1
+     F: idx   -306  g levels - c(n): 2:-4 7:-1 16:-1
+     F: idx   -297  g levels - c(n): 2:-4 7:-1
+   1291.7 r=416 |L|=87->90 |E|=3 |F|=0  c(n)[2..6]=[np.int32(29), np.int32(9), np.int32(6), np.int32(4), np.int32(3)]
+     E: idx     +1 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 16:-1
+     E: idx    +29 (rel. to n)  d/P' levels - c(n): 2:-1 15:-1 16:-1
+     E: idx    +41 (rel. to n)  d/P' levels - c(n): 2:-1 16:-1
+   1305.5 r=420 |L|=82->90 |E|=9 |F|=1  c(n)[2..6]=[np.int32(29), np.int32(9), np.int32(6), np.int32(4), np.int32(3)]
+     E: idx    +34 (rel. to n)  d/P' levels - c(n): 4:-1 7:-1 10:-1 16:-1
+     E: idx    +50 (rel. to n)  d/P' levels - c(n): 4:-1 7:-1 16:-1
+     E: idx    +59 (rel. to n)  d/P' levels - c(n): 7:-1 10:-1 15:-1 16:-1
+     E: idx    +67 (rel. to n)  d/P' levels - c(n): 7:-1 14:-1 15:-1 16:-1
+     E: idx    +70 (rel. to n)  d/P' levels - c(n): 7:-1 10:-1 16:-1
+     E: idx    +74 (rel. to n)  d/P' levels - c(n): 7:-1 15:-1 16:-1
+     E: idx    +82 (rel. to n)  d/P' levels - c(n): 10:-1 15:-1 16:-1
+     E: idx    +85 (rel. to n)  d/P' levels - c(n): 7:-1 16:-1
+     E: idx    +92 (rel. to n)  d/P' levels - c(n): 10:-1 16:-1
+     F: idx   -127  g levels - c(n): 2:-1 7:-1 14:-1 15:-1 16:-1
+   1345.7 r=431 |L|=67->70 |E|=3 |F|=0  c(n)[2..6]=[np.int32(30), np.int32(9), np.int32(6), np.int32(4), np.int32(3)]
+     E: idx     +1 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 16:-1
+     E: idx    +27 (rel. to n)  d/P' levels - c(n): 2:-1 15:-1 16:-1
+     E: idx    +38 (rel. to n)  d/P' levels - c(n): 2:-1 16:-1
+   1352.7 r=433 |L|=69->71 |E|=2 |F|=0  c(n)[2..6]=[np.int32(30), np.int32(9), np.int32(6), np.int32(4), np.int32(3)]
+     E: idx    +24 (rel. to n)  d/P' levels - c(n): 4:-1 7:-1 9:-1 10:-1
+     E: idx    +65 (rel. to n)  d/P' levels - c(n): 7:-1 9:-1 10:-1
+   1373.6 r=439 |L|=69->77 |E|=8 |F|=0  c(n)[2..6]=[np.int32(30), np.int32(9), np.int32(6), np.int32(4), np.int32(3)]
+     E: idx    +33 (rel. to n)  d/P' levels - c(n): 4:-1 7:-1 10:-1 16:-1
+     E: idx    +48 (rel. to n)  d/P' levels - c(n): 4:-1 7:-1 16:-1
+     E: idx    +59 (rel. to n)  d/P' levels - c(n): 7:-1 10:-1 15:-1 16:-1
+     E: idx    +71 (rel. to n)  d/P' levels - c(n): 7:-1 10:-1 16:-1
+     E: idx    +75 (rel. to n)  d/P' levels - c(n): 7:-1 15:-1 16:-1
+     E: idx    +83 (rel. to n)  d/P' levels - c(n): 10:-1 15:-1 16:-1
+     E: idx    +87 (rel. to n)  d/P' levels - c(n): 7:-1 16:-1
+     E: idx    +93 (rel. to n)  d/P' levels - c(n): 10:-1 16:-1
+   1855.0 r=572 |L|=91->100 |E|=9 |F|=0  c(n)[2..6]=[np.int32(32), np.int32(11), np.int32(6), np.int32(4), np.int32(3)]
+     E: idx    +33 (rel. to n)  d/P' levels - c(n): 4:-1 11:-1 16:-1 17:-1 18:-1
+     E: idx    +40 (rel. to n)  d/P' levels - c(n): 7:-1 11:-1 15:-1 16:-1 17:-1 18:-1
+     E: idx    +50 (rel. to n)  d/P' levels - c(n): 10:-1 11:-1 15:-1 16:-1 17:-1 18:-1
+     E: idx    +55 (rel. to n)  d/P' levels - c(n): 7:-1 11:-1 16:-1 17:-1 18:-1
+     E: idx    +63 (rel. to n)  d/P' levels - c(n): 10:-1 11:-1 16:-1 17:-1 18:-1
+     E: idx    +68 (rel. to n)  d/P' levels - c(n): 11:-1 15:-1 16:-1 17:-1 18:-1
+     E: idx    +72 (rel. to n)  d/P' levels - c(n): 7:-1 16:-1 17:-1 18:-1
+     E: idx    +79 (rel. to n)  d/P' levels - c(n): 11:-1 16:-1 17:-1 18:-1
+     E: idx    +94 (rel. to n)  d/P' levels - c(n): 16:-1 17:-1 18:-1
+   1900.6 r=584 |L|=97->98 |E|=1 |F|=0  c(n)[2..6]=[np.int32(33), np.int32(11), np.int32(6), np.int32(4), np.int32(3)]
+     E: idx    -15 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 11:-1 18:-1
+   1950.0 r=597 |L|=100->97 |E|=1 |F|=4  c(n)[2..6]=[np.int32(34), np.int32(11), np.int32(6), np.int32(4), np.int32(3)]
+     E: idx    +50 (rel. to n)  d/P' levels - c(n): 4:-1 11:-1 17:-1 18:-1
+     F: idx   -322  g levels - c(n): 2:-4 10:-1 11:-1 17:-1 18:-1
+     F: idx   -215  g levels - c(n): 2:-2 7:-1 11:-1 15:-1 16:-1 17:-1 18:-1
+     F: idx   -208  g levels - c(n): 2:-2 10:-1 11:-1 15:-1 16:-1 17:-1 18:-1
+     F: idx   -191  g levels - c(n): 2:-2 11:-1 15:-1 16:-1 17:-1 18:-1
+   1961.0 r=600 |L|=96->97 |E|=2 |F|=1  c(n)[2..6]=[np.int32(34), np.int32(11), np.int32(6), np.int32(4), np.int32(3)]
+     E: idx    +38 (rel. to n)  d/P' levels - c(n): 3:-1 7:-1 18:-1
+     E: idx    +51 (rel. to n)  d/P' levels - c(n): 3:-1 7:-1
+     F: idx   -271  g levels - c(n): 2:-3 4:-1 11:-1 18:-1
+   1982.9 r=606 |L|=92->96 |E|=4 |F|=0  c(n)[2..6]=[np.int32(34), np.int32(11), np.int32(6), np.int32(4), np.int32(3)]
+     E: idx     -4 (rel. to n)  d/P' levels - c(n): 3:-1 7:-1 10:-1 11:-1 17:-1 18:-1
+     E: idx     +7 (rel. to n)  d/P' levels - c(n): 3:-1 7:-1 10:-1 11:-1 18:-1
+     E: idx    +20 (rel. to n)  d/P' levels - c(n): 3:-1 10:-1 11:-1 17:-1 18:-1
+     E: idx    +32 (rel. to n)  d/P' levels - c(n): 3:-1 10:-1 11:-1 18:-1
+   1990.2 r=608 |L|=92->97 |E|=5 |F|=0  c(n)[2..6]=[np.int32(34), np.int32(11), np.int32(6), np.int32(4), np.int32(3)]
+     E: idx    -19 (rel. to n)  d/P' levels - c(n): 2:-1 7:-1 11:-1 16:-1 17:-1 18:-1
+     E: idx    -11 (rel. to n)  d/P' levels - c(n): 2:-1 10:-1 11:-1 16:-1 17:-1 18:-1
+     E: idx     -2 (rel. to n)  d/P' levels - c(n): 2:-1 7:-1 16:-1 17:-1 18:-1
+     E: idx     +4 (rel. to n)  d/P' levels - c(n): 2:-1 11:-1 16:-1 17:-1 18:-1
+     E: idx    +19 (rel. to n)  d/P' levels - c(n): 2:-1 16:-1 17:-1 18:-1
+   2041.4 r=622 |L|=83->86 |E|=3 |F|=0  c(n)[2..6]=[np.int32(34), np.int32(11), np.int32(6), np.int32(4), np.int32(3)]
+     E: idx    +49 (rel. to n)  d/P' levels - c(n): 3:-1 17:-1 18:-1
+     E: idx    +59 (rel. to n)  d/P' levels - c(n): 3:-1 18:-1
+     E: idx    +68 (rel. to n)  d/P' levels - c(n): 3:-1
+   2109.6 r=640 |L|=80->85 |E|=5 |F|=0  c(n)[2..6]=[np.int32(35), np.int32(11), np.int32(6), np.int32(4), np.int32(3)]
+     E: idx    -16 (rel. to n)  d/P' levels - c(n): 2:-1 7:-1 11:-1 16:-1 17:-1 18:-1
+     E: idx     -9 (rel. to n)  d/P' levels - c(n): 2:-1 10:-1 11:-1 16:-1 17:-1 18:-1
+     E: idx     -2 (rel. to n)  d/P' levels - c(n): 2:-1 7:-1 16:-1 17:-1 18:-1
+     E: idx     +4 (rel. to n)  d/P' levels - c(n): 2:-1 11:-1 16:-1 17:-1 18:-1
+     E: idx    +16 (rel. to n)  d/P' levels - c(n): 2:-1 16:-1 17:-1 18:-1
+   2144.9 r=649 |L|=80->82 |E|=2 |F|=0  c(n)[2..6]=[np.int32(36), np.int32(11), np.int32(6), np.int32(4), np.int32(3)]
+     E: idx    +52 (rel. to n)  d/P' levels - c(n): 3:-1 11:-1 18:-1
+     E: idx    +61 (rel. to n)  d/P' levels - c(n): 3:-1 11:-1
+   2369.4 r=709 |L|=88->92 |E|=4 |F|=0  c(n)[2..6]=[np.int32(36), np.int32(11), np.int32(7), np.int32(4), np.int32(4)]
+     E: idx    +75 (rel. to n)  d/P' levels - c(n): 7:-1 11:-1 17:-1 18:-1
+     E: idx    +86 (rel. to n)  d/P' levels - c(n): 7:-1 11:-1 18:-1
+     E: idx   +107 (rel. to n)  d/P' levels - c(n): 7:-1 18:-1
+     E: idx   +118 (rel. to n)  d/P' levels - c(n): 7:-1
+   2410.5 r=720 |L|=88->92 |E|=4 |F|=0  c(n)[2..6]=[np.int32(36), np.int32(11), np.int32(7), np.int32(4), np.int32(4)]
+     E: idx    +42 (rel. to n)  d/P' levels - c(n): 6:-1 7:-1 11:-1 17:-1 18:-1
+     E: idx    +53 (rel. to n)  d/P' levels - c(n): 6:-1 7:-1 11:-1 18:-1
+     E: idx    +61 (rel. to n)  d/P' levels - c(n): 6:-1 7:-1 17:-1 18:-1
+     E: idx    +75 (rel. to n)  d/P' levels - c(n): 6:-1 7:-1 18:-1
+   2453.8 r=731 |L|=96->98 |E|=2 |F|=0  c(n)[2..6]=[np.int32(37), np.int32(11), np.int32(7), np.int32(4), np.int32(4)]
+     E: idx    +24 (rel. to n)  d/P' levels - c(n): 4:-1 7:-1 11:-1 17:-1 18:-1
+     E: idx    +36 (rel. to n)  d/P' levels - c(n): 4:-1 7:-1 11:-1 18:-1
+   2476.3 r=737 |L|=92->80 |E|=4 |F|=16  c(n)[2..6]=[np.int32(37), np.int32(11), np.int32(7), np.int32(4), np.int32(4)]
+     E: idx    +76 (rel. to n)  d/P' levels - c(n): 7:-1 11:-1 17:-1 18:-1
+     E: idx    +87 (rel. to n)  d/P' levels - c(n): 7:-1 11:-1 18:-1
+     E: idx   +109 (rel. to n)  d/P' levels - c(n): 7:-1 18:-1
+     E: idx   +120 (rel. to n)  d/P' levels - c(n): 7:-1
+     F: idx   -299  g levels - c(n): 2:-2 4:-1 6:-1 11:-1 17:-1 18:-1
+     F: idx   -295  g levels - c(n): 2:-2 4:-1 6:-1 10:-1 11:-1
+     F: idx   -287  g levels - c(n): 2:-2 4:-1 6:-1 11:-1 18:-1
+     F: idx   -282  g levels - c(n): 2:-2 4:-1 6:-1 17:-1 18:-1
+     F: idx   -277  g levels - c(n): 2:-2 4:-1 6:-1 11:-1
+     F: idx   -271  g levels - c(n): 2:-2 4:-1 6:-1 18:-1
+     F: idx   -268  g levels - c(n): 2:-2 4:-1 11:-1 17:-1 18:-1
+     F: idx   -265  g levels - c(n): 2:-2 4:-1 7:-1 18:-1
+     F: idx   -258  g levels - c(n): 2:-2 4:-1 6:-1
+     F: idx   -256  g levels - c(n): 2:-2 4:-1 11:-1 18:-1
+     F: idx   -254  g levels - c(n): 2:-2 4:-1 7:-1
+     F: idx   -250  g levels - c(n): 2:-2 4:-1 17:-1 18:-1
+     F: idx   -246  g levels - c(n): 2:-2 4:-1 11:-1
+     F: idx   -239  g levels - c(n): 2:-2 4:-1 18:-1
+     F: idx   -229  g levels - c(n): 2:-2 6:-1 11:-1
+     F: idx   -224  g levels - c(n): 2:-2 4:-1
+   2609.4 r=772 |L|=92->92 |E|=1 |F|=1  c(n)[2..6]=[np.int32(37), np.int32(12), np.int32(7), np.int32(4), np.int32(4)]
+     E: idx   +143 (rel. to n)  d/P' levels - c(n): 11:-1
+     F: idx   -156  g levels - c(n): 3:-1 6:-1 10:-1 11:-1 18:-1
+   2761.7 r=811 |L|=140->146 |E|=9 |F|=3  c(n)[2..6]=[np.int32(39), np.int32(12), np.int32(7), np.int32(4), np.int32(4)]
+     E: idx     +1 (rel. to n)  d/P' levels - c(n): 3:-1 6:-1 11:-1 17:-1 18:-1 19:-1
+     E: idx    +14 (rel. to n)  d/P' levels - c(n): 3:-1 6:-1 11:-1 18:-1 19:-1
+     E: idx    +20 (rel. to n)  d/P' levels - c(n): 3:-1 6:-1 17:-1 18:-1 19:-1
+     E: idx    +34 (rel. to n)  d/P' levels - c(n): 3:-1 6:-1 18:-1 19:-1
+     E: idx    +38 (rel. to n)  d/P' levels - c(n): 3:-1 11:-1 17:-1 18:-1 19:-1
+     E: idx    +42 (rel. to n)  d/P' levels - c(n): 3:-1 7:-1 18:-1 19:-1
+     E: idx    +53 (rel. to n)  d/P' levels - c(n): 3:-1 11:-1 18:-1 19:-1
+     E: idx    +61 (rel. to n)  d/P' levels - c(n): 3:-1 17:-1 18:-1 19:-1
+     E: idx    +75 (rel. to n)  d/P' levels - c(n): 3:-1 18:-1 19:-1
+     F: idx   -335  g levels - c(n): 2:-2 4:-1 6:-1 11:-1 17:-1 18:-1 19:-1
+     F: idx   -248  g levels - c(n): 2:-2 7:-1 18:-1 19:-1
+     F: idx   -236  g levels - c(n): 2:-2 7:-1 19:-1
+   2814.8 r=825 |L|=132->134 |E|=2 |F|=0  c(n)[2..6]=[np.int32(39), np.int32(12), np.int32(7), np.int32(4), np.int32(4)]
+     E: idx    +76 (rel. to n)  d/P' levels - c(n): 7:-1 11:-1 17:-1 18:-1 19:-1
+     E: idx    +89 (rel. to n)  d/P' levels - c(n): 7:-1 11:-1 18:-1 19:-1
+   2845.3 r=833 |L|=133->137 |E|=4 |F|=0  c(n)[2..6]=[np.int32(39), np.int32(12), np.int32(7), np.int32(4), np.int32(4)]
+     E: idx    +61 (rel. to n)  d/P' levels - c(n): 4:-1 6:-1 11:-1
+     E: idx    +81 (rel. to n)  d/P' levels - c(n): 4:-1 6:-1
+     E: idx    +94 (rel. to n)  d/P' levels - c(n): 4:-1 11:-1
+     E: idx   +113 (rel. to n)  d/P' levels - c(n): 4:-1
+   2881.8 r=842 |L|=135->136 |E|=1 |F|=0  c(n)[2..6]=[np.int32(40), np.int32(12), np.int32(7), np.int32(4), np.int32(4)]
+     E: idx   +115 (rel. to n)  d/P' levels - c(n): 7:-1 11:-1
+   2897.1 r=846 |L|=135->136 |E|=1 |F|=0  c(n)[2..6]=[np.int32(40), np.int32(12), np.int32(7), np.int32(4), np.int32(4)]
+     E: idx    +58 (rel. to n)  d/P' levels - c(n): 3:-1 7:-1 19:-1
+   2937.5 r=856 |L|=151->149 |E|=1 |F|=3  c(n)[2..6]=[np.int32(41), np.int32(12), np.int32(7), np.int32(4), np.int32(4)]
+     E: idx    -49 (rel. to n)  d/P' levels - c(n): 3:-1 4:-1 6:-1 11:-1 17:-1 18:-1 19:-1
+     F: idx   -508  g levels - c(n): 2:-4 4:-1 11:-1 17:-1 18:-1 19:-1
+     F: idx   -407  g levels - c(n): 2:-3 4:-1 6:-1 11:-1
+     F: idx   -375  g levels - c(n): 2:-3 4:-1 11:-1
+   2983.4 r=868 |L|=123->125 |E|=2 |F|=0  c(n)[2..6]=[np.int32(41), np.int32(12), np.int32(7), np.int32(4), np.int32(4)]
+     E: idx    -22 (rel. to n)  d/P' levels - c(n): 2:-1 7:-1 11:-1 17:-1 18:-1 19:-1
+     E: idx     -9 (rel. to n)  d/P' levels - c(n): 2:-1 7:-1 11:-1 18:-1 19:-1
+   3006.4 r=874 |L|=124->127 |E|=4 |F|=1  c(n)[2..6]=[np.int32(41), np.int32(12), np.int32(7), np.int32(4), np.int32(4)]
+     E: idx    -37 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 6:-1 11:-1
+     E: idx    -20 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 6:-1
+     E: idx     -6 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 11:-1
+     E: idx    +17 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1
+     F: idx   -413  g levels - c(n): 2:-3 6:-1 11:-1 17:-1 18:-1 19:-1
+   3031.6 r=880 |L|=132->133 |E|=1 |F|=0  c(n)[2..6]=[np.int32(42), np.int32(12), np.int32(7), np.int32(4), np.int32(4)]
+     E: idx    +21 (rel. to n)  d/P' levels - c(n): 2:-1 7:-1 11:-1
+   3035.5 r=881 |L|=133->121 |E|=1 |F|=13  c(n)[2..6]=[np.int32(42), np.int32(12), np.int32(7), np.int32(4), np.int32(4)]
+     E: idx   +132 (rel. to n)  d/P' levels - c(n): 7:-1 19:-1
+     F: idx   -567  g levels - c(n): 2:-4 4:-1 6:-1 11:-1 18:-1 19:-1
+     F: idx   -552  g levels - c(n): 2:-4 4:-1 6:-1 11:-1 19:-1
+     F: idx   -524  g levels - c(n): 2:-4 4:-1 11:-1 18:-1 19:-1
+     F: idx   -515  g levels - c(n): 2:-4 4:-1 17:-1 18:-1 19:-1
+     F: idx   -509  g levels - c(n): 2:-4 4:-1 11:-1 19:-1
+     F: idx   -502  g levels - c(n): 2:-4 4:-1 18:-1 19:-1
+     F: idx   -495  g levels - c(n): 2:-4 6:-1 11:-1 19:-1
+     F: idx   -490  g levels - c(n): 2:-4 4:-1 19:-1
+     F: idx   -483  g levels - c(n): 2:-4 6:-1 11:-1
+     F: idx   -475  g levels - c(n): 2:-4 6:-1 19:-1
+     F: idx   -460  g levels - c(n): 2:-4 11:-1 19:-1
+     F: idx   -442  g levels - c(n): 2:-4 11:-1
+     F: idx   -429  g levels - c(n): 2:-4 19:-1
+   3050.8 r=885 |L|=117->124 |E|=7 |F|=0  c(n)[2..6]=[np.int32(42), np.int32(12), np.int32(7), np.int32(4), np.int32(4)]
+     E: idx    +73 (rel. to n)  d/P' levels - c(n): 6:-1 11:-1 17:-1 18:-1 19:-1
+     E: idx    +88 (rel. to n)  d/P' levels - c(n): 6:-1 11:-1 18:-1 19:-1
+     E: idx   +115 (rel. to n)  d/P' levels - c(n): 11:-1 17:-1 18:-1 19:-1
+     E: idx   +120 (rel. to n)  d/P' levels - c(n): 7:-1 18:-1 19:-1
+     E: idx   +132 (rel. to n)  d/P' levels - c(n): 11:-1 18:-1 19:-1
+     E: idx   +138 (rel. to n)  d/P' levels - c(n): 17:-1 18:-1 19:-1
+     E: idx   +153 (rel. to n)  d/P' levels - c(n): 18:-1 19:-1
+   3066.2 r=889 |L|=121->127 |E|=6 |F|=0  c(n)[2..6]=[np.int32(42), np.int32(12), np.int32(7), np.int32(4), np.int32(4)]
+     E: idx    +43 (rel. to n)  d/P' levels - c(n): 4:-1 6:-1 17:-1 18:-1 19:-1
+     E: idx    +58 (rel. to n)  d/P' levels - c(n): 4:-1 6:-1 18:-1 19:-1
+     E: idx    +69 (rel. to n)  d/P' levels - c(n): 4:-1 6:-1 19:-1
+     E: idx   +102 (rel. to n)  d/P' levels - c(n): 6:-1 17:-1 18:-1 19:-1
+     E: idx   +117 (rel. to n)  d/P' levels - c(n): 6:-1 18:-1 19:-1
+     E: idx   +133 (rel. to n)  d/P' levels - c(n): 6:-1 19:-1
+   3166.2 r=915 |L|=87->88 |E|=1 |F|=0  c(n)[2..6]=[np.int32(42), np.int32(12), np.int32(7), np.int32(4), np.int32(4)]
+     E: idx   +126 (rel. to n)  d/P' levels - c(n): 7:-1 11:-1
+   3194.5 r=922 |L|=99->100 |E|=1 |F|=0  c(n)[2..6]=[np.int32(42), np.int32(12), np.int32(8), np.int32(4), np.int32(4)]
+     E: idx    +30 (rel. to n)  d/P' levels - c(n): 2:-1 17:-1 18:-1 19:-1
+   3233.1 r=932 |L|=90->89 |E|=1 |F|=2  c(n)[2..6]=[np.int32(42), np.int32(12), np.int32(8), np.int32(4), np.int32(4)]
+     E: idx   +100 (rel. to n)  d/P' levels - c(n): 6:-1 11:-1 19:-1
+     F: idx   -402  g levels - c(n): 2:-2 4:-2 6:-1 11:-1 18:-1 19:-1
+     F: idx   -384  g levels - c(n): 2:-2 4:-2 6:-1 11:-1 19:-1
+   3252.4 r=937 |L|=65->66 |E|=1 |F|=0  c(n)[2..6]=[np.int32(42), np.int32(12), np.int32(8), np.int32(4), np.int32(4)]
+     E: idx    +86 (rel. to n)  d/P' levels - c(n): 4:-1 7:-1
+   3304.4 r=950 |L|=104->109 |E|=5 |F|=0  c(n)[2..6]=[np.int32(42), np.int32(13), np.int32(8), np.int32(4), np.int32(4)]
+     E: idx    +17 (rel. to n)  d/P' levels - c(n): 3:-1 6:-1 11:-1 18:-1 19:-1
+     E: idx    +37 (rel. to n)  d/P' levels - c(n): 3:-1 6:-1 18:-1 19:-1
+     E: idx    +57 (rel. to n)  d/P' levels - c(n): 3:-1 11:-1 18:-1 19:-1
+     E: idx    +67 (rel. to n)  d/P' levels - c(n): 3:-1 17:-1 18:-1 19:-1
+     E: idx    +83 (rel. to n)  d/P' levels - c(n): 3:-1 18:-1 19:-1
+   3339.3 r=959 |L|=100->104 |E|=4 |F|=0  c(n)[2..6]=[np.int32(42), np.int32(13), np.int32(8), np.int32(4), np.int32(4)]
+     E: idx   +108 (rel. to n)  d/P' levels - c(n): 6:-1 11:-1 19:-1
+     E: idx   +124 (rel. to n)  d/P' levels - c(n): 6:-1 11:-1
+     E: idx   +133 (rel. to n)  d/P' levels - c(n): 6:-1 19:-1
+     E: idx   +146 (rel. to n)  d/P' levels - c(n): 6:-1
+   3369.5 r=967 |L|=87->89 |E|=2 |F|=0  c(n)[2..6]=[np.int32(42), np.int32(13), np.int32(7), np.int32(4), np.int32(4)]
+     E: idx    +82 (rel. to n)  d/P' levels - c(n): 4:-1 11:-1 12:-1
+     E: idx   +106 (rel. to n)  d/P' levels - c(n): 4:-1 12:-1
+   3585.7 r=1021 |L|=81->85 |E|=4 |F|=0  c(n)[2..6]=[np.int32(44), np.int32(13), np.int32(8), np.int32(4), np.int32(4)]
+     E: idx   +103 (rel. to n)  d/P' levels - c(n): 6:-1 12:-1 18:-1 19:-1
+     E: idx   +123 (rel. to n)  d/P' levels - c(n): 11:-1 12:-1 18:-1 19:-1
+     E: idx   +132 (rel. to n)  d/P' levels - c(n): 12:-1 17:-1 18:-1 19:-1
+     E: idx   +149 (rel. to n)  d/P' levels - c(n): 12:-1 18:-1 19:-1
+   3677.4 r=1044 |L|=73->74 |E|=1 |F|=0  c(n)[2..6]=[np.int32(44), np.int32(14), np.int32(8), np.int32(4), np.int32(4)]
+     E: idx    -27 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 6:-1
+   3772.3 r=1067 |L|=114->113 |E|=1 |F|=2  c(n)[2..6]=[np.int32(46), np.int32(14), np.int32(8), np.int32(4), np.int32(4)]
+     E: idx   +162 (rel. to n)  d/P' levels - c(n): 18:-1 19:-1
+     F: idx   -284  g levels - c(n): 3:-2 4:-1 11:-1 12:-1 19:-1
+     F: idx   -261  g levels - c(n): 3:-2 4:-1 12:-1 19:-1
+   3776.2 r=1068 |L|=113->112 |E|=3 |F|=4  c(n)[2..6]=[np.int32(46), np.int32(14), np.int32(8), np.int32(4), np.int32(4)]
+     E: idx    -31 (rel. to n)  d/P' levels - c(n): 3:-2 6:-1 12:-1
+     E: idx    -12 (rel. to n)  d/P' levels - c(n): 3:-2 11:-1 12:-1
+     E: idx    +12 (rel. to n)  d/P' levels - c(n): 3:-2 12:-1
+     F: idx   -260  g levels - c(n): 3:-1 4:-1 6:-1 11:-1 12:-1 18:-1 19:-1
+     F: idx   -242  g levels - c(n): 3:-1 4:-1 6:-1 11:-1 12:-1 19:-1
+     F: idx   -226  g levels - c(n): 3:-1 4:-1 6:-1 11:-1 12:-1
+     F: idx   -202  g levels - c(n): 3:-1 4:-1 6:-1 12:-1
+   3788.1 r=1071 |L|=111->112 |E|=1 |F|=0  c(n)[2..6]=[np.int32(46), np.int32(14), np.int32(8), np.int32(4), np.int32(4)]
+     E: idx   -137 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 6:-1
+   3807.7 r=1076 |L|=112->117 |E|=5 |F|=0  c(n)[2..6]=[np.int32(46), np.int32(14), np.int32(8), np.int32(4), np.int32(4)]
+     E: idx    +18 (rel. to n)  d/P' levels - c(n): 3:-1 6:-1 12:-1 18:-1 19:-1
+     E: idx    +38 (rel. to n)  d/P' levels - c(n): 3:-1 11:-1 12:-1 18:-1 19:-1
+     E: idx    +46 (rel. to n)  d/P' levels - c(n): 3:-1 12:-1 17:-1 18:-1 19:-1
+     E: idx    +62 (rel. to n)  d/P' levels - c(n): 3:-1 12:-1 18:-1 19:-1
+     E: idx    +86 (rel. to n)  d/P' levels - c(n): 3:-1 18:-1 19:-1
+   4041.8 r=1135 |L|=93->92 |E|=1 |F|=2  c(n)[2..6]=[np.int32(46), np.int32(14), np.int32(8), np.int32(5), np.int32(4)]
+     E: idx    +39 (rel. to n)  d/P' levels - c(n): 4:-1 5:-1 6:-1
+     F: idx   -311  g levels - c(n): 2:-2 5:-1 6:-1 12:-1 19:-1
+     F: idx   -244  g levels - c(n): 2:-2 5:-1
+   4103.5 r=1150 |L|=141->131 |E|=1 |F|=11  c(n)[2..6]=[np.int32(47), np.int32(14), np.int32(8), np.int32(5), np.int32(4)]
+     E: idx    +87 (rel. to n)  d/P' levels - c(n): 5:-1 17:-1 18:-1 19:-1
+     F: idx   -260  g levels - c(n): 2:-1 4:-1 5:-1 11:-1 12:-1 18:-1 19:-1
+     F: idx   -254  g levels - c(n): 2:-1 4:-1 5:-1 6:-1 18:-1 19:-1
+     F: idx   -250  g levels - c(n): 2:-1 4:-1 5:-1 12:-1 17:-1 18:-1 19:-1
+     F: idx   -237  g levels - c(n): 2:-1 4:-1 5:-1 12:-1 18:-1 19:-1
+     F: idx   -228  g levels - c(n): 2:-1 4:-1 5:-1 17:-1 18:-1 19:-1
+     F: idx   -217  g levels - c(n): 2:-1 4:-1 5:-1 18:-1 19:-1
+     F: idx   -204  g levels - c(n): 2:-1 5:-1 11:-1 12:-1 18:-1 19:-1
+     F: idx   -197  g levels - c(n): 2:-1 5:-1 12:-1 17:-1 18:-1 19:-1
+     F: idx   -182  g levels - c(n): 2:-1 5:-1 12:-1 18:-1 19:-1
+     F: idx   -178  g levels - c(n): 2:-1 5:-1 17:-1 18:-1 19:-1
+     F: idx   -166  g levels - c(n): 2:-1 5:-1 18:-1 19:-1
+   4179.0 r=1169 |L|=105->107 |E|=2 |F|=0  c(n)[2..6]=[np.int32(47), np.int32(14), np.int32(8), np.int32(5), np.int32(4)]
+     E: idx    +96 (rel. to n)  d/P' levels - c(n): 6:-1 12:-1 19:-1
+     E: idx   +112 (rel. to n)  d/P' levels - c(n): 6:-1 19:-1
+   4780.8 r=1317 |L|=126->124 |E|=2 |F|=4  c(n)[2..6]=[np.int32(50), np.int32(15), np.int32(8), np.int32(5), np.int32(4)]
+     E: idx    -56 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 6:-1 12:-1 19:-1 20:-1
+     E: idx    -11 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 12:-1 19:-1 20:-1
+     F: idx   -460  g levels - c(n): 2:-4 5:-1 12:-1 19:-1 20:-1
+     F: idx   -447  g levels - c(n): 2:-4 5:-1 12:-1 20:-1
+     F: idx   -316  g levels - c(n): 2:-2 4:-1 11:-1 12:-1 18:-1 19:-1 20:-1
+     F: idx   -308  g levels - c(n): 2:-2 4:-1 12:-1 17:-1 18:-1 19:-1 20:-1
+   4809.1 r=1324 |L|=122->123 |E|=1 |F|=0  c(n)[2..6]=[np.int32(50), np.int32(15), np.int32(8), np.int32(5), np.int32(4)]
+     E: idx    -79 (rel. to n)  d/P' levels - c(n): 2:-2 6:-1 20:-1
+   4825.2 r=1328 |L|=119->120 |E|=4 |F|=3  c(n)[2..6]=[np.int32(50), np.int32(15), np.int32(8), np.int32(5), np.int32(4)]
+     E: idx    +76 (rel. to n)  d/P' levels - c(n): 4:-1 12:-1 20:-1
+     E: idx    +87 (rel. to n)  d/P' levels - c(n): 4:-1 12:-1
+     E: idx    +95 (rel. to n)  d/P' levels - c(n): 4:-1 20:-1
+     E: idx   +109 (rel. to n)  d/P' levels - c(n): 4:-1
+     F: idx   -403  g levels - c(n): 2:-3 4:-1 11:-1 12:-1 19:-1 20:-1
+     F: idx   -384  g levels - c(n): 2:-3 4:-1 12:-1 19:-1 20:-1
+     F: idx   -361  g levels - c(n): 2:-3 4:-1 19:-1 20:-1
+   4872.7 r=1339 |L|=152->154 |E|=2 |F|=0  c(n)[2..6]=[np.int32(51), np.int32(15), np.int32(8), np.int32(5), np.int32(4)]
+     E: idx   +108 (rel. to n)  d/P' levels - c(n): 12:-1 18:-1 19:-1 20:-1
+     E: idx   +127 (rel. to n)  d/P' levels - c(n): 18:-1 19:-1 20:-1
+   4888.9 r=1343 |L|=150->147 |E|=1 |F|=4  c(n)[2..6]=[np.int32(51), np.int32(15), np.int32(8), np.int32(5), np.int32(4)]
+     E: idx    -98 (rel. to n)  d/P' levels - c(n): 2:-2 6:-1 8:-1 20:-1
+     F: idx   -450  g levels - c(n): 2:-4 8:-1 11:-1 12:-1 20:-1
+     F: idx   -431  g levels - c(n): 2:-4 8:-1 12:-1 20:-1
+     F: idx   -416  g levels - c(n): 2:-4 8:-1 12:-1
+     F: idx   -410  g levels - c(n): 2:-4 8:-1 20:-1
+   4897.0 r=1345 |L|=147->148 |E|=2 |F|=1  c(n)[2..6]=[np.int32(51), np.int32(15), np.int32(8), np.int32(5), np.int32(4)]
+     E: idx    +87 (rel. to n)  d/P' levels - c(n): 11:-1 12:-1 18:-1 19:-1 20:-1
+     E: idx    +94 (rel. to n)  d/P' levels - c(n): 12:-1 17:-1 18:-1 19:-1 20:-1
+     F: idx   -331  g levels - c(n): 2:-2 5:-1 6:-1 8:-1 12:-1 19:-1 20:-1
+   4909.1 r=1348 |L|=147->149 |E|=2 |F|=0  c(n)[2..6]=[np.int32(51), np.int32(15), np.int32(8), np.int32(5), np.int32(4)]
+     E: idx    -76 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 6:-1 8:-1 12:-1 19:-1 20:-1
+     E: idx    -37 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 8:-1 12:-1 19:-1 20:-1
+   4921.3 r=1351 |L|=148->149 |E|=1 |F|=0  c(n)[2..6]=[np.int32(51), np.int32(15), np.int32(8), np.int32(5), np.int32(4)]
+     E: idx    +10 (rel. to n)  d/P' levels - c(n): 3:-1 4:-1 18:-1 19:-1 20:-1
+   4929.4 r=1353 |L|=149->150 |E|=1 |F|=0  c(n)[2..6]=[np.int32(51), np.int32(15), np.int32(8), np.int32(5), np.int32(4)]
+     E: idx   +115 (rel. to n)  d/P' levels - c(n): 17:-1 18:-1 19:-1 20:-1
+   4933.4 r=1354 |L|=150->151 |E|=1 |F|=0  c(n)[2..6]=[np.int32(51), np.int32(15), np.int32(8), np.int32(5), np.int32(4)]
+     E: idx     -7 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 8:-1 20:-1
+   4941.5 r=1356 |L|=149->151 |E|=4 |F|=2  c(n)[2..6]=[np.int32(51), np.int32(15), np.int32(8), np.int32(5), np.int32(4)]
+     E: idx    +52 (rel. to n)  d/P' levels - c(n): 4:-1 8:-1 12:-1 20:-1
+     E: idx    +64 (rel. to n)  d/P' levels - c(n): 4:-1 8:-1 12:-1
+     E: idx    +71 (rel. to n)  d/P' levels - c(n): 4:-1 8:-1 20:-1
+     E: idx    +82 (rel. to n)  d/P' levels - c(n): 4:-1 8:-1
+     F: idx   -415  g levels - c(n): 2:-3 4:-1 8:-1 11:-1 12:-1 19:-1 20:-1
+     F: idx   -398  g levels - c(n): 2:-3 4:-1 8:-1 12:-1 19:-1 20:-1
+   4949.6 r=1358 |L|=111->112 |E|=1 |F|=0  c(n)[2..6]=[np.int32(51), np.int32(15), np.int32(8), np.int32(5), np.int32(4)]
+     E: idx   -133 (rel. to n)  d/P' levels - c(n): 2:-2 5:-1 8:-1 11:-1 12:-1
+   4980.4 r=1365 |L|=154->150 |E|=1 |F|=5  c(n)[2..6]=[np.int32(52), np.int32(15), np.int32(8), np.int32(5), np.int32(4)]
+     E: idx    +28 (rel. to n)  d/P' levels - c(n): 3:-1 5:-1 19:-1 20:-1
+     F: idx   -581  g levels - c(n): 2:-5 5:-1 8:-1 12:-1 19:-1 20:-1
+     F: idx   -567  g levels - c(n): 2:-5 5:-1 8:-1 12:-1 20:-1
+     F: idx   -550  g levels - c(n): 2:-5 5:-1 8:-1 20:-1
+     F: idx   -418  g levels - c(n): 2:-3 4:-1 8:-1 12:-1 18:-1 19:-1 20:-1
+     F: idx   -398  g levels - c(n): 2:-3 4:-1 8:-1 18:-1 19:-1 20:-1
+   5000.6 r=1370 |L|=145->141 |E|=2 |F|=6  c(n)[2..6]=[np.int32(52), np.int32(15), np.int32(8), np.int32(5), np.int32(4)]
+     E: idx   +105 (rel. to n)  d/P' levels - c(n): 12:-1 18:-1 19:-1 20:-1
+     E: idx   +124 (rel. to n)  d/P' levels - c(n): 18:-1 19:-1 20:-1
+     F: idx   -564  g levels - c(n): 2:-5 8:-1 11:-1 12:-1 19:-1 20:-1
+     F: idx   -413  g levels - c(n): 2:-3 5:-1 8:-1 11:-1 12:-1 19:-1 20:-1
+     F: idx   -402  g levels - c(n): 2:-3 5:-1 8:-1 11:-1 12:-1 20:-1
+     F: idx   -393  g levels - c(n): 2:-3 5:-1 8:-1 11:-1 12:-1
+     F: idx   -371  g levels - c(n): 2:-3 5:-1 8:-1 12:-1
+     F: idx   -334  g levels - c(n): 2:-2 5:-1 6:-1 8:-1 12:-1 19:-1 20:-1
+   5029.0 r=1377 |L|=137->137 |E|=2 |F|=2  c(n)[2..6]=[np.int32(52), np.int32(15), np.int32(8), np.int32(5), np.int32(4)]
+     E: idx    -38 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 8:-1 12:-1 19:-1 20:-1
+     E: idx     -6 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 8:-1 20:-1
+     F: idx   -288  g levels - c(n): 2:-2 6:-1 8:-1 12:-1 19:-1 20:-1
+     F: idx   -256  g levels - c(n): 2:-2 6:-1 8:-1 20:-1
+   5368.2 r=1459 |L|=120->120 |E|=2 |F|=2  c(n)[2..6]=[np.int32(54), np.int32(15), np.int32(8), np.int32(5), np.int32(4)]
+     E: idx    +46 (rel. to n)  d/P' levels - c(n): 5:-1 11:-1 12:-1 13:-1 20:-1
+     E: idx    +74 (rel. to n)  d/P' levels - c(n): 5:-1 12:-1 13:-1
+     F: idx   -288  g levels - c(n): 2:-2 4:-1 8:-1 13:-1 18:-1 19:-1 20:-1
+     F: idx   -280  g levels - c(n): 2:-2 4:-1 8:-1 13:-1 19:-1 20:-1
+   5462.3 r=1482 |L|=109->113 |E|=4 |F|=0  c(n)[2..6]=[np.int32(54), np.int32(15), np.int32(8), np.int32(5), np.int32(4)]
+     E: idx   +104 (rel. to n)  d/P' levels - c(n): 8:-1 19:-1 20:-1
+     E: idx   +113 (rel. to n)  d/P' levels - c(n): 8:-1 20:-1
+     E: idx   +130 (rel. to n)  d/P' levels - c(n): 19:-1 20:-1
+     E: idx   +139 (rel. to n)  d/P' levels - c(n): 20:-1
+   5554.8 r=1504 |L|=113->114 |E|=1 |F|=0  c(n)[2..6]=[np.int32(55), np.int32(15), np.int32(8), np.int32(5), np.int32(4)]
+     E: idx     +1 (rel. to n)  d/P' levels - c(n): 2:-1 13:-1 17:-1 18:-1 19:-1 20:-1
+   5612.3 r=1518 |L|=96->97 |E|=2 |F|=1  c(n)[2..6]=[np.int32(55), np.int32(15), np.int32(8), np.int32(5), np.int32(4)]
+     E: idx   +128 (rel. to n)  d/P' levels - c(n): 19:-1 20:-1
+     E: idx   +137 (rel. to n)  d/P' levels - c(n): 20:-1
+     F: idx   -287  g levels - c(n): 2:-2 4:-1 8:-1 13:-1 19:-1 20:-1
+   5678.0 r=1534 |L|=82->96 |E|=14 |F|=0  c(n)[2..6]=[np.int32(55), np.int32(15), np.int32(8), np.int32(5), np.int32(4)]
+     E: idx    +52 (rel. to n)  d/P' levels - c(n): 8:-1 11:-1 12:-1 13:-1 19:-1 20:-1
+     E: idx    +58 (rel. to n)  d/P' levels - c(n): 8:-1 12:-1 13:-1 18:-1 19:-1 20:-1
+     E: idx    +61 (rel. to n)  d/P' levels - c(n): 8:-1 11:-1 12:-1 13:-1 20:-1
+     E: idx    +63 (rel. to n)  d/P' levels - c(n): 8:-1 13:-1 17:-1 18:-1 19:-1 20:-1
+     E: idx    +68 (rel. to n)  d/P' levels - c(n): 8:-1 12:-1 13:-1 19:-1 20:-1
+     E: idx    +72 (rel. to n)  d/P' levels - c(n): 8:-1 13:-1 18:-1 19:-1 20:-1
+     E: idx    +78 (rel. to n)  d/P' levels - c(n): 8:-1 12:-1 13:-1 20:-1
+     E: idx    +86 (rel. to n)  d/P' levels - c(n): 8:-1 13:-1 19:-1 20:-1
+     E: idx    +92 (rel. to n)  d/P' levels - c(n): 8:-1 12:-1 13:-1
+     E: idx    +97 (rel. to n)  d/P' levels - c(n): 8:-1 13:-1 20:-1
+     E: idx   +105 (rel. to n)  d/P' levels - c(n): 8:-1 19:-1 20:-1
+     E: idx   +109 (rel. to n)  d/P' levels - c(n): 8:-1 13:-1
+     E: idx   +114 (rel. to n)  d/P' levels - c(n): 8:-1 20:-1
+     E: idx   +125 (rel. to n)  d/P' levels - c(n): 8:-1
+   5832.7 r=1571 |L|=85->87 |E|=2 |F|=0  c(n)[2..6]=[np.int32(56), np.int32(15), np.int32(8), np.int32(5), np.int32(4)]
+     E: idx   +140 (rel. to n)  d/P' levels - c(n): 19:-1 20:-1
+     E: idx   +151 (rel. to n)  d/P' levels - c(n): 20:-1
+   6085.8 r=1632 |L|=71->72 |E|=1 |F|=0  c(n)[2..6]=[np.int32(56), np.int32(15), np.int32(8), np.int32(6), np.int32(4)]
+     E: idx   +112 (rel. to n)  d/P' levels - c(n): 12:-1 13:-1 19:-1 20:-1
+   6320.6 r=1687 |L|=105->104 |E|=1 |F|=2  c(n)[2..6]=[np.int32(58), np.int32(16), np.int32(8), np.int32(6), np.int32(4)]
+     E: idx   +116 (rel. to n)  d/P' levels - c(n): 12:-1 13:-1 19:-1 20:-1
+     F: idx   -219  g levels - c(n): 3:-1 5:-1 12:-1 13:-1 18:-1 19:-1 20:-1
+     F: idx   -197  g levels - c(n): 3:-1 5:-1 13:-1 18:-1 19:-1 20:-1
+   6383.0 r=1702 |L|=96->97 |E|=1 |F|=0  c(n)[2..6]=[np.int32(58), np.int32(16), np.int32(8), np.int32(6), np.int32(4)]
+     E: idx   +115 (rel. to n)  d/P' levels - c(n): 3:-1
+   6403.8 r=1707 |L|=97->113 |E|=16 |F|=0  c(n)[2..6]=[np.int32(58), np.int32(16), np.int32(8), np.int32(6), np.int32(4)]
+     E: idx    +36 (rel. to n)  d/P' levels - c(n): 5:-1 8:-1 12:-1 13:-1 19:-1 20:-1
+     E: idx    +50 (rel. to n)  d/P' levels - c(n): 5:-1 8:-1 12:-1 13:-1 20:-1
+     E: idx    +58 (rel. to n)  d/P' levels - c(n): 5:-1 8:-1 13:-1 19:-1 20:-1
+     E: idx    +64 (rel. to n)  d/P' levels - c(n): 5:-1 8:-1 12:-1 13:-1
+     E: idx    +71 (rel. to n)  d/P' levels - c(n): 5:-1 8:-1 13:-1 20:-1
+     E: idx    +81 (rel. to n)  d/P' levels - c(n): 5:-1 8:-1 19:-1 20:-1
+     E: idx    +87 (rel. to n)  d/P' levels - c(n): 5:-1 8:-1 13:-1
+     E: idx    +88 (rel. to n)  d/P' levels - c(n): 8:-1 12:-1 13:-1 19:-1 20:-1
+     E: idx    +96 (rel. to n)  d/P' levels - c(n): 5:-1 8:-1 20:-1
+     E: idx    +97 (rel. to n)  d/P' levels - c(n): 8:-1 13:-1 18:-1 19:-1 20:-1
+     E: idx   +103 (rel. to n)  d/P' levels - c(n): 8:-1 12:-1 13:-1 20:-1
+     E: idx   +112 (rel. to n)  d/P' levels - c(n): 5:-1 8:-1
+     E: idx   +113 (rel. to n)  d/P' levels - c(n): 8:-1 13:-1 19:-1 20:-1
+     E: idx   +121 (rel. to n)  d/P' levels - c(n): 8:-1 12:-1 13:-1
+     E: idx   +129 (rel. to n)  d/P' levels - c(n): 8:-1 13:-1 20:-1
+     E: idx   +143 (rel. to n)  d/P' levels - c(n): 8:-1 13:-1
+   6452.0 r=1718 |L|=118->106 |E|=2 |F|=14  c(n)[2..6]=[np.int32(59), np.int32(16), np.int32(8), np.int32(6), np.int32(4)]
+     E: idx   +115 (rel. to n)  d/P' levels - c(n): 5:-1 19:-1 20:-1
+     E: idx   +128 (rel. to n)  d/P' levels - c(n): 5:-1 20:-1
+     F: idx   -322  g levels - c(n): 2:-1 3:-1 5:-1 12:-1 13:-1 19:-1 20:-1
+     F: idx   -304  g levels - c(n): 2:-1 3:-1 5:-1 12:-1 13:-1 20:-1
+     F: idx   -297  g levels - c(n): 2:-1 3:-1 5:-1 13:-1 19:-1 20:-1
+     F: idx   -291  g levels - c(n): 2:-1 3:-1 5:-1 12:-1 13:-1
+     F: idx   -283  g levels - c(n): 2:-1 3:-1 5:-1 13:-1 20:-1
+     F: idx   -272  g levels - c(n): 2:-1 3:-1 5:-1 13:-1
+     F: idx   -262  g levels - c(n): 2:-1 3:-1 13:-1 18:-1 19:-1 20:-1
+     F: idx   -255  g levels - c(n): 2:-1 3:-1 12:-1 13:-1 20:-1
+     F: idx   -249  g levels - c(n): 2:-1 3:-1 5:-1
+     F: idx   -247  g levels - c(n): 2:-1 3:-1 13:-1 19:-1 20:-1
+     F: idx   -241  g levels - c(n): 2:-1 3:-1 12:-1 13:-1
+     F: idx   -234  g levels - c(n): 2:-1 3:-1 13:-1 20:-1
+     F: idx   -218  g levels - c(n): 2:-1 3:-1 13:-1
+     F: idx   -195  g levels - c(n): 2:-1 3:-1
+   6510.4 r=1732 |L|=102->103 |E|=1 |F|=0  c(n)[2..6]=[np.int32(59), np.int32(16), np.int32(8), np.int32(6), np.int32(4)]
+     E: idx   +122 (rel. to n)  d/P' levels - c(n): 12:-1 13:-1 19:-1 20:-1
+   6600.7 r=1753 |L|=107->108 |E|=1 |F|=0  c(n)[2..6]=[np.int32(60), np.int32(16), np.int32(9), np.int32(5), np.int32(4)]
+     E: idx    +69 (rel. to n)  d/P' levels - c(n): 3:-1 12:-1 13:-1
+   6604.9 r=1754 |L|=108->109 |E|=13 |F|=12  c(n)[2..6]=[np.int32(60), np.int32(16), np.int32(9), np.int32(5), np.int32(4)]
+     E: idx   -104 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 12:-1 13:-1 19:-1 20:-1
+     E: idx    -89 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 12:-1 13:-1 20:-1
+     E: idx    -80 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 13:-1 19:-1 20:-1
+     E: idx    -74 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 12:-1 13:-1
+     E: idx    -65 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 13:-1 20:-1
+     E: idx    -55 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 19:-1 20:-1
+     E: idx    -46 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 13:-1
+     E: idx    -38 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 20:-1
+     E: idx    -32 (rel. to n)  d/P' levels - c(n): 2:-1 8:-1 12:-1 13:-1 19:-1 20:-1
+     E: idx    -21 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1
+     E: idx    -12 (rel. to n)  d/P' levels - c(n): 2:-1 8:-1 12:-1 13:-1 20:-1
+     E: idx     -2 (rel. to n)  d/P' levels - c(n): 2:-1 8:-1 13:-1 19:-1 20:-1
+     E: idx    +14 (rel. to n)  d/P' levels - c(n): 2:-1 8:-1 13:-1 20:-1
+     F: idx   -233  g levels - c(n): 3:-1 4:-1 12:-1 13:-1 19:-1 20:-1
+     F: idx   -214  g levels - c(n): 3:-1 4:-1 12:-1 13:-1 20:-1
+     F: idx   -205  g levels - c(n): 3:-1 4:-1 13:-1 19:-1 20:-1
+     F: idx   -199  g levels - c(n): 3:-1 4:-1 12:-1 13:-1
+     F: idx   -192  g levels - c(n): 3:-1 4:-1 13:-1 20:-1
+     F: idx   -181  g levels - c(n): 3:-1 4:-1 13:-1
+     F: idx   -170  g levels - c(n): 3:-1 12:-1 13:-1 19:-1 20:-1
+     F: idx   -160  g levels - c(n): 3:-1 4:-1
+     F: idx   -156  g levels - c(n): 3:-1 12:-1 13:-1 20:-1
+     F: idx   -147  g levels - c(n): 3:-1 13:-1 19:-1 20:-1
+     F: idx   -138  g levels - c(n): 3:-1 12:-1 13:-1
+     F: idx   -129  g levels - c(n): 3:-1 13:-1 20:-1
+   6699.1 r=1776 |L|=103->105 |E|=2 |F|=0  c(n)[2..6]=[np.int32(61), np.int32(16), np.int32(8), np.int32(6), np.int32(4)]
+     E: idx     +2 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 19:-1 20:-1
+     E: idx    +16 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 20:-1
+   6737.0 r=1785 |L|=109->110 |E|=1 |F|=0  c(n)[2..6]=[np.int32(61), np.int32(16), np.int32(9), np.int32(5), np.int32(4)]
+     E: idx    -98 (rel. to n)  d/P' levels - c(n): 2:-2 8:-1 13:-1
+   6762.1 r=1791 |L|=110->111 |E|=1 |F|=0  c(n)[2..6]=[np.int32(61), np.int32(16), np.int32(9), np.int32(5), np.int32(4)]
+     E: idx    +74 (rel. to n)  d/P' levels - c(n): 3:-1 12:-1 13:-1
+   6854.2 r=1813 |L|=90->92 |E|=2 |F|=0  c(n)[2..6]=[np.int32(61), np.int32(16), np.int32(9), np.int32(5), np.int32(4)]
+     E: idx   +101 (rel. to n)  d/P' levels - c(n): 4:-1 19:-1 20:-1
+     E: idx   +113 (rel. to n)  d/P' levels - c(n): 4:-1 20:-1
+   6858.4 r=1814 |L|=92->105 |E|=14 |F|=1  c(n)[2..6]=[np.int32(61), np.int32(16), np.int32(9), np.int32(5), np.int32(4)]
+     E: idx    -86 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 12:-1 13:-1 19:-1 20:-1
+     E: idx    -73 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 12:-1 13:-1 20:-1
+     E: idx    -67 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 13:-1 19:-1 20:-1
+     E: idx    -63 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 12:-1 13:-1
+     E: idx    -56 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 13:-1 20:-1
+     E: idx    -48 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 19:-1 20:-1
+     E: idx    -40 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 13:-1
+     E: idx    -33 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 20:-1
+     E: idx    -28 (rel. to n)  d/P' levels - c(n): 2:-1 8:-1 12:-1 13:-1 19:-1 20:-1
+     E: idx    -17 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1
+     E: idx     -9 (rel. to n)  d/P' levels - c(n): 2:-1 8:-1 12:-1 13:-1 20:-1
+     E: idx     -1 (rel. to n)  d/P' levels - c(n): 2:-1 8:-1 13:-1 19:-1 20:-1
+     E: idx    +13 (rel. to n)  d/P' levels - c(n): 2:-1 8:-1 13:-1 20:-1
+     E: idx    +23 (rel. to n)  d/P' levels - c(n): 2:-1 8:-1 13:-1
+     F: idx   -272  g levels - c(n): 2:-2 12:-1 13:-1
+   6887.7 r=1821 |L|=87->85 |E|=1 |F|=3  c(n)[2..6]=[np.int32(61), np.int32(16), np.int32(9), np.int32(5), np.int32(4)]
+     E: idx   +110 (rel. to n)  d/P' levels - c(n): 11:-1 12:-1 13:-1 20:-1
+     F: idx   -141  g levels - c(n): 2:-1 19:-1 20:-1
+     F: idx   -128  g levels - c(n): 2:-1 20:-1
+     F: idx   -110  g levels - c(n): 2:-1
+   7008.7 r=1849 |L|=150->152 |E|=2 |F|=0  c(n)[2..6]=[np.int32(62), np.int32(16), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    +70 (rel. to n)  d/P' levels - c(n): 4:-1 12:-1 19:-1 20:-1 21:-1
+     E: idx   +131 (rel. to n)  d/P' levels - c(n): 12:-1 19:-1 20:-1 21:-1
+   7021.3 r=1852 |L|=148->169 |E|=21 |F|=0  c(n)[2..6]=[np.int32(62), np.int32(16), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx   -127 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 5:-1 8:-1 12:-1 19:-1 20:-1 21:-1
+     E: idx   -112 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 5:-1 8:-1 12:-1 20:-1 21:-1
+     E: idx   -106 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 5:-1 8:-1 19:-1 20:-1 21:-1
+     E: idx   -101 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 5:-1 8:-1 12:-1 21:-1
+     E: idx    -94 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 5:-1 8:-1 20:-1 21:-1
+     E: idx    -89 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 5:-1 8:-1 12:-1
+     E: idx    -79 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 5:-1 8:-1 21:-1
+     E: idx    -67 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 8:-1 12:-1 19:-1 20:-1 21:-1
+     E: idx    -66 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 5:-1 8:-1
+     E: idx    -64 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 12:-1 20:-1 21:-1
+     E: idx    -55 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 19:-1 20:-1 21:-1
+     E: idx    -49 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 8:-1 12:-1 20:-1 21:-1
+     E: idx    -46 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 12:-1 21:-1
+     E: idx    -40 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 8:-1 19:-1 20:-1 21:-1
+     E: idx    -38 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 20:-1 21:-1
+     E: idx    -33 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 12:-1
+     E: idx    -26 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 8:-1 20:-1 21:-1
+     E: idx    -25 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 21:-1
+     E: idx    -16 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 8:-1 21:-1
+     E: idx    -14 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1
+     E: idx     -3 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 8:-1
+   7059.1 r=1861 |L|=139->140 |E|=1 |F|=0  c(n)[2..6]=[np.int32(62), np.int32(16), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    +28 (rel. to n)  d/P' levels - c(n): 3:-1 5:-1 12:-1 21:-1
+   7181.1 r=1890 |L|=128->113 |E|=1 |F|=16  c(n)[2..6]=[np.int32(62), np.int32(16), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    +67 (rel. to n)  d/P' levels - c(n): 5:-1 11:-1 12:-1 20:-1 21:-1
+     F: idx   -385  g levels - c(n): 2:-2 4:-1 5:-1 8:-1 12:-1 20:-1 21:-1
+     F: idx   -374  g levels - c(n): 2:-2 4:-1 5:-1 8:-1 12:-1 21:-1
+     F: idx   -367  g levels - c(n): 2:-2 4:-1 5:-1 8:-1 20:-1 21:-1
+     F: idx   -363  g levels - c(n): 2:-2 4:-1 5:-1 8:-1 12:-1
+     F: idx   -354  g levels - c(n): 2:-2 4:-1 5:-1 8:-1 21:-1
+     F: idx   -339  g levels - c(n): 2:-2 4:-1 5:-1 8:-1
+     F: idx   -177  g levels - c(n): 3:-1 5:-1 12:-1 19:-1 20:-1 21:-1
+     F: idx   -168  g levels - c(n): 3:-1 4:-1 19:-1 20:-1 21:-1
+     F: idx   -165  g levels - c(n): 3:-1 5:-1 12:-1 20:-1 21:-1
+     F: idx   -158  g levels - c(n): 3:-1 5:-1 19:-1 20:-1 21:-1
+     F: idx   -155  g levels - c(n): 3:-1 4:-1 20:-1 21:-1
+     F: idx   -150  g levels - c(n): 3:-1 5:-1 12:-1 21:-1
+     F: idx   -140  g levels - c(n): 3:-1 5:-1 20:-1 21:-1
+     F: idx   -137  g levels - c(n): 3:-1 4:-1 21:-1
+     F: idx   -127  g levels - c(n): 3:-1 4:-1
+     F: idx   -108  g levels - c(n): 3:-1 19:-1 20:-1 21:-1
+   7238.4 r=1903 |L|=127->129 |E|=2 |F|=0  c(n)[2..6]=[np.int32(63), np.int32(16), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx   +116 (rel. to n)  d/P' levels - c(n): 5:-1 21:-1
+     E: idx   +133 (rel. to n)  d/P' levels - c(n): 5:-1
+   7301.6 r=1918 |L|=123->142 |E|=19 |F|=0  c(n)[2..6]=[np.int32(63), np.int32(16), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx   -121 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 5:-1 8:-1 12:-1 19:-1 20:-1 21:-1
+     E: idx   -110 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 5:-1 8:-1 12:-1 20:-1 21:-1
+     E: idx   -105 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 5:-1 8:-1 19:-1 20:-1 21:-1
+     E: idx    -92 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 5:-1 8:-1 20:-1 21:-1
+     E: idx    -77 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 5:-1 8:-1 21:-1
+     E: idx    -67 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 8:-1 12:-1 19:-1 20:-1 21:-1
+     E: idx    -66 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 5:-1 8:-1
+     E: idx    -64 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 12:-1 20:-1 21:-1
+     E: idx    -56 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 19:-1 20:-1 21:-1
+     E: idx    -50 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 8:-1 12:-1 20:-1 21:-1
+     E: idx    -47 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 12:-1 21:-1
+     E: idx    -41 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 8:-1 19:-1 20:-1 21:-1
+     E: idx    -38 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 20:-1 21:-1
+     E: idx    -33 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 12:-1
+     E: idx    -25 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 8:-1 20:-1 21:-1
+     E: idx    -24 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1 21:-1
+     E: idx    -15 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 8:-1 21:-1
+     E: idx    -13 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 8:-1
+     E: idx     -3 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 8:-1
+   7305.9 r=1919 |L|=142->123 |E|=1 |F|=20  c(n)[2..6]=[np.int32(63), np.int32(16), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx   +118 (rel. to n)  d/P' levels - c(n): 12:-1 19:-1 20:-1 21:-1
+     F: idx   -482  g levels - c(n): 2:-3 4:-1 5:-1 12:-1 19:-1 20:-1 21:-1
+     F: idx   -471  g levels - c(n): 2:-3 4:-1 5:-1 12:-1 20:-1 21:-1
+     F: idx   -466  g levels - c(n): 2:-3 4:-1 5:-1 19:-1 20:-1 21:-1
+     F: idx   -453  g levels - c(n): 2:-3 4:-1 5:-1 20:-1 21:-1
+     F: idx   -438  g levels - c(n): 2:-3 4:-1 5:-1 21:-1
+     F: idx   -428  g levels - c(n): 2:-3 5:-1 12:-1 19:-1 20:-1 21:-1
+     F: idx   -427  g levels - c(n): 2:-3 4:-1 5:-1
+     F: idx   -425  g levels - c(n): 2:-3 4:-1 12:-1 20:-1 21:-1
+     F: idx   -417  g levels - c(n): 2:-3 4:-1 19:-1 20:-1 21:-1
+     F: idx   -411  g levels - c(n): 2:-3 5:-1 12:-1 20:-1 21:-1
+     F: idx   -408  g levels - c(n): 2:-3 4:-1 12:-1 21:-1
+     F: idx   -402  g levels - c(n): 2:-3 5:-1 19:-1 20:-1 21:-1
+     F: idx   -399  g levels - c(n): 2:-3 4:-1 20:-1 21:-1
+     F: idx   -394  g levels - c(n): 2:-3 4:-1 12:-1
+     F: idx   -386  g levels - c(n): 2:-3 5:-1 20:-1 21:-1
+     F: idx   -385  g levels - c(n): 2:-3 4:-1 21:-1
+     F: idx   -376  g levels - c(n): 2:-3 5:-1 21:-1
+     F: idx   -374  g levels - c(n): 2:-3 4:-1
+     F: idx   -364  g levels - c(n): 2:-3 5:-1
+     F: idx   -220  g levels - c(n): 2:-1 5:-1 11:-1 12:-1 20:-1 21:-1
+   7343.8 r=1928 |L|=121->122 |E|=1 |F|=0  c(n)[2..6]=[np.int32(63), np.int32(16), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    +57 (rel. to n)  d/P' levels - c(n): 2:-1 12:-1
+   7407.2 r=1943 |L|=115->116 |E|=1 |F|=0  c(n)[2..6]=[np.int32(63), np.int32(16), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    +67 (rel. to n)  d/P' levels - c(n): 4:-1 18:-1 19:-1 20:-1 21:-1
+   7430.8 r=1948 |L|=117->119 |E|=2 |F|=0  c(n)[2..6]=[np.int32(64), np.int32(16), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx   +101 (rel. to n)  d/P' levels - c(n): 5:-1 12:-1 21:-1
+     E: idx   +148 (rel. to n)  d/P' levels - c(n): 12:-1 21:-1
+   7456.2 r=1954 |L|=119->122 |E|=3 |F|=0  c(n)[2..6]=[np.int32(64), np.int32(16), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    -47 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 12:-1 19:-1 20:-1 21:-1
+     E: idx    -32 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 12:-1 20:-1 21:-1
+     E: idx    -19 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 12:-1 21:-1
+   7536.6 r=1973 |L|=122->124 |E|=2 |F|=0  c(n)[2..6]=[np.int32(64), np.int32(16), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx     -4 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 12:-1
+     E: idx     +6 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 12:-1
+   7574.7 r=1982 |L|=119->121 |E|=2 |F|=0  c(n)[2..6]=[np.int32(64), np.int32(16), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx   +120 (rel. to n)  d/P' levels - c(n): 5:-1 21:-1
+     E: idx   +138 (rel. to n)  d/P' levels - c(n): 5:-1
+   7687.4 r=2008 |L|=103->105 |E|=2 |F|=0  c(n)[2..6]=[np.int32(65), np.int32(16), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx   +113 (rel. to n)  d/P' levels - c(n): 5:-1 12:-1 21:-1
+     E: idx   +164 (rel. to n)  d/P' levels - c(n): 12:-1 21:-1
+   7695.9 r=2010 |L|=105->106 |E|=1 |F|=0  c(n)[2..6]=[np.int32(65), np.int32(16), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    -56 (rel. to n)  d/P' levels - c(n): 2:-2 12:-1
+   7717.1 r=2015 |L|=106->107 |E|=1 |F|=0  c(n)[2..6]=[np.int32(65), np.int32(16), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    +16 (rel. to n)  d/P' levels - c(n): 2:-1 12:-1 19:-1 20:-1 21:-1
+   7919.4 r=2062 |L|=99->103 |E|=4 |F|=0  c(n)[2..6]=[np.int32(66), np.int32(16), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx   -177 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 12:-1 19:-1 20:-1 21:-1
+     E: idx   -161 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 12:-1 20:-1 21:-1
+     E: idx   -148 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 12:-1 21:-1
+     E: idx   +118 (rel. to n)  d/P' levels - c(n): 5:-1 12:-1 21:-1
+   7923.6 r=2063 |L|=103->104 |E|=1 |F|=0  c(n)[2..6]=[np.int32(66), np.int32(16), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    +18 (rel. to n)  d/P' levels - c(n): 2:-1 12:-1 19:-1 20:-1 21:-1
+   7962.2 r=2072 |L|=100->102 |E|=2 |F|=0  c(n)[2..6]=[np.int32(66), np.int32(16), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx   +128 (rel. to n)  d/P' levels - c(n): 5:-1 21:-1 22:-1
+     E: idx   +144 (rel. to n)  d/P' levels - c(n): 5:-1 22:-1
+   8081.5 r=2100 |L|=77->79 |E|=2 |F|=0  c(n)[2..6]=[np.int32(66), np.int32(16), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    -49 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 12:-1 20:-1 21:-1 22:-1
+     E: idx    -33 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 12:-1 21:-1 22:-1
+   8111.9 r=2107 |L|=76->77 |E|=1 |F|=0  c(n)[2..6]=[np.int32(66), np.int32(16), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    -80 (rel. to n)  d/P' levels - c(n): 2:-2 19:-1 20:-1 21:-1
+   8205.8 r=2129 |L|=49->50 |E|=1 |F|=0  c(n)[2..6]=[np.int32(66), np.int32(16), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx   +102 (rel. to n)  d/P' levels - c(n): 7:-1 12:-1 19:-1 20:-1 21:-1
+   8386.4 r=2171 |L|=84->87 |E|=3 |F|=0  c(n)[2..6]=[np.int32(65), np.int32(18), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    +50 (rel. to n)  d/P' levels - c(n): 3:-1 5:-1 22:-1
+     E: idx   +102 (rel. to n)  d/P' levels - c(n): 3:-1 22:-1
+     E: idx   +115 (rel. to n)  d/P' levels - c(n): 3:-1
+   8496.0 r=2196 |L|=125->127 |E|=2 |F|=0  c(n)[2..6]=[np.int32(66), np.int32(18), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    +79 (rel. to n)  d/P' levels - c(n): 4:-1 19:-1 20:-1 21:-1 22:-1
+     E: idx    +91 (rel. to n)  d/P' levels - c(n): 4:-1 20:-1 21:-1 22:-1
+   8526.0 r=2203 |L|=125->126 |E|=1 |F|=0  c(n)[2..6]=[np.int32(66), np.int32(18), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx   +155 (rel. to n)  d/P' levels - c(n): 12:-1 13:-1
+   8538.9 r=2206 |L|=118->119 |E|=1 |F|=0  c(n)[2..6]=[np.int32(66), np.int32(18), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx     -6 (rel. to n)  d/P' levels - c(n): 2:-1 8:-1 19:-1 20:-1 21:-1 22:-1
+   8568.9 r=2213 |L|=118->121 |E|=3 |F|=0  c(n)[2..6]=[np.int32(66), np.int32(18), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    +44 (rel. to n)  d/P' levels - c(n): 3:-1 5:-1 22:-1
+     E: idx    +94 (rel. to n)  d/P' levels - c(n): 3:-1 22:-1
+     E: idx   +106 (rel. to n)  d/P' levels - c(n): 3:-1
+   8702.0 r=2244 |L|=83->90 |E|=7 |F|=0  c(n)[2..6]=[np.int32(66), np.int32(18), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    +50 (rel. to n)  d/P' levels - c(n): 5:-1 8:-1 13:-1 20:-1 21:-1 22:-1
+     E: idx    +98 (rel. to n)  d/P' levels - c(n): 8:-1 13:-1 20:-1 21:-1 22:-1
+     E: idx   +104 (rel. to n)  d/P' levels - c(n): 8:-1 19:-1 20:-1 21:-1 22:-1
+     E: idx   +110 (rel. to n)  d/P' levels - c(n): 8:-1 13:-1 21:-1 22:-1
+     E: idx   +117 (rel. to n)  d/P' levels - c(n): 8:-1 20:-1 21:-1 22:-1
+     E: idx   +124 (rel. to n)  d/P' levels - c(n): 8:-1 13:-1 22:-1
+     E: idx   +131 (rel. to n)  d/P' levels - c(n): 8:-1 21:-1 22:-1
+   9200.7 r=2359 |L|=86->91 |E|=6 |F|=1  c(n)[2..6]=[np.int32(67), np.int32(18), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    +74 (rel. to n)  d/P' levels - c(n): 7:-1 8:-1 13:-1 20:-1 21:-1
+     E: idx    +87 (rel. to n)  d/P' levels - c(n): 7:-1 8:-1 13:-1 21:-1
+     E: idx    +94 (rel. to n)  d/P' levels - c(n): 7:-1 8:-1 20:-1 21:-1
+     E: idx   +100 (rel. to n)  d/P' levels - c(n): 7:-1 8:-1 13:-1
+     E: idx   +108 (rel. to n)  d/P' levels - c(n): 7:-1 8:-1 21:-1
+     E: idx   +113 (rel. to n)  d/P' levels - c(n): 8:-1 13:-1 20:-1 21:-1
+     F: idx   -308  g levels - c(n): 2:-2 7:-1 19:-1 20:-1 21:-1
+   9324.6 r=2387 |L|=127->122 |E|=2 |F|=7  c(n)[2..6]=[np.int32(68), np.int32(18), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    +99 (rel. to n)  d/P' levels - c(n): 7:-1 12:-1 13:-1 22:-1
+     E: idx   +114 (rel. to n)  d/P' levels - c(n): 7:-1 12:-1 13:-1
+     F: idx   -292  g levels - c(n): 2:-1 5:-1 7:-1 12:-1 13:-1 20:-1 21:-1 22:-1
+     F: idx   -288  g levels - c(n): 2:-1 4:-1 7:-1 12:-1 13:-1 21:-1 22:-1
+     F: idx   -257  g levels - c(n): 2:-1 7:-1 12:-1 13:-1 19:-1 20:-1 21:-1 22:-1
+     F: idx   -242  g levels - c(n): 2:-1 7:-1 12:-1 13:-1 20:-1 21:-1 22:-1
+     F: idx   -228  g levels - c(n): 2:-1 7:-1 12:-1 13:-1 21:-1 22:-1
+     F: idx   -213  g levels - c(n): 2:-1 7:-1 12:-1 13:-1 22:-1
+     F: idx   -199  g levels - c(n): 2:-1 7:-1 12:-1 13:-1
+   9523.8 r=2433 |L|=95->95 |E|=1 |F|=1  c(n)[2..6]=[np.int32(68), np.int32(18), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    +97 (rel. to n)  d/P' levels - c(n): 12:-1 13:-1 19:-1 20:-1 21:-1 22:-1
+     F: idx   -155  g levels - c(n): 2:-1 12:-1 13:-1
+   9824.2 r=2501 |L|=118->119 |E|=1 |F|=0  c(n)[2..6]=[np.int32(70), np.int32(18), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    +86 (rel. to n)  d/P' levels - c(n): 5:-1 7:-1 22:-1
+  10000.9 r=2541 |L|=117->118 |E|=1 |F|=0  c(n)[2..6]=[np.int32(71), np.int32(18), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    +87 (rel. to n)  d/P' levels - c(n): 5:-1 7:-1 22:-1
+  10177.9 r=2581 |L|=138->136 |E|=1 |F|=3  c(n)[2..6]=[np.int32(72), np.int32(18), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    +98 (rel. to n)  d/P' levels - c(n): 4:-1 21:-1 22:-1
+     F: idx   -135  g levels - c(n): 7:-1 12:-1 13:-1 19:-1 20:-1 21:-1 22:-1
+     F: idx   -118  g levels - c(n): 7:-1 12:-1 13:-1 20:-1 21:-1 22:-1
+     F: idx   -106  g levels - c(n): 7:-1 12:-1 13:-1 21:-1 22:-1
+  10282.7 r=2605 |L|=109->110 |E|=1 |F|=0  c(n)[2..6]=[np.int32(72), np.int32(18), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    +85 (rel. to n)  d/P' levels - c(n): 5:-1 7:-1 22:-1
+  10394.5 r=2630 |L|=120->123 |E|=3 |F|=0  c(n)[2..6]=[np.int32(73), np.int32(18), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    +70 (rel. to n)  d/P' levels - c(n): 5:-1 13:-1 19:-1 20:-1 21:-1 22:-1
+     E: idx    +87 (rel. to n)  d/P' levels - c(n): 5:-1 13:-1 20:-1 21:-1 22:-1
+     E: idx   +106 (rel. to n)  d/P' levels - c(n): 5:-1 20:-1 21:-1 22:-1
+  10804.6 r=2723 |L|=83->85 |E|=2 |F|=0  c(n)[2..6]=[np.int32(74), np.int32(18), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    +82 (rel. to n)  d/P' levels - c(n): 5:-1 13:-1 20:-1 21:-1 22:-1
+     E: idx   +101 (rel. to n)  d/P' levels - c(n): 5:-1 20:-1 21:-1 22:-1
+  11326.5 r=2840 |L|=129->130 |E|=1 |F|=0  c(n)[2..6]=[np.int32(76), np.int32(19), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx   +145 (rel. to n)  d/P' levels - c(n): 12:-1 13:-1
+  11388.3 r=2854 |L|=129->130 |E|=2 |F|=1  c(n)[2..6]=[np.int32(76), np.int32(19), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    -36 (rel. to n)  d/P' levels - c(n): 3:-1 4:-1 7:-1 13:-1 21:-1 22:-1
+     E: idx    -20 (rel. to n)  d/P' levels - c(n): 3:-1 4:-1 7:-1 13:-1 22:-1
+     F: idx   -540  g levels - c(n): 2:-4 19:-1 20:-1 21:-1 22:-1
+  11406.0 r=2858 |L|=129->133 |E|=4 |F|=0  c(n)[2..6]=[np.int32(76), np.int32(19), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    +67 (rel. to n)  d/P' levels - c(n): 3:-1 7:-1 22:-1
+     E: idx    +84 (rel. to n)  d/P' levels - c(n): 3:-1 7:-1
+     E: idx   +112 (rel. to n)  d/P' levels - c(n): 3:-1 22:-1
+     E: idx   +128 (rel. to n)  d/P' levels - c(n): 3:-1
+  11501.3 r=2879 |L|=132->133 |E|=1 |F|=0  c(n)[2..6]=[np.int32(77), np.int32(19), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    +70 (rel. to n)  d/P' levels - c(n): 4:-1 7:-1 21:-1 22:-1
+  11567.6 r=2894 |L|=132->133 |E|=1 |F|=0  c(n)[2..6]=[np.int32(77), np.int32(19), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx     +2 (rel. to n)  d/P' levels - c(n): 3:-1 7:-1 13:-1 19:-1 20:-1 21:-1 22:-1
+  11625.1 r=2907 |L|=132->133 |E|=1 |F|=0  c(n)[2..6]=[np.int32(77), np.int32(19), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx   +160 (rel. to n)  d/P' levels - c(n): 12:-1 13:-1
+  11638.4 r=2910 |L|=118->119 |E|=1 |F|=0  c(n)[2..6]=[np.int32(77), np.int32(19), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx     -8 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 21:-1 22:-1
+  11871.2 r=2962 |L|=90->92 |E|=2 |F|=0  c(n)[2..6]=[np.int32(78), np.int32(19), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx   +128 (rel. to n)  d/P' levels - c(n): 13:-1 19:-1 20:-1 21:-1 22:-1
+     E: idx   +151 (rel. to n)  d/P' levels - c(n): 19:-1 20:-1 21:-1 22:-1
+  11984.6 r=2987 |L|=96->98 |E|=2 |F|=0  c(n)[2..6]=[np.int32(79), np.int32(19), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx   +160 (rel. to n)  d/P' levels - c(n): 7:-1 22:-1
+     E: idx   +176 (rel. to n)  d/P' levels - c(n): 7:-1
+  12033.5 r=2998 |L|=84->85 |E|=1 |F|=0  c(n)[2..6]=[np.int32(79), np.int32(19), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    +92 (rel. to n)  d/P' levels - c(n): 7:-1 13:-1 19:-1 20:-1 21:-1 22:-1
+  12037.9 r=2999 |L|=85->86 |E|=1 |F|=0  c(n)[2..6]=[np.int32(79), np.int32(19), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx    +40 (rel. to n)  d/P' levels - c(n): 2:-1 12:-1 13:-1
+  12224.5 r=3041 |L|=65->67 |E|=2 |F|=0  c(n)[2..6]=[np.int32(79), np.int32(19), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx   +135 (rel. to n)  d/P' levels - c(n): 13:-1 19:-1 20:-1 21:-1 22:-1
+     E: idx   +157 (rel. to n)  d/P' levels - c(n): 19:-1 20:-1 21:-1 22:-1
+  12796.2 r=3168 |L|=95->96 |E|=1 |F|=0  c(n)[2..6]=[np.int32(80), np.int32(20), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx   +107 (rel. to n)  d/P' levels - c(n): 4:-1 12:-1 13:-1
+  13465.0 r=3316 |L|=141->142 |E|=1 |F|=0  c(n)[2..6]=[np.int32(82), np.int32(21), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx   +182 (rel. to n)  d/P' levels - c(n): 19:-1 20:-1 21:-1 22:-1
+  13518.9 r=3328 |L|=137->138 |E|=1 |F|=0  c(n)[2..6]=[np.int32(82), np.int32(21), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx   +142 (rel. to n)  d/P' levels - c(n): 9:-1 19:-1 20:-1 21:-1 22:-1
+  13748.0 r=3379 |L|=117->118 |E|=1 |F|=0  c(n)[2..6]=[np.int32(82), np.int32(21), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx   +152 (rel. to n)  d/P' levels - c(n): 9:-1 12:-1 13:-1
+  13791.1 r=3388 |L|=129->128 |E|=1 |F|=2  c(n)[2..6]=[np.int32(83), np.int32(21), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx     -6 (rel. to n)  d/P' levels - c(n): 2:-1 7:-1 13:-1 21:-1 22:-1
+     F: idx   -697  g levels - c(n): 2:-4 7:-1 9:-1 22:-1
+     F: idx   -682  g levels - c(n): 2:-4 7:-1 9:-1
+  13831.6 r=3397 |L|=125->126 |E|=1 |F|=0  c(n)[2..6]=[np.int32(83), np.int32(21), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx   +186 (rel. to n)  d/P' levels - c(n): 19:-1 20:-1 21:-1 22:-1
+  13908.1 r=3414 |L|=111->112 |E|=1 |F|=0  c(n)[2..6]=[np.int32(83), np.int32(21), np.int32(9), np.int32(6), np.int32(4)]
+     E: idx   +146 (rel. to n)  d/P' levels - c(n): 9:-1 19:-1 20:-1 21:-1 22:-1
+  13921.2 r=3416 |L|=206->209 |E|=3 |F|=0  c(n)[2..6]=[np.int32(84), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx    +17 (rel. to n)  d/P' levels - c(n): 3:-1 7:-1 9:-1 13:-1 22:-1
+     E: idx    +36 (rel. to n)  d/P' levels - c(n): 3:-1 7:-1 9:-1 13:-1
+     E: idx    +85 (rel. to n)  d/P' levels - c(n): 3:-1 7:-1 22:-1
+  13988.8 r=3431 |L|=193->197 |E|=4 |F|=0  c(n)[2..6]=[np.int32(84), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx    +80 (rel. to n)  d/P' levels - c(n): 4:-1 7:-1 9:-1 22:-1
+     E: idx    +97 (rel. to n)  d/P' levels - c(n): 4:-1 7:-1 9:-1
+     E: idx   +159 (rel. to n)  d/P' levels - c(n): 7:-1 9:-1 22:-1
+     E: idx   +177 (rel. to n)  d/P' levels - c(n): 7:-1 9:-1
+  14006.8 r=3435 |L|=196->196 |E|=1 |F|=1  c(n)[2..6]=[np.int32(84), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx   -152 (rel. to n)  d/P' levels - c(n): 2:-2 9:-1 19:-1 20:-1 21:-1 22:-1
+     F: idx   -570  g levels - c(n): 2:-3 4:-1 13:-1
+  14027.4 r=3439 |L|=208->210 |E|=2 |F|=0  c(n)[2..6]=[np.int32(85), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx    -54 (rel. to n)  d/P' levels - c(n): 3:-1 4:-1 7:-1 9:-1 21:-1 22:-1
+     E: idx    -48 (rel. to n)  d/P' levels - c(n): 3:-1 4:-1 7:-1 9:-1 13:-1
+  14077.0 r=3450 |L|=204->216 |E|=13 |F|=1  c(n)[2..6]=[np.int32(85), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx    -67 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 7:-1 13:-1 22:-1
+     E: idx    -54 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 13:-1 20:-1 21:-1 22:-1
+     E: idx    -51 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 7:-1 13:-1
+     E: idx    -44 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 19:-1 20:-1 21:-1 22:-1
+     E: idx    -40 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 7:-1 22:-1
+     E: idx    -36 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 13:-1 21:-1 22:-1
+     E: idx    -27 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 20:-1 21:-1 22:-1
+     E: idx    -23 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 7:-1
+     E: idx    -19 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 13:-1 22:-1
+     E: idx    -10 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 21:-1 22:-1
+     E: idx     -3 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 13:-1
+     E: idx     +8 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 22:-1
+     E: idx    +29 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1
+     F: idx   -900  g levels - c(n): 2:-5 4:-1 20:-1 21:-1 22:-1
+  14117.6 r=3459 |L|=198->199 |E|=1 |F|=0  c(n)[2..6]=[np.int32(85), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx   -223 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 9:-1 12:-1 13:-1
+  14160.8 r=3468 |L|=222->210 |E|=2 |F|=14  c(n)[2..6]=[np.int32(86), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx   +144 (rel. to n)  d/P' levels - c(n): 7:-1 9:-1 13:-1
+     E: idx   +196 (rel. to n)  d/P' levels - c(n): 7:-1 22:-1
+     F: idx   -469  g levels - c(n): 2:-1 3:-1 4:-1 7:-1 9:-1 21:-1 22:-1
+     F: idx   -463  g levels - c(n): 2:-1 3:-1 4:-1 7:-1 9:-1 13:-1
+     F: idx   -421  g levels - c(n): 2:-1 3:-1 4:-1 9:-1 21:-1 22:-1
+     F: idx   -414  g levels - c(n): 2:-1 3:-1 4:-1 9:-1 13:-1
+     F: idx   -401  g levels - c(n): 2:-1 3:-1 4:-1 9:-1 22:-1
+     F: idx   -382  g levels - c(n): 2:-1 3:-1 4:-1 9:-1
+     F: idx   -335  g levels - c(n): 2:-1 3:-1 9:-1 21:-1 22:-1
+     F: idx   -328  g levels - c(n): 2:-1 3:-1 9:-1 13:-1
+     F: idx   -320  g levels - c(n): 2:-1 3:-1 9:-1 22:-1
+     F: idx   -304  g levels - c(n): 2:-1 3:-1 9:-1
+     F: idx   -298  g levels - c(n): 2:-1 3:-1 21:-1 22:-1
+     F: idx   -291  g levels - c(n): 2:-1 3:-1 13:-1
+     F: idx   -277  g levels - c(n): 2:-1 3:-1 22:-1
+     F: idx   -261  g levels - c(n): 2:-1 3:-1
+  14192.4 r=3475 |L|=209->210 |E|=1 |F|=0  c(n)[2..6]=[np.int32(86), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx   -295 (rel. to n)  d/P' levels - c(n): 2:-3 7:-1 13:-1 22:-1
+  14196.9 r=3476 |L|=210->211 |E|=1 |F|=0  c(n)[2..6]=[np.int32(86), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx   -393 (rel. to n)  d/P' levels - c(n): 2:-3 4:-1 7:-1 13:-1 21:-1 22:-1
+  14201.4 r=3477 |L|=211->225 |E|=15 |F|=1  c(n)[2..6]=[np.int32(86), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx    +28 (rel. to n)  d/P' levels - c(n): 4:-1 7:-1 9:-1 13:-1 21:-1 22:-1
+     E: idx    +46 (rel. to n)  d/P' levels - c(n): 4:-1 7:-1 9:-1 13:-1 22:-1
+     E: idx    +59 (rel. to n)  d/P' levels - c(n): 4:-1 9:-1 13:-1 20:-1 21:-1 22:-1
+     E: idx    +75 (rel. to n)  d/P' levels - c(n): 4:-1 9:-1 13:-1 21:-1 22:-1
+     E: idx    +86 (rel. to n)  d/P' levels - c(n): 4:-1 9:-1 20:-1 21:-1 22:-1
+     E: idx    +93 (rel. to n)  d/P' levels - c(n): 4:-1 9:-1 13:-1 22:-1
+     E: idx   +126 (rel. to n)  d/P' levels - c(n): 7:-1 9:-1 13:-1 22:-1
+     E: idx   +143 (rel. to n)  d/P' levels - c(n): 9:-1 13:-1 20:-1 21:-1 22:-1
+     E: idx   +164 (rel. to n)  d/P' levels - c(n): 9:-1 13:-1 21:-1 22:-1
+     E: idx   +175 (rel. to n)  d/P' levels - c(n): 9:-1 20:-1 21:-1 22:-1
+     E: idx   +181 (rel. to n)  d/P' levels - c(n): 9:-1 13:-1 22:-1
+     E: idx   +185 (rel. to n)  d/P' levels - c(n): 13:-1 20:-1 21:-1 22:-1
+     E: idx   +202 (rel. to n)  d/P' levels - c(n): 13:-1 21:-1 22:-1
+     E: idx   +212 (rel. to n)  d/P' levels - c(n): 20:-1 21:-1 22:-1
+     E: idx   +217 (rel. to n)  d/P' levels - c(n): 13:-1 22:-1
+     F: idx   -813  g levels - c(n): 2:-4 4:-1 7:-1 9:-1 13:-1
+  14287.1 r=3496 |L|=210->210 |E|=4 |F|=4  c(n)[2..6]=[np.int32(86), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx    -80 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 7:-1 9:-1 22:-1
+     E: idx    -64 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 7:-1 9:-1
+     E: idx     +3 (rel. to n)  d/P' levels - c(n): 2:-1 7:-1 9:-1 22:-1
+     E: idx    +23 (rel. to n)  d/P' levels - c(n): 2:-1 7:-1 9:-1
+     F: idx   -648  g levels - c(n): 2:-3 4:-1 7:-1 13:-1 21:-1 22:-1
+     F: idx   -629  g levels - c(n): 2:-3 4:-1 7:-1 13:-1 22:-1
+     F: idx   -610  g levels - c(n): 2:-3 4:-1 7:-1 13:-1
+     F: idx   -549  g levels - c(n): 2:-3 7:-1 13:-1 22:-1
+  14323.2 r=3504 |L|=208->209 |E|=1 |F|=0  c(n)[2..6]=[np.int32(86), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx   -238 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 9:-1 19:-1 20:-1 21:-1 22:-1
+  14359.4 r=3512 |L|=201->213 |E|=12 |F|=0  c(n)[2..6]=[np.int32(86), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx    -66 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 7:-1 13:-1 22:-1
+     E: idx    -51 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 13:-1 20:-1 21:-1 22:-1
+     E: idx    -49 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 7:-1 13:-1
+     E: idx    -39 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 7:-1 22:-1
+     E: idx    -36 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 13:-1 21:-1 22:-1
+     E: idx    -27 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 20:-1 21:-1 22:-1
+     E: idx    -23 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 7:-1
+     E: idx    -19 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 13:-1 22:-1
+     E: idx    -10 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 21:-1 22:-1
+     E: idx     -3 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 13:-1
+     E: idx     +8 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 22:-1
+     E: idx    +28 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1
+  14371.0 r=3514 |L|=208->209 |E|=1 |F|=0  c(n)[2..6]=[np.int32(87), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx   -200 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 19:-1 20:-1 21:-1 22:-1
+  14380.1 r=3516 |L|=209->210 |E|=1 |F|=0  c(n)[2..6]=[np.int32(87), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx   +155 (rel. to n)  d/P' levels - c(n): 3:-1
+  14407.2 r=3522 |L|=209->211 |E|=2 |F|=0  c(n)[2..6]=[np.int32(87), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx    +53 (rel. to n)  d/P' levels - c(n): 4:-1 7:-1 9:-1 21:-1 22:-1
+     E: idx    +58 (rel. to n)  d/P' levels - c(n): 4:-1 7:-1 9:-1 13:-1
+  14429.8 r=3527 |L|=211->212 |E|=1 |F|=0  c(n)[2..6]=[np.int32(87), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx   +118 (rel. to n)  d/P' levels - c(n): 3:-1 21:-1 22:-1
+  14434.3 r=3528 |L|=212->212 |E|=1 |F|=1  c(n)[2..6]=[np.int32(87), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx   -292 (rel. to n)  d/P' levels - c(n): 2:-3 7:-1 13:-1 22:-1
+     F: idx   -376  g levels - c(n): 2:-2 13:-1 20:-1 21:-1 22:-1
+  14438.8 r=3529 |L|=212->213 |E|=1 |F|=0  c(n)[2..6]=[np.int32(87), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx   +191 (rel. to n)  d/P' levels - c(n): 7:-1 22:-1
+  14447.8 r=3531 |L|=213->214 |E|=1 |F|=0  c(n)[2..6]=[np.int32(87), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx   -308 (rel. to n)  d/P' levels - c(n): 2:-3 9:-1 19:-1 20:-1 21:-1 22:-1
+  14470.4 r=3536 |L|=212->214 |E|=2 |F|=0  c(n)[2..6]=[np.int32(87), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx     +2 (rel. to n)  d/P' levels - c(n): 3:-1 4:-1 9:-1 13:-1
+     E: idx    +31 (rel. to n)  d/P' levels - c(n): 3:-1 4:-1 9:-1
+  14708.2 r=3588 |L|=201->214 |E|=13 |F|=0  c(n)[2..6]=[np.int32(88), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx   -218 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 7:-1 13:-1 22:-1
+     E: idx   -204 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 13:-1 20:-1 21:-1 22:-1
+     E: idx   -202 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 7:-1 13:-1
+     E: idx   -197 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 19:-1 20:-1 21:-1 22:-1
+     E: idx   -192 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 7:-1 22:-1
+     E: idx   -188 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 13:-1 21:-1 22:-1
+     E: idx   -180 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 20:-1 21:-1 22:-1
+     E: idx   -176 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 7:-1
+     E: idx   -171 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 13:-1 22:-1
+     E: idx   -163 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 21:-1 22:-1
+     E: idx   -156 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 13:-1
+     E: idx   -145 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 22:-1
+     E: idx   -126 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1
+  14771.3 r=3603 |L|=163->164 |E|=1 |F|=0  c(n)[2..6]=[np.int32(86), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx    -15 (rel. to n)  d/P' levels - c(n): 2:-1 7:-1 13:-1 14:-1 22:-1
+  14955.1 r=3643 |L|=175->179 |E|=5 |F|=1  c(n)[2..6]=[np.int32(87), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx    -14 (rel. to n)  d/P' levels - c(n): 2:-1 7:-1 13:-1 14:-1 22:-1
+     E: idx    +42 (rel. to n)  d/P' levels - c(n): 4:-1 7:-1 9:-1 14:-1 22:-1
+     E: idx    +59 (rel. to n)  d/P' levels - c(n): 4:-1 7:-1 9:-1 14:-1
+     E: idx   +125 (rel. to n)  d/P' levels - c(n): 7:-1 9:-1 14:-1 22:-1
+     E: idx   +142 (rel. to n)  d/P' levels - c(n): 7:-1 9:-1 14:-1
+     F: idx   -809  g levels - c(n): 2:-4 4:-1 9:-1 13:-1 14:-1 20:-1 21:-1 22:-1
+  14991.4 r=3651 |L|=166->167 |E|=1 |F|=0  c(n)[2..6]=[np.int32(87), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx   +165 (rel. to n)  d/P' levels - c(n): 9:-1 20:-1 21:-1 22:-1
+  15041.2 r=3662 |L|=138->147 |E|=9 |F|=0  c(n)[2..6]=[np.int32(87), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx    +71 (rel. to n)  d/P' levels - c(n): 4:-1 13:-1 14:-1 20:-1 21:-1 22:-1
+     E: idx    +78 (rel. to n)  d/P' levels - c(n): 4:-1 14:-1 19:-1 20:-1 21:-1 22:-1
+     E: idx    +88 (rel. to n)  d/P' levels - c(n): 4:-1 13:-1 14:-1 21:-1 22:-1
+     E: idx    +96 (rel. to n)  d/P' levels - c(n): 4:-1 14:-1 20:-1 21:-1 22:-1
+     E: idx   +105 (rel. to n)  d/P' levels - c(n): 4:-1 13:-1 14:-1 22:-1
+     E: idx   +114 (rel. to n)  d/P' levels - c(n): 4:-1 14:-1 21:-1 22:-1
+     E: idx   +121 (rel. to n)  d/P' levels - c(n): 4:-1 13:-1 14:-1
+     E: idx   +133 (rel. to n)  d/P' levels - c(n): 4:-1 14:-1 22:-1
+     E: idx   +151 (rel. to n)  d/P' levels - c(n): 4:-1 14:-1
+  15275.3 r=3713 |L|=142->142 |E|=1 |F|=1  c(n)[2..6]=[np.int32(88), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx    -13 (rel. to n)  d/P' levels - c(n): 2:-1 7:-1 13:-1 14:-1 22:-1
+     F: idx   -371  g levels - c(n): 2:-2 14:-1 20:-1 21:-1 22:-1
+  15279.9 r=3714 |L|=142->143 |E|=1 |F|=0  c(n)[2..6]=[np.int32(88), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx   +165 (rel. to n)  d/P' levels - c(n): 9:-1 20:-1 21:-1 22:-1
+  15443.5 r=3750 |L|=112->116 |E|=4 |F|=0  c(n)[2..6]=[np.int32(88), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx    +45 (rel. to n)  d/P' levels - c(n): 4:-1 7:-1 9:-1 14:-1 22:-1
+     E: idx    +64 (rel. to n)  d/P' levels - c(n): 4:-1 7:-1 9:-1 14:-1
+     E: idx   +132 (rel. to n)  d/P' levels - c(n): 7:-1 9:-1 14:-1 22:-1
+     E: idx   +150 (rel. to n)  d/P' levels - c(n): 7:-1 9:-1 14:-1
+  15518.9 r=3766 |L|=141->149 |E|=8 |F|=0  c(n)[2..6]=[np.int32(89), np.int32(21), np.int32(10), np.int32(6), np.int32(4)]
+     E: idx    -82 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 13:-1 14:-1 20:-1 21:-1 22:-1
+     E: idx    -68 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 13:-1 14:-1 21:-1 22:-1
+     E: idx    -62 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 14:-1 20:-1 21:-1 22:-1
+     E: idx    -52 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 13:-1 14:-1 22:-1
+     E: idx    -42 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 14:-1 21:-1 22:-1
+     E: idx    -34 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 13:-1 14:-1
+     E: idx    -21 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 14:-1 22:-1
+     E: idx     -3 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 14:-1
+  16289.0 r=3933 |L|=160->161 |E|=1 |F|=0  c(n)[2..6]=[np.int32(91), np.int32(22), np.int32(11), np.int32(6), np.int32(4)]
+     E: idx   +182 (rel. to n)  d/P' levels - c(n): 14:-1 20:-1 21:-1 22:-1
+  16353.0 r=3947 |L|=153->159 |E|=6 |F|=0  c(n)[2..6]=[np.int32(91), np.int32(22), np.int32(11), np.int32(6), np.int32(4)]
+     E: idx     +3 (rel. to n)  d/P' levels - c(n): 4:-2 13:-1 14:-1 21:-1 22:-1
+     E: idx    +18 (rel. to n)  d/P' levels - c(n): 4:-2 13:-1 14:-1 22:-1
+     E: idx    +27 (rel. to n)  d/P' levels - c(n): 4:-2 14:-1 21:-1 22:-1
+     E: idx    +34 (rel. to n)  d/P' levels - c(n): 4:-2 13:-1 14:-1
+     E: idx    +46 (rel. to n)  d/P' levels - c(n): 4:-2 14:-1 22:-1
+     E: idx    +67 (rel. to n)  d/P' levels - c(n): 4:-2 14:-1
+  16726.4 r=4028 |L|=153->154 |E|=1 |F|=0  c(n)[2..6]=[np.int32(92), np.int32(22), np.int32(11), np.int32(6), np.int32(4)]
+     E: idx    +76 (rel. to n)  d/P' levels - c(n): 2:-1 21:-1 22:-1
+  16763.0 r=4036 |L|=153->154 |E|=1 |F|=0  c(n)[2..6]=[np.int32(92), np.int32(22), np.int32(11), np.int32(6), np.int32(4)]
+     E: idx   +154 (rel. to n)  d/P' levels - c(n): 3:-1
+  16866.6 r=4058 |L|=196->167 |E|=1 |F|=30  c(n)[2..6]=[np.int32(93), np.int32(22), np.int32(11), np.int32(6), np.int32(4)]
+     E: idx    -23 (rel. to n)  d/P' levels - c(n): 3:-1 4:-1 9:-1 20:-1 21:-1 22:-1
+     F: idx   -537  g levels - c(n): 2:-1 3:-1 4:-2 9:-1 14:-1 21:-1 22:-1
+     F: idx   -518  g levels - c(n): 2:-1 3:-1 4:-2 9:-1 14:-1 22:-1
+     F: idx   -499  g levels - c(n): 2:-1 3:-1 4:-2 9:-1 14:-1
+     F: idx   -488  g levels - c(n): 2:-1 3:-1 4:-2 9:-1 22:-1
+     F: idx   -449  g levels - c(n): 2:-1 3:-1 4:-1 9:-1 14:-1 21:-1 22:-1
+     F: idx   -441  g levels - c(n): 2:-1 3:-1 4:-1 9:-1 13:-1 14:-1
+     F: idx   -439  g levels - c(n): 2:-1 3:-1 4:-1 9:-1 20:-1 21:-1 22:-1
+     F: idx   -428  g levels - c(n): 2:-1 3:-1 4:-1 9:-1 14:-1 22:-1
+     F: idx   -419  g levels - c(n): 2:-1 3:-1 4:-1 9:-1 21:-1 22:-1
+     F: idx   -413  g levels - c(n): 2:-1 3:-1 4:-1 9:-1 14:-1
+     F: idx   -409  g levels - c(n): 2:-1 3:-1 4:-1 14:-1 21:-1 22:-1
+     F: idx   -407  g levels - c(n): 2:-1 3:-1 4:-1 9:-1 22:-1
+     F: idx   -404  g levels - c(n): 2:-1 3:-1 4:-1 13:-1 14:-1
+     F: idx   -394  g levels - c(n): 2:-1 3:-1 4:-1 14:-1 22:-1
+     F: idx   -391  g levels - c(n): 2:-1 3:-1 4:-1 9:-1
+     F: idx   -386  g levels - c(n): 2:-1 3:-1 4:-1 21:-1 22:-1
+     F: idx   -377  g levels - c(n): 2:-1 3:-1 4:-1 14:-1
+     F: idx   -366  g levels - c(n): 2:-1 3:-1 4:-1 22:-1
+     F: idx   -365  g levels - c(n): 2:-1 3:-1 9:-1 14:-1 21:-1 22:-1
+     F: idx   -357  g levels - c(n): 2:-1 3:-1 9:-1 13:-1 14:-1
+     F: idx   -347  g levels - c(n): 2:-1 3:-1 4:-1
+     F: idx   -346  g levels - c(n): 2:-1 3:-1 9:-1 14:-1 22:-1
+     F: idx   -329  g levels - c(n): 2:-1 3:-1 9:-1 14:-1
+     F: idx   -324  g levels - c(n): 2:-1 3:-1 14:-1 21:-1 22:-1
+     F: idx   -319  g levels - c(n): 2:-1 3:-1 9:-1 22:-1
+     F: idx   -316  g levels - c(n): 2:-1 3:-1 13:-1 14:-1
+     F: idx   -305  g levels - c(n): 2:-1 3:-1 14:-1 22:-1
+     F: idx   -293  g levels - c(n): 2:-1 3:-1 14:-1
+     F: idx   -283  g levels - c(n): 2:-1 3:-1 22:-1
+     F: idx   -265  g levels - c(n): 2:-1 3:-1
+  16884.9 r=4062 |L|=164->170 |E|=6 |F|=0  c(n)[2..6]=[np.int32(93), np.int32(22), np.int32(11), np.int32(6), np.int32(4)]
+     E: idx   -143 (rel. to n)  d/P' levels - c(n): 2:-1 4:-2 13:-1 14:-1 21:-1 22:-1
+     E: idx   -127 (rel. to n)  d/P' levels - c(n): 2:-1 4:-2 13:-1 14:-1 22:-1
+     E: idx   -118 (rel. to n)  d/P' levels - c(n): 2:-1 4:-2 14:-1 21:-1 22:-1
+     E: idx   -100 (rel. to n)  d/P' levels - c(n): 2:-1 4:-2 14:-1 22:-1
+     E: idx    -83 (rel. to n)  d/P' levels - c(n): 2:-1 4:-2 14:-1
+     E: idx   +104 (rel. to n)  d/P' levels - c(n): 3:-1 9:-1 22:-1
+  16903.3 r=4066 |L|=163->164 |E|=1 |F|=0  c(n)[2..6]=[np.int32(93), np.int32(22), np.int32(11), np.int32(6), np.int32(4)]
+     E: idx    +58 (rel. to n)  d/P' levels - c(n): 4:-2 9:-1
+  16912.4 r=4068 |L|=163->164 |E|=1 |F|=0  c(n)[2..6]=[np.int32(93), np.int32(22), np.int32(11), np.int32(6), np.int32(4)]
+     E: idx   +193 (rel. to n)  d/P' levels - c(n): 9:-1 21:-1 22:-1
+  17022.5 r=4092 |L|=116->117 |E|=1 |F|=0  c(n)[2..6]=[np.int32(93), np.int32(22), np.int32(11), np.int32(6), np.int32(4)]
+     E: idx   +228 (rel. to n)  d/P' levels - c(n): 9:-1
+  17036.3 r=4095 |L|=117->130 |E|=13 |F|=0  c(n)[2..6]=[np.int32(93), np.int32(22), np.int32(11), np.int32(6), np.int32(4)]
+     E: idx    -36 (rel. to n)  d/P' levels - c(n): 4:-2 9:-1 13:-1 14:-1 21:-1 22:-1
+     E: idx    -18 (rel. to n)  d/P' levels - c(n): 4:-2 9:-1 13:-1 14:-1 22:-1
+     E: idx    +34 (rel. to n)  d/P' levels - c(n): 4:-1 9:-1 13:-1 14:-1 20:-1 21:-1 22:-1
+     E: idx    +52 (rel. to n)  d/P' levels - c(n): 4:-1 9:-1 13:-1 14:-1 21:-1 22:-1
+     E: idx    +63 (rel. to n)  d/P' levels - c(n): 4:-1 9:-1 14:-1 20:-1 21:-1 22:-1
+     E: idx    +71 (rel. to n)  d/P' levels - c(n): 4:-1 9:-1 13:-1 14:-1 22:-1
+     E: idx    +75 (rel. to n)  d/P' levels - c(n): 4:-1 13:-1 14:-1 20:-1 21:-1 22:-1
+     E: idx    +91 (rel. to n)  d/P' levels - c(n): 4:-1 13:-1 14:-1 21:-1 22:-1
+     E: idx   +106 (rel. to n)  d/P' levels - c(n): 4:-1 14:-1 20:-1 21:-1 22:-1
+     E: idx   +112 (rel. to n)  d/P' levels - c(n): 4:-1 13:-1 14:-1 22:-1
+     E: idx   +179 (rel. to n)  d/P' levels - c(n): 13:-1 14:-1 21:-1 22:-1
+     E: idx   +190 (rel. to n)  d/P' levels - c(n): 14:-1 20:-1 21:-1 22:-1
+     E: idx   +199 (rel. to n)  d/P' levels - c(n): 13:-1 14:-1 22:-1
+  17045.5 r=4097 |L|=119->120 |E|=1 |F|=0  c(n)[2..6]=[np.int32(93), np.int32(22), np.int32(11), np.int32(6), np.int32(4)]
+     E: idx    +78 (rel. to n)  d/P' levels - c(n): 2:-1 21:-1 22:-1
+  17241.1 r=4139 |L|=159->160 |E|=1 |F|=0  c(n)[2..6]=[np.int32(94), np.int32(22), np.int32(11), np.int32(6), np.int32(4)]
+     E: idx   +233 (rel. to n)  d/P' levels - c(n): 9:-1
+  17346.8 r=4162 |L|=132->133 |E|=1 |F|=0  c(n)[2..6]=[np.int32(94), np.int32(22), np.int32(11), np.int32(6), np.int32(4)]
+     E: idx    +56 (rel. to n)  d/P' levels - c(n): 4:-2 9:-1
+  17369.7 r=4167 |L|=132->133 |E|=1 |F|=0  c(n)[2..6]=[np.int32(94), np.int32(22), np.int32(11), np.int32(6), np.int32(4)]
+     E: idx    +75 (rel. to n)  d/P' levels - c(n): 2:-1 21:-1 22:-1
+  17466.3 r=4188 |L|=108->121 |E|=13 |F|=0  c(n)[2..6]=[np.int32(94), np.int32(22), np.int32(11), np.int32(6), np.int32(4)]
+     E: idx    -40 (rel. to n)  d/P' levels - c(n): 4:-2 9:-1 13:-1 14:-1 21:-1 22:-1
+     E: idx    -20 (rel. to n)  d/P' levels - c(n): 4:-2 9:-1 13:-1 14:-1 22:-1
+     E: idx    +34 (rel. to n)  d/P' levels - c(n): 4:-1 9:-1 13:-1 14:-1 20:-1 21:-1 22:-1
+     E: idx    +50 (rel. to n)  d/P' levels - c(n): 4:-1 9:-1 13:-1 14:-1 21:-1 22:-1
+     E: idx    +61 (rel. to n)  d/P' levels - c(n): 4:-1 9:-1 14:-1 20:-1 21:-1 22:-1
+     E: idx    +69 (rel. to n)  d/P' levels - c(n): 4:-1 9:-1 13:-1 14:-1 22:-1
+     E: idx    +73 (rel. to n)  d/P' levels - c(n): 4:-1 13:-1 14:-1 20:-1 21:-1 22:-1
+     E: idx    +92 (rel. to n)  d/P' levels - c(n): 4:-1 13:-1 14:-1 21:-1 22:-1
+     E: idx   +105 (rel. to n)  d/P' levels - c(n): 4:-1 14:-1 20:-1 21:-1 22:-1
+     E: idx   +113 (rel. to n)  d/P' levels - c(n): 4:-1 13:-1 14:-1 22:-1
+     E: idx   +185 (rel. to n)  d/P' levels - c(n): 13:-1 14:-1 21:-1 22:-1
+     E: idx   +197 (rel. to n)  d/P' levels - c(n): 14:-1 20:-1 21:-1 22:-1
+     E: idx   +207 (rel. to n)  d/P' levels - c(n): 13:-1 14:-1 22:-1
+  17597.9 r=4216 |L|=134->135 |E|=1 |F|=0  c(n)[2..6]=[np.int32(95), np.int32(22), np.int32(11), np.int32(6), np.int32(4)]
+     E: idx    +77 (rel. to n)  d/P' levels - c(n): 2:-1 21:-1 22:-1
+  17791.3 r=4258 |L|=88->89 |E|=1 |F|=0  c(n)[2..6]=[np.int32(95), np.int32(22), np.int32(11), np.int32(6), np.int32(4)]
+     E: idx   +239 (rel. to n)  d/P' levels - c(n): 21:-1 22:-1
+  18112.3 r=4327 |L|=72->73 |E|=1 |F|=0  c(n)[2..6]=[np.int32(96), np.int32(22), np.int32(11), np.int32(6), np.int32(4)]
+     E: idx   +236 (rel. to n)  d/P' levels - c(n): 21:-1 22:-1
+  18317.5 r=4371 |L|=110->117 |E|=7 |F|=0  c(n)[2..6]=[np.int32(96), np.int32(23), np.int32(11), np.int32(6), np.int32(4)]
+     E: idx    +56 (rel. to n)  d/P' levels - c(n): 4:-1 9:-1 13:-1 14:-1 21:-1 22:-1
+     E: idx    +75 (rel. to n)  d/P' levels - c(n): 4:-1 9:-1 13:-1 14:-1 22:-1
+     E: idx    +98 (rel. to n)  d/P' levels - c(n): 4:-1 13:-1 14:-1 21:-1 22:-1
+     E: idx   +117 (rel. to n)  d/P' levels - c(n): 4:-1 13:-1 14:-1 22:-1
+     E: idx   +191 (rel. to n)  d/P' levels - c(n): 13:-1 14:-1 21:-1 22:-1
+     E: idx   +203 (rel. to n)  d/P' levels - c(n): 14:-1 20:-1 21:-1 22:-1
+     E: idx   +213 (rel. to n)  d/P' levels - c(n): 13:-1 14:-1 22:-1
+  18495.0 r=4409 |L|=80->81 |E|=1 |F|=0  c(n)[2..6]=[np.int32(97), np.int32(22), np.int32(11), np.int32(6), np.int32(5)]
+     E: idx   +181 (rel. to n)  d/P' levels - c(n): 6:-1 21:-1 22:-1
+  18610.7 r=4434 |L|=43->44 |E|=1 |F|=0  c(n)[2..6]=[np.int32(97), np.int32(22), np.int32(11), np.int32(6), np.int32(5)]
+     E: idx   +127 (rel. to n)  d/P' levels - c(n): 4:-1 14:-1 21:-1 22:-1
+  18723.7 r=4458 |L|=170->181 |E|=11 |F|=0  c(n)[2..6]=[np.int32(97), np.int32(23), np.int32(11), np.int32(6), np.int32(5)]
+     E: idx     -9 (rel. to n)  d/P' levels - c(n): 4:-1 6:-1 9:-1 13:-1 14:-1 21:-1 22:-1
+     E: idx    +10 (rel. to n)  d/P' levels - c(n): 4:-1 6:-1 9:-1 13:-1 14:-1 22:-1
+     E: idx    +31 (rel. to n)  d/P' levels - c(n): 4:-1 6:-1 13:-1 14:-1 21:-1 22:-1
+     E: idx    +49 (rel. to n)  d/P' levels - c(n): 4:-1 6:-1 13:-1 14:-1 22:-1
+     E: idx    +68 (rel. to n)  d/P' levels - c(n): 4:-1 9:-1 13:-1 14:-1 22:-1
+     E: idx    +96 (rel. to n)  d/P' levels - c(n): 4:-1 13:-1 14:-1 21:-1 22:-1
+     E: idx   +111 (rel. to n)  d/P' levels - c(n): 4:-1 13:-1 14:-1 22:-1
+     E: idx   +120 (rel. to n)  d/P' levels - c(n): 6:-1 13:-1 14:-1 21:-1 22:-1
+     E: idx   +131 (rel. to n)  d/P' levels - c(n): 6:-1 14:-1 20:-1 21:-1 22:-1
+     E: idx   +140 (rel. to n)  d/P' levels - c(n): 6:-1 13:-1 14:-1 22:-1
+     E: idx   +195 (rel. to n)  d/P' levels - c(n): 13:-1 14:-1 22:-1
+  18834.8 r=4482 |L|=165->166 |E|=1 |F|=0  c(n)[2..6]=[np.int32(97), np.int32(23), np.int32(11), np.int32(6), np.int32(5)]
+     E: idx    +23 (rel. to n)  d/P' levels - c(n): 2:-1 13:-1 14:-1 21:-1 22:-1
+  19022.9 r=4522 |L|=166->170 |E|=4 |F|=0  c(n)[2..6]=[np.int32(98), np.int32(23), np.int32(11), np.int32(6), np.int32(5)]
+     E: idx    +19 (rel. to n)  d/P' levels - c(n): 2:-1 13:-1 14:-1 21:-1 22:-1
+     E: idx    +29 (rel. to n)  d/P' levels - c(n): 2:-1 14:-1 20:-1 21:-1 22:-1
+     E: idx    +46 (rel. to n)  d/P' levels - c(n): 2:-1 14:-1 21:-1 22:-1
+     E: idx    +75 (rel. to n)  d/P' levels - c(n): 2:-1 21:-1 22:-1
+  19085.9 r=4535 |L|=193->194 |E|=1 |F|=0  c(n)[2..6]=[np.int32(99), np.int32(23), np.int32(11), np.int32(6), np.int32(5)]
+     E: idx   +176 (rel. to n)  d/P' levels - c(n): 6:-1 21:-1 22:-1
+  19123.0 r=4543 |L|=193->194 |E|=1 |F|=0  c(n)[2..6]=[np.int32(99), np.int32(23), np.int32(11), np.int32(6), np.int32(5)]
+     E: idx   +135 (rel. to n)  d/P' levels - c(n): 6:-1 9:-1 21:-1 22:-1
+  19234.4 r=4567 |L|=178->180 |E|=2 |F|=0  c(n)[2..6]=[np.int32(99), np.int32(23), np.int32(11), np.int32(6), np.int32(5)]
+     E: idx    +61 (rel. to n)  d/P' levels - c(n): 3:-1 9:-1 13:-1 14:-1
+     E: idx   +105 (rel. to n)  d/P' levels - c(n): 3:-1 13:-1 14:-1
+  19248.3 r=4570 |L|=179->187 |E|=8 |F|=0  c(n)[2..6]=[np.int32(99), np.int32(23), np.int32(11), np.int32(6), np.int32(5)]
+     E: idx    +60 (rel. to n)  d/P' levels - c(n): 4:-1 6:-1 14:-1 21:-1 22:-1
+     E: idx    +78 (rel. to n)  d/P' levels - c(n): 4:-1 6:-1 14:-1 22:-1
+     E: idx    +96 (rel. to n)  d/P' levels - c(n): 4:-1 6:-1 14:-1
+     E: idx   +107 (rel. to n)  d/P' levels - c(n): 4:-1 6:-1 22:-1
+     E: idx   +123 (rel. to n)  d/P' levels - c(n): 4:-1 6:-1
+     E: idx   +128 (rel. to n)  d/P' levels - c(n): 4:-1 13:-1 14:-1
+     E: idx   +139 (rel. to n)  d/P' levels - c(n): 4:-1 14:-1 22:-1
+     E: idx   +155 (rel. to n)  d/P' levels - c(n): 4:-1 14:-1
+  19322.6 r=4586 |L|=174->176 |E|=2 |F|=0  c(n)[2..6]=[np.int32(99), np.int32(23), np.int32(11), np.int32(6), np.int32(5)]
+     E: idx    +75 (rel. to n)  d/P' levels - c(n): 4:-1 9:-1 14:-1 21:-1 22:-1
+     E: idx   +118 (rel. to n)  d/P' levels - c(n): 4:-1 14:-1 21:-1 22:-1
+  19378.4 r=4598 |L|=174->182 |E|=8 |F|=0  c(n)[2..6]=[np.int32(99), np.int32(23), np.int32(11), np.int32(6), np.int32(5)]
+     E: idx   -125 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 6:-1 13:-1 14:-1 21:-1 22:-1
+     E: idx   -107 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 6:-1 13:-1 14:-1 22:-1
+     E: idx    -62 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 13:-1 14:-1 21:-1 22:-1
+     E: idx    -47 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 13:-1 14:-1 22:-1
+     E: idx    -38 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 13:-1 14:-1 21:-1 22:-1
+     E: idx    -26 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 14:-1 20:-1 21:-1 22:-1
+     E: idx    -18 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 13:-1 14:-1 22:-1
+     E: idx    +32 (rel. to n)  d/P' levels - c(n): 2:-1 13:-1 14:-1 22:-1
+  19466.6 r=4617 |L|=162->166 |E|=4 |F|=0  c(n)[2..6]=[np.int32(99), np.int32(23), np.int32(11), np.int32(6), np.int32(5)]
+     E: idx    +18 (rel. to n)  d/P' levels - c(n): 2:-1 13:-1 14:-1 21:-1 22:-1
+     E: idx    +27 (rel. to n)  d/P' levels - c(n): 2:-1 14:-1 20:-1 21:-1 22:-1
+     E: idx    +43 (rel. to n)  d/P' levels - c(n): 2:-1 14:-1 21:-1 22:-1
+     E: idx    +71 (rel. to n)  d/P' levels - c(n): 2:-1 21:-1 22:-1
+  19541.0 r=4633 |L|=149->151 |E|=2 |F|=0  c(n)[2..6]=[np.int32(99), np.int32(23), np.int32(11), np.int32(6), np.int32(5)]
+     E: idx   +198 (rel. to n)  d/P' levels - c(n): 14:-1 21:-1 22:-1
+     E: idx   +224 (rel. to n)  d/P' levels - c(n): 21:-1 22:-1
+  19685.2 r=4664 |L|=128->129 |E|=1 |F|=0  c(n)[2..6]=[np.int32(99), np.int32(23), np.int32(11), np.int32(6), np.int32(5)]
+     E: idx    +60 (rel. to n)  d/P' levels - c(n): 3:-1 6:-1 21:-1 22:-1
+  19734.4 r=4674 |L|=145->149 |E|=4 |F|=0  c(n)[2..6]=[np.int32(100), np.int32(23), np.int32(11), np.int32(6), np.int32(5)]
+     E: idx    +70 (rel. to n)  d/P' levels - c(n): 3:-1 9:-1 14:-1 22:-1
+     E: idx    +91 (rel. to n)  d/P' levels - c(n): 3:-1 9:-1 14:-1
+     E: idx   +102 (rel. to n)  d/P' levels - c(n): 3:-1 9:-1 22:-1
+     E: idx   +117 (rel. to n)  d/P' levels - c(n): 3:-1 9:-1
+  19813.6 r=4691 |L|=143->144 |E|=1 |F|=0  c(n)[2..6]=[np.int32(100), np.int32(23), np.int32(11), np.int32(6), np.int32(5)]
+     E: idx   +128 (rel. to n)  d/P' levels - c(n): 6:-1 9:-1 21:-1 22:-1
+  19904.8 r=4710 |L|=143->153 |E|=10 |F|=0  c(n)[2..6]=[np.int32(101), np.int32(23), np.int32(11), np.int32(6), np.int32(5)]
+     E: idx   -265 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 6:-1 13:-1 14:-1 21:-1 22:-1
+     E: idx   -249 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 6:-1 13:-1 14:-1 22:-1
+     E: idx   -205 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 13:-1 14:-1 21:-1 22:-1
+     E: idx   -189 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 13:-1 14:-1 22:-1
+     E: idx   -180 (rel. to n)  d/P' levels - c(n): 2:-2 6:-1 13:-1 14:-1 21:-1 22:-1
+     E: idx   -169 (rel. to n)  d/P' levels - c(n): 2:-2 6:-1 14:-1 20:-1 21:-1 22:-1
+     E: idx   -162 (rel. to n)  d/P' levels - c(n): 2:-2 6:-1 13:-1 14:-1 22:-1
+     E: idx   -127 (rel. to n)  d/P' levels - c(n): 2:-2 13:-1 14:-1 21:-1 22:-1
+     E: idx   -118 (rel. to n)  d/P' levels - c(n): 2:-2 14:-1 20:-1 21:-1 22:-1
+     E: idx   -112 (rel. to n)  d/P' levels - c(n): 2:-2 13:-1 14:-1 22:-1
+  19923.4 r=4714 |L|=145->147 |E|=2 |F|=0  c(n)[2..6]=[np.int32(101), np.int32(23), np.int32(11), np.int32(6), np.int32(5)]
+     E: idx   +163 (rel. to n)  d/P' levels - c(n): 9:-1 13:-1 14:-1
+     E: idx   +201 (rel. to n)  d/P' levels - c(n): 13:-1 14:-1
+  19979.3 r=4726 |L|=146->147 |E|=1 |F|=0  c(n)[2..6]=[np.int32(101), np.int32(23), np.int32(11), np.int32(6), np.int32(5)]
+     E: idx    +99 (rel. to n)  d/P' levels - c(n): 3:-1 6:-1
+  20011.9 r=4733 |L|=147->148 |E|=1 |F|=0  c(n)[2..6]=[np.int32(101), np.int32(23), np.int32(11), np.int32(6), np.int32(5)]
+     E: idx     +2 (rel. to n)  d/P' levels - c(n): 3:-1 6:-1 9:-1 13:-1 14:-1
+  20720.7 r=4884 |L|=168->169 |E|=1 |F|=0  c(n)[2..6]=[np.int32(102), np.int32(23), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +170 (rel. to n)  d/P' levels - c(n): 6:-1 21:-1 22:-1
+  20758.1 r=4892 |L|=169->171 |E|=2 |F|=0  c(n)[2..6]=[np.int32(102), np.int32(23), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +99 (rel. to n)  d/P' levels - c(n): 5:-1 6:-1 21:-1 22:-1
+     E: idx   +161 (rel. to n)  d/P' levels - c(n): 9:-1 14:-1 21:-1 22:-1
+  20823.6 r=4906 |L|=166->168 |E|=2 |F|=0  c(n)[2..6]=[np.int32(102), np.int32(23), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +200 (rel. to n)  d/P' levels - c(n): 14:-1 21:-1 22:-1
+     E: idx   +227 (rel. to n)  d/P' levels - c(n): 21:-1 22:-1
+  20870.4 r=4916 |L|=160->161 |E|=1 |F|=0  c(n)[2..6]=[np.int32(102), np.int32(23), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +100 (rel. to n)  d/P' levels - c(n): 6:-1 9:-1 14:-1 21:-1 22:-1
+  20884.4 r=4919 |L|=161->166 |E|=5 |F|=0  c(n)[2..6]=[np.int32(102), np.int32(23), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -72 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 6:-1 14:-1 22:-1
+     E: idx    -56 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 6:-1 14:-1
+     E: idx    -46 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 6:-1 22:-1
+     E: idx    -30 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 6:-1
+     E: idx     -1 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 14:-1
+  20907.8 r=4924 |L|=161->162 |E|=1 |F|=0  c(n)[2..6]=[np.int32(102), np.int32(23), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -23 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 9:-1 21:-1 22:-1
+  20912.5 r=4925 |L|=162->163 |E|=1 |F|=0  c(n)[2..6]=[np.int32(102), np.int32(23), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +110 (rel. to n)  d/P' levels - c(n): 4:-1 9:-1 14:-1
+  20952.7 r=4933 |L|=168->170 |E|=2 |F|=0  c(n)[2..6]=[np.int32(103), np.int32(23), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -170 (rel. to n)  d/P' levels - c(n): 2:-2 5:-1 14:-1 21:-1 22:-1
+     E: idx   -144 (rel. to n)  d/P' levels - c(n): 2:-2 5:-1 21:-1 22:-1
+  20957.4 r=4934 |L|=170->176 |E|=6 |F|=0  c(n)[2..6]=[np.int32(103), np.int32(23), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +104 (rel. to n)  d/P' levels - c(n): 5:-1 9:-1 14:-1 22:-1
+     E: idx   +122 (rel. to n)  d/P' levels - c(n): 5:-1 9:-1 14:-1
+     E: idx   +132 (rel. to n)  d/P' levels - c(n): 5:-1 9:-1 22:-1
+     E: idx   +149 (rel. to n)  d/P' levels - c(n): 5:-1 9:-1
+     E: idx   +172 (rel. to n)  d/P' levels - c(n): 9:-1 14:-1 22:-1
+     E: idx   +199 (rel. to n)  d/P' levels - c(n): 9:-1 22:-1
+  21018.2 r=4947 |L|=172->173 |E|=1 |F|=0  c(n)[2..6]=[np.int32(103), np.int32(23), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +74 (rel. to n)  d/P' levels - c(n): 5:-1 6:-1 9:-1 22:-1
+  21032.2 r=4950 |L|=173->174 |E|=1 |F|=0  c(n)[2..6]=[np.int32(103), np.int32(23), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +32 (rel. to n)  d/P' levels - c(n): 2:-1 9:-1 21:-1 22:-1
+  21074.4 r=4959 |L|=139->140 |E|=1 |F|=0  c(n)[2..6]=[np.int32(103), np.int32(23), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +157 (rel. to n)  d/P' levels - c(n): 9:-1 14:-1 21:-1 22:-1
+  21083.8 r=4961 |L|=140->142 |E|=2 |F|=0  c(n)[2..6]=[np.int32(103), np.int32(23), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +96 (rel. to n)  d/P' levels - c(n): 5:-1 9:-1 13:-1 14:-1
+     E: idx   +138 (rel. to n)  d/P' levels - c(n): 5:-1 13:-1 14:-1
+  21116.5 r=4968 |L|=142->144 |E|=2 |F|=0  c(n)[2..6]=[np.int32(103), np.int32(23), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +193 (rel. to n)  d/P' levels - c(n): 9:-1 14:-1
+     E: idx   +224 (rel. to n)  d/P' levels - c(n): 9:-1
+  21175.5 r=4980 |L|=148->149 |E|=1 |F|=0  c(n)[2..6]=[np.int32(104), np.int32(23), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -52 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 6:-1 21:-1 22:-1
+  21184.9 r=4982 |L|=149->148 |E|=1 |F|=2  c(n)[2..6]=[np.int32(104), np.int32(23), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +132 (rel. to n)  d/P' levels - c(n): 5:-1 6:-1
+     F: idx   -808  g levels - c(n): 2:-4 4:-1 6:-1 9:-1 14:-1
+     F: idx   -753  g levels - c(n): 2:-4 4:-1 9:-1 14:-1
+  21189.6 r=4983 |L|=148->152 |E|=4 |F|=0  c(n)[2..6]=[np.int32(104), np.int32(23), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -33 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 9:-1 14:-1 22:-1
+     E: idx    -17 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 9:-1 14:-1
+     E: idx     -7 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 9:-1 22:-1
+     E: idx    +11 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 9:-1
+  21231.7 r=4992 |L|=152->155 |E|=3 |F|=0  c(n)[2..6]=[np.int32(104), np.int32(23), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +142 (rel. to n)  d/P' levels - c(n): 6:-1 14:-1 21:-1 22:-1
+     E: idx   +158 (rel. to n)  d/P' levels - c(n): 6:-1 14:-1 22:-1
+     E: idx   +175 (rel. to n)  d/P' levels - c(n): 6:-1 14:-1
+  21241.1 r=4994 |L|=152->154 |E|=2 |F|=0  c(n)[2..6]=[np.int32(104), np.int32(23), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +45 (rel. to n)  d/P' levels - c(n): 2:-1 14:-1 21:-1 22:-1
+     E: idx    +77 (rel. to n)  d/P' levels - c(n): 2:-1 21:-1 22:-1
+  21264.5 r=4999 |L|=154->155 |E|=1 |F|=0  c(n)[2..6]=[np.int32(104), np.int32(23), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +16 (rel. to n)  d/P' levels - c(n): 2:-1 9:-1 13:-1 14:-1
+  21334.8 r=5014 |L|=122->123 |E|=1 |F|=0  c(n)[2..6]=[np.int32(104), np.int32(23), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +119 (rel. to n)  d/P' levels - c(n): 5:-1 6:-1 22:-1
+  21698.3 r=5092 |L|=123->124 |E|=1 |F|=0  c(n)[2..6]=[np.int32(103), np.int32(23), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -46 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 9:-1 14:-1
+  21726.5 r=5098 |L|=79->80 |E|=1 |F|=0  c(n)[2..6]=[np.int32(103), np.int32(23), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +88 (rel. to n)  d/P' levels - c(n): 6:-1 9:-1 14:-1 21:-1 22:-1 23:-1
+  21759.4 r=5105 |L|=80->81 |E|=1 |F|=0  c(n)[2..6]=[np.int32(103), np.int32(23), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +98 (rel. to n)  d/P' levels - c(n): 4:-1 9:-1 14:-1 23:-1
+  21954.0 r=5146 |L|=193->194 |E|=1 |F|=0  c(n)[2..6]=[np.int32(103), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -91 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 6:-1 9:-1 23:-1
+  21972.8 r=5150 |L|=192->194 |E|=2 |F|=0  c(n)[2..6]=[np.int32(103), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +135 (rel. to n)  d/P' levels - c(n): 5:-1 13:-1 14:-1
+     E: idx   +206 (rel. to n)  d/P' levels - c(n): 13:-1 14:-1
+  22024.5 r=5161 |L|=190->192 |E|=2 |F|=0  c(n)[2..6]=[np.int32(103), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +21 (rel. to n)  d/P' levels - c(n): 4:-1 6:-1 9:-1 14:-1 22:-1 23:-1
+     E: idx   +136 (rel. to n)  d/P' levels - c(n): 5:-1 6:-1
+  22137.3 r=5185 |L|=177->182 |E|=5 |F|=0  c(n)[2..6]=[np.int32(103), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +64 (rel. to n)  d/P' levels - c(n): 4:-1 6:-1 14:-1 22:-1 23:-1
+     E: idx    +80 (rel. to n)  d/P' levels - c(n): 4:-1 6:-1 14:-1 23:-1
+     E: idx   +102 (rel. to n)  d/P' levels - c(n): 4:-1 6:-1 23:-1
+     E: idx   +137 (rel. to n)  d/P' levels - c(n): 4:-1 14:-1 23:-1
+     E: idx   +155 (rel. to n)  d/P' levels - c(n): 4:-1 14:-1
+  22173.0 r=5192 |L|=245->209 |E|=1 |F|=37  c(n)[2..6]=[np.int32(104), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -144 (rel. to n)  d/P' levels - c(n): 2:-2 9:-1 13:-1 14:-1
+     F: idx   -436  g levels - c(n): 2:-1 3:-1 4:-1 9:-1 14:-1 23:-1
+     F: idx   -428  g levels - c(n): 2:-1 3:-1 5:-1 6:-1 22:-1 23:-1
+     F: idx   -425  g levels - c(n): 2:-1 3:-1 6:-1 9:-1 14:-1 22:-1 23:-1
+     F: idx   -412  g levels - c(n): 2:-1 3:-1 5:-1 6:-1 23:-1
+     F: idx   -410  g levels - c(n): 2:-1 3:-1 6:-1 9:-1 14:-1 23:-1
+     F: idx   -408  g levels - c(n): 2:-1 3:-1 5:-1 13:-1 14:-1 23:-1
+     F: idx   -397  g levels - c(n): 2:-1 3:-1 6:-1 9:-1 22:-1 23:-1
+     F: idx   -394  g levels - c(n): 2:-1 3:-1 5:-1 14:-1 22:-1 23:-1
+     F: idx   -391  g levels - c(n): 2:-1 3:-1 6:-1 9:-1 14:-1
+     F: idx   -385  g levels - c(n): 2:-1 3:-1 6:-1 14:-1 22:-1 23:-1
+     F: idx   -384  g levels - c(n): 2:-1 3:-1 9:-1 14:-1 21:-1 22:-1 23:-1
+     F: idx   -380  g levels - c(n): 2:-1 3:-1 6:-1 9:-1 23:-1
+     F: idx   -377  g levels - c(n): 2:-1 3:-1 5:-1 14:-1 23:-1
+     F: idx   -375  g levels - c(n): 2:-1 3:-1 9:-1 13:-1 14:-1 23:-1
+     F: idx   -368  g levels - c(n): 2:-1 3:-1 5:-1 22:-1 23:-1
+     F: idx   -367  g levels - c(n): 2:-1 3:-1 6:-1 14:-1 23:-1
+     F: idx   -366  g levels - c(n): 2:-1 3:-1 9:-1 14:-1 22:-1 23:-1
+     F: idx   -363  g levels - c(n): 2:-1 3:-1 6:-1 9:-1
+     F: idx   -359  g levels - c(n): 2:-1 3:-1 5:-1 14:-1
+     F: idx   -355  g levels - c(n): 2:-1 3:-1 6:-1 22:-1 23:-1
+     F: idx   -350  g levels - c(n): 2:-1 3:-1 5:-1 23:-1
+     F: idx   -349  g levels - c(n): 2:-1 3:-1 6:-1 14:-1
+     F: idx   -347  g levels - c(n): 2:-1 3:-1 9:-1 14:-1 23:-1
+     F: idx   -341  g levels - c(n): 2:-1 3:-1 14:-1 21:-1 22:-1 23:-1
+     F: idx   -339  g levels - c(n): 2:-1 3:-1 6:-1 23:-1
+     F: idx   -336  g levels - c(n): 2:-1 3:-1 13:-1 14:-1 23:-1
+     F: idx   -334  g levels - c(n): 2:-1 3:-1 5:-1
+     F: idx   -332  g levels - c(n): 2:-1 3:-1 9:-1 14:-1
+     F: idx   -327  g levels - c(n): 2:-1 3:-1 14:-1 22:-1 23:-1
+     F: idx   -326  g levels - c(n): 2:-1 3:-1 6:-1
+     F: idx   -319  g levels - c(n): 2:-1 3:-1 21:-1 22:-1 23:-1
+     F: idx   -312  g levels - c(n): 2:-1 3:-1 14:-1 23:-1
+     F: idx   -303  g levels - c(n): 2:-1 3:-1 22:-1 23:-1
+     F: idx   -294  g levels - c(n): 2:-1 3:-1 14:-1
+     F: idx   -282  g levels - c(n): 2:-1 3:-1 23:-1
+     F: idx   -263  g levels - c(n): 2:-1 3:-1
+     F: idx   -174  g levels - c(n): 4:-1 9:-1 14:-1 23:-1
+  22196.5 r=5197 |L|=206->208 |E|=2 |F|=0  c(n)[2..6]=[np.int32(104), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -43 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 14:-1 21:-1 22:-1 23:-1
+     E: idx    -13 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 21:-1 22:-1 23:-1
+  22220.1 r=5202 |L|=199->201 |E|=4 |F|=2  c(n)[2..6]=[np.int32(104), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -253 (rel. to n)  d/P' levels - c(n): 2:-2 5:-1 6:-1 13:-1 14:-1 22:-1 23:-1
+     E: idx   -187 (rel. to n)  d/P' levels - c(n): 2:-2 6:-1 13:-1 14:-1 22:-1 23:-1
+     E: idx   -150 (rel. to n)  d/P' levels - c(n): 2:-2 13:-1 14:-1 21:-1 22:-1 23:-1
+     E: idx   -131 (rel. to n)  d/P' levels - c(n): 2:-2 13:-1 14:-1 22:-1 23:-1
+     F: idx   -290  g levels - c(n): 2:-1 5:-1 13:-1 14:-1 23:-1
+     F: idx   -272  g levels - c(n): 2:-1 5:-1 13:-1 14:-1
+  22279.3 r=5214 |L|=223->226 |E|=3 |F|=0  c(n)[2..6]=[np.int32(105), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +27 (rel. to n)  d/P' levels - c(n): 3:-1 6:-1 9:-1 14:-1
+     E: idx    +40 (rel. to n)  d/P' levels - c(n): 3:-1 9:-1 13:-1 14:-1 23:-1
+     E: idx    +84 (rel. to n)  d/P' levels - c(n): 3:-1 9:-1 14:-1
+  22293.4 r=5217 |L|=224->225 |E|=1 |F|=0  c(n)[2..6]=[np.int32(105), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +163 (rel. to n)  d/P' levels - c(n): 5:-1 14:-1
+  22359.3 r=5231 |L|=220->221 |E|=1 |F|=0  c(n)[2..6]=[np.int32(105), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +159 (rel. to n)  d/P' levels - c(n): 6:-1 9:-1
+  22368.8 r=5233 |L|=221->221 |E|=2 |F|=2  c(n)[2..6]=[np.int32(105), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -17 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 13:-1 14:-1
+     E: idx    +52 (rel. to n)  d/P' levels - c(n): 2:-1 13:-1 14:-1
+     F: idx   -937  g levels - c(n): 2:-5 5:-1 6:-1 14:-1 22:-1 23:-1
+     F: idx   -919  g levels - c(n): 2:-5 5:-1 6:-1 14:-1 23:-1
+  22382.9 r=5236 |L|=220->221 |E|=1 |F|=0  c(n)[2..6]=[np.int32(105), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -140 (rel. to n)  d/P' levels - c(n): 2:-2 9:-1 13:-1 14:-1
+  22425.3 r=5245 |L|=218->219 |E|=1 |F|=0  c(n)[2..6]=[np.int32(105), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +92 (rel. to n)  d/P' levels - c(n): 4:-1 9:-1 14:-1 23:-1
+  22475.1 r=5255 |L|=240->241 |E|=1 |F|=0  c(n)[2..6]=[np.int32(106), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -168 (rel. to n)  d/P' levels - c(n): 2:-2 5:-1 6:-1
+  22479.8 r=5256 |L|=241->239 |E|=1 |F|=3  c(n)[2..6]=[np.int32(106), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +16 (rel. to n)  d/P' levels - c(n): 3:-1 5:-1 13:-1 14:-1 23:-1
+     F: idx   -713  g levels - c(n): 2:-4 9:-1 14:-1 21:-1 22:-1 23:-1
+     F: idx   -697  g levels - c(n): 2:-4 9:-1 14:-1 22:-1 23:-1
+     F: idx   -402  g levels - c(n): 2:-2 9:-1 13:-1 14:-1 23:-1
+  22517.5 r=5264 |L|=239->238 |E|=1 |F|=2  c(n)[2..6]=[np.int32(106), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -41 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 9:-1 14:-1
+     F: idx  -1003  g levels - c(n): 2:-6 6:-1 14:-1 22:-1 23:-1
+     F: idx   -986  g levels - c(n): 2:-6 6:-1 14:-1 23:-1
+  22522.2 r=5265 |L|=238->240 |E|=2 |F|=0  c(n)[2..6]=[np.int32(106), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -24 (rel. to n)  d/P' levels - c(n): 3:-1 5:-1 6:-1 21:-1 22:-1 23:-1
+     E: idx     -8 (rel. to n)  d/P' levels - c(n): 3:-1 5:-1 6:-1 22:-1 23:-1
+  22583.5 r=5278 |L|=235->236 |E|=1 |F|=0  c(n)[2..6]=[np.int32(106), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -391 (rel. to n)  d/P' levels - c(n): 2:-3 4:-1 6:-1 9:-1 23:-1
+  22621.2 r=5286 |L|=233->236 |E|=5 |F|=2  c(n)[2..6]=[np.int32(106), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -238 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 6:-1 14:-1 22:-1 23:-1
+     E: idx   -224 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 6:-1 14:-1 23:-1
+     E: idx   -203 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 6:-1 23:-1
+     E: idx   -169 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 14:-1 23:-1
+     E: idx   -153 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 14:-1
+     F: idx   -279  g levels - c(n): 3:-1 5:-1 6:-1 21:-1 22:-1 23:-1
+     F: idx   -236  g levels - c(n): 3:-1 6:-1 14:-1 21:-1 22:-1 23:-1
+  22630.6 r=5288 |L|=226->227 |E|=1 |F|=0  c(n)[2..6]=[np.int32(106), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +161 (rel. to n)  d/P' levels - c(n): 5:-1 14:-1
+  22673.1 r=5297 |L|=222->224 |E|=2 |F|=0  c(n)[2..6]=[np.int32(106), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -15 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 13:-1 14:-1
+     E: idx    +49 (rel. to n)  d/P' levels - c(n): 2:-1 13:-1 14:-1
+  22687.2 r=5300 |L|=222->223 |E|=1 |F|=0  c(n)[2..6]=[np.int32(106), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -187 (rel. to n)  d/P' levels - c(n): 2:-2 5:-1 14:-1 21:-1 22:-1 23:-1
+  22696.6 r=5302 |L|=221->223 |E|=2 |F|=0  c(n)[2..6]=[np.int32(106), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +38 (rel. to n)  d/P' levels - c(n): 3:-1 9:-1 13:-1 14:-1 23:-1
+     E: idx    +82 (rel. to n)  d/P' levels - c(n): 3:-1 9:-1 14:-1
+  22739.1 r=5311 |L|=219->220 |E|=1 |F|=0  c(n)[2..6]=[np.int32(106), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +15 (rel. to n)  d/P' levels - c(n): 2:-1 9:-1 13:-1 14:-1
+  22791.2 r=5322 |L|=227->226 |E|=1 |F|=2  c(n)[2..6]=[np.int32(106), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +143 (rel. to n)  d/P' levels - c(n): 6:-1 9:-1 24:-1
+     F: idx   -322  g levels - c(n): 2:-1 4:-1 9:-1 14:-1 23:-1 24:-1
+     F: idx   -305  g levels - c(n): 2:-1 4:-1 9:-1 14:-1 24:-1
+  22819.5 r=5328 |L|=222->223 |E|=1 |F|=0  c(n)[2..6]=[np.int32(106), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -34 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 6:-1 24:-1
+  22852.6 r=5335 |L|=218->220 |E|=2 |F|=0  c(n)[2..6]=[np.int32(106), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +75 (rel. to n)  d/P' levels - c(n): 4:-1 9:-1 14:-1 23:-1 24:-1
+     E: idx    +90 (rel. to n)  d/P' levels - c(n): 4:-1 9:-1 14:-1 24:-1
+  22885.6 r=5342 |L|=188->190 |E|=2 |F|=0  c(n)[2..6]=[np.int32(106), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -341 (rel. to n)  d/P' levels - c(n): 2:-3 6:-1 13:-1 14:-1 22:-1 23:-1 24:-1
+     E: idx   -289 (rel. to n)  d/P' levels - c(n): 2:-3 13:-1 14:-1 22:-1 23:-1 24:-1
+  22942.2 r=5354 |L|=180->188 |E|=8 |F|=0  c(n)[2..6]=[np.int32(106), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -104 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 6:-1 14:-1 22:-1 23:-1 24:-1
+     E: idx    -88 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 6:-1 14:-1 23:-1 24:-1
+     E: idx    -67 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 6:-1 23:-1 24:-1
+     E: idx    -34 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 14:-1 23:-1 24:-1
+     E: idx    -16 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 14:-1 24:-1
+     E: idx   +160 (rel. to n)  d/P' levels - c(n): 5:-1 14:-1
+     E: idx   +182 (rel. to n)  d/P' levels - c(n): 13:-1 14:-1 24:-1
+     E: idx   +226 (rel. to n)  d/P' levels - c(n): 14:-1
+  22977.7 r=5361 |L|=231->232 |E|=1 |F|=0  c(n)[2..6]=[np.int32(107), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -14 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 13:-1 14:-1
+  22996.6 r=5365 |L|=232->233 |E|=1 |F|=0  c(n)[2..6]=[np.int32(107), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -187 (rel. to n)  d/P' levels - c(n): 2:-2 5:-1 14:-1 21:-1 22:-1 23:-1
+  23119.7 r=5391 |L|=202->201 |E|=1 |F|=2  c(n)[2..6]=[np.int32(107), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -35 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 6:-1 24:-1
+     F: idx   -267  g levels - c(n): 2:-1 9:-1 13:-1 14:-1 23:-1 24:-1
+     F: idx   -250  g levels - c(n): 2:-1 9:-1 13:-1 14:-1 24:-1
+  23181.1 r=5404 |L|=190->192 |E|=2 |F|=0  c(n)[2..6]=[np.int32(107), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +135 (rel. to n)  d/P' levels - c(n): 6:-1 9:-1 24:-1
+     E: idx   +190 (rel. to n)  d/P' levels - c(n): 9:-1 24:-1
+  23256.7 r=5420 |L|=185->191 |E|=6 |F|=0  c(n)[2..6]=[np.int32(107), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -98 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 6:-1 14:-1 22:-1 23:-1 24:-1
+     E: idx    -83 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 6:-1 14:-1 23:-1 24:-1
+     E: idx    -61 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 6:-1 23:-1 24:-1
+     E: idx    -32 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 14:-1 23:-1 24:-1
+     E: idx    -16 (rel. to n)  d/P' levels - c(n): 2:-1 4:-1 14:-1 24:-1
+     E: idx   +140 (rel. to n)  d/P' levels - c(n): 5:-1 14:-1 24:-1
+  23308.6 r=5431 |L|=181->184 |E|=3 |F|=0  c(n)[2..6]=[np.int32(107), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +149 (rel. to n)  d/P' levels - c(n): 5:-1 14:-1
+     E: idx   +173 (rel. to n)  d/P' levels - c(n): 13:-1 14:-1 24:-1
+     E: idx   +216 (rel. to n)  d/P' levels - c(n): 14:-1
+  23322.8 r=5434 |L|=181->182 |E|=1 |F|=0  c(n)[2..6]=[np.int32(107), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +69 (rel. to n)  d/P' levels - c(n): 4:-1 9:-1 14:-1 23:-1 24:-1
+  23327.5 r=5435 |L|=182->184 |E|=2 |F|=0  c(n)[2..6]=[np.int32(107), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -107 (rel. to n)  d/P' levels - c(n): 2:-2 5:-1
+     E: idx    -51 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 14:-1 21:-1 22:-1 23:-1 24:-1
+  23368.1 r=5443 |L|=207->209 |E|=2 |F|=0  c(n)[2..6]=[np.int32(108), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -463 (rel. to n)  d/P' levels - c(n): 2:-4 6:-1 13:-1 14:-1 22:-1 23:-1 24:-1
+     E: idx   -409 (rel. to n)  d/P' levels - c(n): 2:-4 13:-1 14:-1 22:-1 23:-1 24:-1
+  23420.1 r=5454 |L|=197->199 |E|=2 |F|=0  c(n)[2..6]=[np.int32(108), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +111 (rel. to n)  d/P' levels - c(n): 9:-1 14:-1 21:-1 22:-1 23:-1 24:-1
+     E: idx   +134 (rel. to n)  d/P' levels - c(n): 9:-1 21:-1 22:-1 23:-1 24:-1
+  23476.9 r=5466 |L|=193->194 |E|=1 |F|=0  c(n)[2..6]=[np.int32(108), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -26 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 13:-1 14:-1 24:-1
+  23543.1 r=5480 |L|=186->190 |E|=5 |F|=1  c(n)[2..6]=[np.int32(108), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +83 (rel. to n)  d/P' levels - c(n): 6:-1 9:-1 14:-1 22:-1 23:-1 24:-1
+     E: idx    +94 (rel. to n)  d/P' levels - c(n): 6:-1 9:-1 14:-1 23:-1 24:-1
+     E: idx   +102 (rel. to n)  d/P' levels - c(n): 6:-1 9:-1 22:-1 23:-1 24:-1
+     E: idx   +108 (rel. to n)  d/P' levels - c(n): 6:-1 9:-1 14:-1 24:-1
+     E: idx   +118 (rel. to n)  d/P' levels - c(n): 6:-1 9:-1 23:-1 24:-1
+     F: idx   -942  g levels - c(n): 2:-6 5:-1 14:-1 22:-1 23:-1 24:-1
+  23585.7 r=5489 |L|=182->184 |E|=2 |F|=0  c(n)[2..6]=[np.int32(108), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +134 (rel. to n)  d/P' levels - c(n): 6:-1 9:-1 24:-1
+     E: idx   +187 (rel. to n)  d/P' levels - c(n): 9:-1 24:-1
+  23618.8 r=5496 |L|=180->178 |E|=1 |F|=3  c(n)[2..6]=[np.int32(108), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -104 (rel. to n)  d/P' levels - c(n): 2:-2 5:-1
+     F: idx   -577  g levels - c(n): 2:-3 5:-1 6:-1 22:-1 23:-1 24:-1
+     F: idx   -562  g levels - c(n): 2:-3 5:-1 6:-1 23:-1 24:-1
+     F: idx   -548  g levels - c(n): 2:-3 5:-1 6:-1 24:-1
+  23689.8 r=5511 |L|=177->179 |E|=2 |F|=0  c(n)[2..6]=[np.int32(108), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -318 (rel. to n)  d/P' levels - c(n): 2:-3 6:-1 13:-1 14:-1 22:-1 23:-1 24:-1
+     E: idx   -268 (rel. to n)  d/P' levels - c(n): 2:-3 13:-1 14:-1 22:-1 23:-1 24:-1
+  23730.4 r=5519 |L|=198->200 |E|=2 |F|=0  c(n)[2..6]=[np.int32(109), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +32 (rel. to n)  d/P' levels - c(n): 2:-1 13:-1 14:-1 24:-1
+     E: idx    +77 (rel. to n)  d/P' levels - c(n): 2:-1 14:-1
+  23763.6 r=5526 |L|=195->196 |E|=1 |F|=0  c(n)[2..6]=[np.int32(109), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -166 (rel. to n)  d/P' levels - c(n): 2:-2 5:-1 6:-1 24:-1
+  23905.7 r=5556 |L|=186->183 |E|=2 |F|=5  c(n)[2..6]=[np.int32(109), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx     -2 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 14:-1 24:-1
+     E: idx    +12 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 14:-1
+     F: idx   -583  g levels - c(n): 2:-3 4:-1 6:-1 14:-1 22:-1 23:-1 24:-1
+     F: idx   -571  g levels - c(n): 2:-3 4:-1 6:-1 14:-1 23:-1 24:-1
+     F: idx   -549  g levels - c(n): 2:-3 4:-1 6:-1 23:-1 24:-1
+     F: idx   -520  g levels - c(n): 2:-3 4:-1 14:-1 23:-1 24:-1
+     F: idx   -502  g levels - c(n): 2:-3 4:-1 14:-1 24:-1
+  23915.2 r=5558 |L|=179->184 |E|=5 |F|=0  c(n)[2..6]=[np.int32(109), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -223 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 6:-1 14:-1 22:-1 23:-1 24:-1
+     E: idx   -209 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 6:-1 14:-1 23:-1 24:-1
+     E: idx   -189 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 6:-1 23:-1 24:-1
+     E: idx   -159 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 14:-1 23:-1 24:-1
+     E: idx   -144 (rel. to n)  d/P' levels - c(n): 2:-2 4:-1 14:-1 24:-1
+  23962.5 r=5568 |L|=178->179 |E|=1 |F|=0  c(n)[2..6]=[np.int32(109), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -25 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 13:-1 14:-1 24:-1
+  23986.2 r=5573 |L|=177->178 |E|=2 |F|=1  c(n)[2..6]=[np.int32(109), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -183 (rel. to n)  d/P' levels - c(n): 2:-2 5:-1 14:-1 21:-1 22:-1 23:-1 24:-1
+     E: idx   -105 (rel. to n)  d/P' levels - c(n): 2:-2 5:-1
+     F: idx   -858  g levels - c(n): 2:-6 14:-1 23:-1 24:-1
+  23991.0 r=5574 |L|=178->177 |E|=1 |F|=2  c(n)[2..6]=[np.int32(109), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +178 (rel. to n)  d/P' levels - c(n): 9:-1 24:-1
+     F: idx   -625  g levels - c(n): 2:-4 6:-1 14:-1 24:-1
+     F: idx   -603  g levels - c(n): 2:-4 6:-1 24:-1
+  24000.4 r=5576 |L|=177->176 |E|=1 |F|=2  c(n)[2..6]=[np.int32(109), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +108 (rel. to n)  d/P' levels - c(n): 9:-1 14:-1 21:-1 22:-1 23:-1 24:-1
+     F: idx   -258  g levels - c(n): 2:-1 6:-1 9:-1 14:-1 24:-1
+     F: idx   -235  g levels - c(n): 2:-1 6:-1 9:-1 24:-1
+  24022.2 r=5580 |L|=200->206 |E|=6 |F|=0  c(n)[2..6]=[np.int32(110), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -57 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 9:-1 14:-1 22:-1 23:-1 24:-1
+     E: idx    -45 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 9:-1 14:-1 23:-1 24:-1
+     E: idx    -36 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 9:-1 22:-1 23:-1 24:-1
+     E: idx    -30 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 9:-1 14:-1 24:-1
+     E: idx    -20 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 9:-1 23:-1 24:-1
+     E: idx     -6 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 9:-1 24:-1
+  24026.9 r=5581 |L|=206->207 |E|=4 |F|=3  c(n)[2..6]=[np.int32(110), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -451 (rel. to n)  d/P' levels - c(n): 2:-4 6:-1 13:-1 14:-1 22:-1 23:-1 24:-1
+     E: idx   -400 (rel. to n)  d/P' levels - c(n): 2:-4 13:-1 14:-1 22:-1 23:-1 24:-1
+     E: idx    +76 (rel. to n)  d/P' levels - c(n): 5:-1 6:-1 22:-1 23:-1 24:-1
+     E: idx    +90 (rel. to n)  d/P' levels - c(n): 5:-1 6:-1 23:-1 24:-1
+     F: idx   -694  g levels - c(n): 2:-4 5:-1 6:-1 22:-1 23:-1 24:-1
+     F: idx   -679  g levels - c(n): 2:-4 5:-1 6:-1 23:-1 24:-1
+     F: idx   -665  g levels - c(n): 2:-4 5:-1 6:-1 24:-1
+  24183.4 r=5614 |L|=188->190 |E|=2 |F|=0  c(n)[2..6]=[np.int32(110), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +30 (rel. to n)  d/P' levels - c(n): 2:-1 13:-1 14:-1 24:-1
+     E: idx    +71 (rel. to n)  d/P' levels - c(n): 2:-1 14:-1
+  24328.5 r=5644 |L|=196->201 |E|=5 |F|=0  c(n)[2..6]=[np.int32(111), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -51 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 9:-1 14:-1 22:-1 23:-1 24:-1
+     E: idx    -39 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 9:-1 14:-1 23:-1 24:-1
+     E: idx    -32 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 9:-1 22:-1 23:-1 24:-1
+     E: idx    -26 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 9:-1 14:-1 24:-1
+     E: idx    -18 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 9:-1 23:-1 24:-1
+  24333.2 r=5645 |L|=201->202 |E|=1 |F|=0  c(n)[2..6]=[np.int32(111), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +161 (rel. to n)  d/P' levels - c(n): 9:-1 14:-1 24:-1
+  24375.9 r=5654 |L|=200->203 |E|=3 |F|=0  c(n)[2..6]=[np.int32(111), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -140 (rel. to n)  d/P' levels - c(n): 2:-2 5:-1 14:-1 24:-1
+     E: idx   -127 (rel. to n)  d/P' levels - c(n): 2:-2 5:-1 14:-1
+     E: idx    +96 (rel. to n)  d/P' levels - c(n): 5:-1 13:-1 14:-1 23:-1 24:-1
+  24385.4 r=5656 |L|=202->204 |E|=2 |F|=0  c(n)[2..6]=[np.int32(111), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx     -5 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 9:-1 24:-1
+     E: idx    +47 (rel. to n)  d/P' levels - c(n): 2:-1 9:-1 24:-1
+  24437.6 r=5667 |L|=195->196 |E|=1 |F|=0  c(n)[2..6]=[np.int32(111), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +91 (rel. to n)  d/P' levels - c(n): 5:-1 6:-1 23:-1 24:-1
+  24442.4 r=5668 |L|=196->197 |E|=1 |F|=0  c(n)[2..6]=[np.int32(111), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -242 (rel. to n)  d/P' levels - c(n): 2:-3 5:-1
+  24489.8 r=5678 |L|=197->199 |E|=2 |F|=0  c(n)[2..6]=[np.int32(111), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +34 (rel. to n)  d/P' levels - c(n): 2:-1 13:-1 14:-1 24:-1
+     E: idx    +77 (rel. to n)  d/P' levels - c(n): 2:-1 14:-1
+  24494.6 r=5679 |L|=199->200 |E|=1 |F|=0  c(n)[2..6]=[np.int32(111), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -22 (rel. to n)  d/P' levels - c(n): 2:-1 9:-1 14:-1 21:-1 22:-1 23:-1 24:-1
+  24532.6 r=5687 |L|=182->183 |E|=1 |F|=0  c(n)[2..6]=[np.int32(111), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +79 (rel. to n)  d/P' levels - c(n): 5:-1 6:-1 22:-1 23:-1 24:-1
+  24639.9 r=5709 |L|=198->199 |E|=1 |F|=0  c(n)[2..6]=[np.int32(112), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -445 (rel. to n)  d/P' levels - c(n): 2:-4 5:-1 14:-1 21:-1 22:-1 23:-1 24:-1
+  24663.6 r=5714 |L|=187->195 |E|=8 |F|=0  c(n)[2..6]=[np.int32(112), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -53 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 9:-1 14:-1 22:-1 23:-1 24:-1
+     E: idx    -40 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 9:-1 14:-1 23:-1 24:-1
+     E: idx    -32 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 9:-1 22:-1 23:-1 24:-1
+     E: idx    -26 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 9:-1 14:-1 24:-1
+     E: idx    -18 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 9:-1 23:-1 24:-1
+     E: idx   +110 (rel. to n)  d/P' levels - c(n): 6:-1 14:-1 22:-1 23:-1 24:-1
+     E: idx   +122 (rel. to n)  d/P' levels - c(n): 6:-1 14:-1 23:-1 24:-1
+     E: idx   +136 (rel. to n)  d/P' levels - c(n): 6:-1 14:-1 24:-1
+  24701.6 r=5722 |L|=192->193 |E|=1 |F|=0  c(n)[2..6]=[np.int32(112), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +159 (rel. to n)  d/P' levels - c(n): 9:-1 14:-1 24:-1
+  24706.4 r=5723 |L|=193->194 |E|=2 |F|=1  c(n)[2..6]=[np.int32(112), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -138 (rel. to n)  d/P' levels - c(n): 2:-2 5:-1 14:-1 24:-1
+     E: idx   -125 (rel. to n)  d/P' levels - c(n): 2:-2 5:-1 14:-1
+     F: idx   -908  g levels - c(n): 2:-6 13:-1 14:-1 22:-1 23:-1 24:-1
+  24782.4 r=5739 |L|=191->193 |E|=2 |F|=0  c(n)[2..6]=[np.int32(112), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +35 (rel. to n)  d/P' levels - c(n): 2:-1 13:-1 14:-1 24:-1
+     E: idx    +74 (rel. to n)  d/P' levels - c(n): 2:-1 14:-1
+  24837.5 r=5750 |L|=209->211 |E|=2 |F|=0  c(n)[2..6]=[np.int32(113), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -139 (rel. to n)  d/P' levels - c(n): 2:-2 6:-1 9:-1 24:-1
+     E: idx    -86 (rel. to n)  d/P' levels - c(n): 2:-2 9:-1 24:-1
+  24842.2 r=5751 |L|=211->214 |E|=3 |F|=0  c(n)[2..6]=[np.int32(113), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +135 (rel. to n)  d/P' levels - c(n): 9:-1 14:-1 22:-1 23:-1 24:-1
+     E: idx   +163 (rel. to n)  d/P' levels - c(n): 9:-1 22:-1 23:-1 24:-1
+     E: idx   +178 (rel. to n)  d/P' levels - c(n): 9:-1 23:-1 24:-1
+  24856.5 r=5754 |L|=211->208 |E|=1 |F|=4  c(n)[2..6]=[np.int32(113), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -41 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 6:-1 23:-1 24:-1
+     F: idx  -1084  g levels - c(n): 2:-7 6:-1 14:-1 22:-1 23:-1 24:-1
+     F: idx  -1069  g levels - c(n): 2:-7 6:-1 14:-1 23:-1 24:-1
+     F: idx   -572  g levels - c(n): 2:-3 5:-1 6:-1 22:-1 23:-1 24:-1
+     F: idx   -555  g levels - c(n): 2:-3 5:-1 6:-1 23:-1 24:-1
+  24899.3 r=5763 |L|=207->208 |E|=1 |F|=0  c(n)[2..6]=[np.int32(113), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +173 (rel. to n)  d/P' levels - c(n): 6:-1 24:-1
+  24932.6 r=5770 |L|=197->198 |E|=1 |F|=0  c(n)[2..6]=[np.int32(113), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -152 (rel. to n)  d/P' levels - c(n): 2:-2 9:-1 14:-1 21:-1 22:-1 23:-1 24:-1
+  25080.0 r=5801 |L|=177->178 |E|=1 |F|=0  c(n)[2..6]=[np.int32(113), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +158 (rel. to n)  d/P' levels - c(n): 9:-1 14:-1 24:-1
+  25089.5 r=5803 |L|=178->180 |E|=2 |F|=0  c(n)[2..6]=[np.int32(113), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -127 (rel. to n)  d/P' levels - c(n): 2:-2 5:-1 14:-1 24:-1
+     E: idx   -114 (rel. to n)  d/P' levels - c(n): 2:-2 5:-1 14:-1
+  25111.4 r=5807 |L|=195->198 |E|=3 |F|=0  c(n)[2..6]=[np.int32(114), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -99 (rel. to n)  d/P' levels - c(n): 2:-2 13:-1 14:-1 24:-1
+     E: idx    -58 (rel. to n)  d/P' levels - c(n): 2:-2 14:-1
+     E: idx   +151 (rel. to n)  d/P' levels - c(n): 9:-1 14:-1 23:-1 24:-1
+  25125.6 r=5810 |L|=197->201 |E|=4 |F|=0  c(n)[2..6]=[np.int32(114), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -193 (rel. to n)  d/P' levels - c(n): 2:-2 5:-1 6:-1 22:-1 23:-1 24:-1
+     E: idx   +132 (rel. to n)  d/P' levels - c(n): 9:-1 14:-1 22:-1 23:-1 24:-1
+     E: idx   +158 (rel. to n)  d/P' levels - c(n): 9:-1 22:-1 23:-1 24:-1
+     E: idx   +173 (rel. to n)  d/P' levels - c(n): 9:-1 23:-1 24:-1
+  25130.4 r=5811 |L|=201->204 |E|=3 |F|=0  c(n)[2..6]=[np.int32(114), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -20 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 14:-1 22:-1 23:-1 24:-1
+     E: idx     -8 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 14:-1 23:-1 24:-1
+     E: idx     +7 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 14:-1 24:-1
+  25187.5 r=5823 |L|=199->200 |E|=1 |F|=0  c(n)[2..6]=[np.int32(114), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -589 (rel. to n)  d/P' levels - c(n): 2:-5 5:-1 14:-1 21:-1 22:-1 23:-1 24:-1
+  25206.5 r=5827 |L|=198->203 |E|=5 |F|=0  c(n)[2..6]=[np.int32(114), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -190 (rel. to n)  d/P' levels - c(n): 2:-2 6:-1 9:-1 14:-1 22:-1 23:-1 24:-1
+     E: idx   -177 (rel. to n)  d/P' levels - c(n): 2:-2 6:-1 9:-1 14:-1 23:-1 24:-1
+     E: idx   -169 (rel. to n)  d/P' levels - c(n): 2:-2 6:-1 9:-1 22:-1 23:-1 24:-1
+     E: idx   -163 (rel. to n)  d/P' levels - c(n): 2:-2 6:-1 9:-1 14:-1 24:-1
+     E: idx   -154 (rel. to n)  d/P' levels - c(n): 2:-2 6:-1 9:-1 23:-1 24:-1
+  25225.6 r=5831 |L|=190->191 |E|=2 |F|=1  c(n)[2..6]=[np.int32(114), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -138 (rel. to n)  d/P' levels - c(n): 2:-2 6:-1 9:-1 24:-1
+     E: idx    -87 (rel. to n)  d/P' levels - c(n): 2:-2 9:-1 24:-1
+     F: idx   -633  g levels - c(n): 2:-4 5:-1 14:-1
+  25244.6 r=5835 |L|=189->189 |E|=1 |F|=1  c(n)[2..6]=[np.int32(114), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -38 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 6:-1 23:-1 24:-1
+     F: idx   -822  g levels - c(n): 2:-5 5:-1 14:-1 21:-1 22:-1 23:-1 24:-1
+  25263.7 r=5839 |L|=189->190 |E|=1 |F|=0  c(n)[2..6]=[np.int32(114), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +169 (rel. to n)  d/P' levels - c(n): 6:-1 24:-1
+  25358.9 r=5859 |L|=176->177 |E|=1 |F|=0  c(n)[2..6]=[np.int32(114), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +156 (rel. to n)  d/P' levels - c(n): 9:-1 14:-1 24:-1
+  25368.4 r=5861 |L|=177->178 |E|=1 |F|=0  c(n)[2..6]=[np.int32(114), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -147 (rel. to n)  d/P' levels - c(n): 2:-2 9:-1 14:-1 21:-1 22:-1 23:-1 24:-1
+  25373.2 r=5862 |L|=178->180 |E|=3 |F|=1  c(n)[2..6]=[np.int32(114), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +111 (rel. to n)  d/P' levels - c(n): 6:-1 14:-1 22:-1 23:-1 24:-1
+     E: idx   +124 (rel. to n)  d/P' levels - c(n): 6:-1 14:-1 23:-1 24:-1
+     E: idx   +139 (rel. to n)  d/P' levels - c(n): 6:-1 14:-1 24:-1
+     F: idx   -746  g levels - c(n): 2:-5 5:-1 22:-1 23:-1 24:-1
+  25428.4 r=5873 |L|=186->188 |E|=2 |F|=0  c(n)[2..6]=[np.int32(115), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -95 (rel. to n)  d/P' levels - c(n): 2:-2 13:-1 14:-1 24:-1
+     E: idx    -57 (rel. to n)  d/P' levels - c(n): 2:-2 14:-1
+  25528.4 r=5894 |L|=172->173 |E|=1 |F|=0  c(n)[2..6]=[np.int32(115), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +144 (rel. to n)  d/P' levels - c(n): 9:-1 14:-1 23:-1 24:-1
+  25590.4 r=5907 |L|=146->148 |E|=2 |F|=0  c(n)[2..6]=[np.int32(115), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -263 (rel. to n)  d/P' levels - c(n): 2:-3 5:-1 14:-1 24:-1
+     E: idx   -251 (rel. to n)  d/P' levels - c(n): 2:-3 5:-1 14:-1
+  25614.2 r=5912 |L|=147->148 |E|=1 |F|=0  c(n)[2..6]=[np.int32(115), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -367 (rel. to n)  d/P' levels - c(n): 2:-4 5:-1
+  25623.7 r=5914 |L|=148->149 |E|=1 |F|=0  c(n)[2..6]=[np.int32(115), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -86 (rel. to n)  d/P' levels - c(n): 2:-2 9:-1 24:-1
+  25642.8 r=5918 |L|=149->155 |E|=6 |F|=0  c(n)[2..6]=[np.int32(115), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -191 (rel. to n)  d/P' levels - c(n): 2:-2 6:-1 9:-1 14:-1 22:-1 23:-1 24:-1
+     E: idx   -179 (rel. to n)  d/P' levels - c(n): 2:-2 6:-1 9:-1 14:-1 23:-1 24:-1
+     E: idx   -170 (rel. to n)  d/P' levels - c(n): 2:-2 6:-1 9:-1 22:-1 23:-1 24:-1
+     E: idx   -164 (rel. to n)  d/P' levels - c(n): 2:-2 6:-1 9:-1 14:-1 24:-1
+     E: idx   -155 (rel. to n)  d/P' levels - c(n): 2:-2 6:-1 9:-1 23:-1 24:-1
+     E: idx   -140 (rel. to n)  d/P' levels - c(n): 2:-2 6:-1 9:-1 24:-1
+  25647.6 r=5919 |L|=155->156 |E|=1 |F|=0  c(n)[2..6]=[np.int32(115), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -41 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 6:-1 23:-1 24:-1
+  25690.5 r=5928 |L|=156->161 |E|=5 |F|=0  c(n)[2..6]=[np.int32(115), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +39 (rel. to n)  d/P' levels - c(n): 2:-1 13:-1 14:-1 24:-1
+     E: idx    +76 (rel. to n)  d/P' levels - c(n): 2:-1 14:-1
+     E: idx   +133 (rel. to n)  d/P' levels - c(n): 9:-1 14:-1 22:-1 23:-1 24:-1
+     E: idx   +160 (rel. to n)  d/P' levels - c(n): 9:-1 22:-1 23:-1 24:-1
+     E: idx   +175 (rel. to n)  d/P' levels - c(n): 9:-1 23:-1 24:-1
+  25719.1 r=5934 |L|=150->151 |E|=1 |F|=0  c(n)[2..6]=[np.int32(115), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +171 (rel. to n)  d/P' levels - c(n): 6:-1 24:-1
+  25771.5 r=5945 |L|=147->148 |E|=1 |F|=0  c(n)[2..6]=[np.int32(115), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +161 (rel. to n)  d/P' levels - c(n): 9:-1 14:-1 24:-1
+  25874.5 r=5966 |L|=127->132 |E|=5 |F|=0  c(n)[2..6]=[np.int32(116), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -186 (rel. to n)  d/P' levels - c(n): 2:-2 6:-1 9:-1 14:-1 22:-1 23:-1 24:-1
+     E: idx   -174 (rel. to n)  d/P' levels - c(n): 2:-2 6:-1 9:-1 14:-1 23:-1 24:-1
+     E: idx   -165 (rel. to n)  d/P' levels - c(n): 2:-2 6:-1 9:-1 22:-1 23:-1 24:-1
+     E: idx   -159 (rel. to n)  d/P' levels - c(n): 2:-2 6:-1 9:-1 14:-1 24:-1
+     E: idx   -151 (rel. to n)  d/P' levels - c(n): 2:-2 6:-1 9:-1 23:-1 24:-1
+  25989.0 r=5990 |L|=132->134 |E|=2 |F|=0  c(n)[2..6]=[np.int32(116), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +139 (rel. to n)  d/P' levels - c(n): 6:-1 22:-1 23:-1 24:-1
+     E: idx   +153 (rel. to n)  d/P' levels - c(n): 6:-1 23:-1 24:-1
+  25998.6 r=5992 |L|=134->135 |E|=1 |F|=0  c(n)[2..6]=[np.int32(116), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +148 (rel. to n)  d/P' levels - c(n): 9:-1 14:-1 23:-1 24:-1
+  26003.4 r=5993 |L|=135->137 |E|=2 |F|=0  c(n)[2..6]=[np.int32(116), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -140 (rel. to n)  d/P' levels - c(n): 2:-2 6:-1 9:-1 24:-1
+     E: idx    -88 (rel. to n)  d/P' levels - c(n): 2:-2 9:-1 24:-1
+  26008.1 r=5994 |L|=137->139 |E|=2 |F|=0  c(n)[2..6]=[np.int32(116), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   -271 (rel. to n)  d/P' levels - c(n): 2:-3 5:-1 14:-1 24:-1
+     E: idx   -257 (rel. to n)  d/P' levels - c(n): 2:-3 5:-1 14:-1
+  26084.5 r=6010 |L|=138->140 |E|=2 |F|=0  c(n)[2..6]=[np.int32(116), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    +39 (rel. to n)  d/P' levels - c(n): 2:-1 13:-1 14:-1 24:-1
+     E: idx    +76 (rel. to n)  d/P' levels - c(n): 2:-1 14:-1
+  26251.6 r=6045 |L|=116->115 |E|=1 |F|=2  c(n)[2..6]=[np.int32(116), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx    -87 (rel. to n)  d/P' levels - c(n): 2:-2 13:-1 14:-1
+     F: idx   -389  g levels - c(n): 2:-2 6:-1 9:-1 14:-1 24:-1
+     F: idx   -365  g levels - c(n): 2:-2 6:-1 9:-1 24:-1
+  26280.3 r=6051 |L|=92->93 |E|=1 |F|=0  c(n)[2..6]=[np.int32(116), np.int32(24), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +167 (rel. to n)  d/P' levels - c(n): 6:-1 24:-1
+  26429.6 r=6083 |L|=112->113 |E|=1 |F|=0  c(n)[2..6]=[np.int32(114), np.int32(25), np.int32(11), np.int32(7), np.int32(5)]
+     E: idx   +167 (rel. to n)  d/P' levels - c(n): 5:-1
+  27278.8 r=6259 |L|=119->121 |E|=2 |F|=0  c(n)[2..6]=[np.int32(116), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx   +174 (rel. to n)  d/P' levels - c(n): 9:-1 22:-1 23:-1
+     E: idx   +189 (rel. to n)  d/P' levels - c(n): 9:-1 23:-1
+  27324.8 r=6268 |L|=131->133 |E|=2 |F|=0  c(n)[2..6]=[np.int32(117), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx   +130 (rel. to n)  d/P' levels - c(n): 6:-1 14:-1 22:-1 23:-1
+     E: idx   +145 (rel. to n)  d/P' levels - c(n): 6:-1 14:-1 23:-1
+  27387.1 r=6281 |L|=111->113 |E|=2 |F|=0  c(n)[2..6]=[np.int32(117), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx    +61 (rel. to n)  d/P' levels - c(n): 3:-1 6:-1 22:-1 23:-1
+     E: idx    +77 (rel. to n)  d/P' levels - c(n): 3:-1 6:-1 23:-1
+  27444.7 r=6293 |L|=112->113 |E|=1 |F|=0  c(n)[2..6]=[np.int32(117), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx    +30 (rel. to n)  d/P' levels - c(n): 3:-1 5:-1 13:-1 14:-1
+  27509.8 r=6306 |L|=131->132 |E|=1 |F|=0  c(n)[2..6]=[np.int32(118), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx    +28 (rel. to n)  d/P' levels - c(n): 2:-1 9:-1 14:-1 23:-1
+  27519.4 r=6308 |L|=132->133 |E|=1 |F|=0  c(n)[2..6]=[np.int32(118), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx   +173 (rel. to n)  d/P' levels - c(n): 14:-1 21:-1 22:-1 23:-1
+  27581.8 r=6321 |L|=132->134 |E|=2 |F|=0  c(n)[2..6]=[np.int32(118), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx   +135 (rel. to n)  d/P' levels - c(n): 6:-1 14:-1 22:-1 23:-1
+     E: idx   +151 (rel. to n)  d/P' levels - c(n): 6:-1 14:-1 23:-1
+  27786.3 r=6363 |L|=138->140 |E|=2 |F|=0  c(n)[2..6]=[np.int32(119), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx   -101 (rel. to n)  d/P' levels - c(n): 2:-2 9:-1 22:-1 23:-1
+     E: idx    -86 (rel. to n)  d/P' levels - c(n): 2:-2 9:-1 23:-1
+  27868.0 r=6380 |L|=134->135 |E|=1 |F|=0  c(n)[2..6]=[np.int32(119), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx    +10 (rel. to n)  d/P' levels - c(n): 3:-1 5:-1 6:-1 23:-1
+  27872.8 r=6381 |L|=135->133 |E|=1 |F|=3  c(n)[2..6]=[np.int32(119), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx    +26 (rel. to n)  d/P' levels - c(n): 2:-1 9:-1 14:-1 23:-1
+     F: idx   -745  g levels - c(n): 2:-5 14:-1 21:-1 22:-1 23:-1
+     F: idx   -512  g levels - c(n): 2:-3 6:-1 14:-1 22:-1 23:-1
+     F: idx   -497  g levels - c(n): 2:-3 6:-1 14:-1 23:-1
+  27877.6 r=6382 |L|=133->134 |E|=1 |F|=0  c(n)[2..6]=[np.int32(119), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx   +140 (rel. to n)  d/P' levels - c(n): 3:-1
+  27925.6 r=6392 |L|=119->121 |E|=2 |F|=0  c(n)[2..6]=[np.int32(119), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx   +156 (rel. to n)  d/P' levels - c(n): 6:-1 22:-1 23:-1
+     E: idx   +172 (rel. to n)  d/P' levels - c(n): 6:-1 23:-1
+  27940.0 r=6395 |L|=121->122 |E|=1 |F|=0  c(n)[2..6]=[np.int32(119), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx     -5 (rel. to n)  d/P' levels - c(n): 3:-1 5:-1 6:-1 22:-1 23:-1
+  27959.2 r=6399 |L|=122->123 |E|=1 |F|=0  c(n)[2..6]=[np.int32(119), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx   +128 (rel. to n)  d/P' levels - c(n): 5:-1 13:-1 14:-1
+  27983.3 r=6404 |L|=122->123 |E|=1 |F|=0  c(n)[2..6]=[np.int32(119), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx    +26 (rel. to n)  d/P' levels - c(n): 3:-1 5:-1 6:-1
+  28019.7 r=6411 |L|=136->137 |E|=1 |F|=0  c(n)[2..6]=[np.int32(120), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx    +31 (rel. to n)  d/P' levels - c(n): 2:-1 14:-1 21:-1 22:-1 23:-1
+  28034.1 r=6414 |L|=137->139 |E|=2 |F|=0  c(n)[2..6]=[np.int32(120), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx     -7 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 14:-1 22:-1 23:-1
+     E: idx     +9 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 14:-1 23:-1
+  28063.0 r=6420 |L|=135->138 |E|=3 |F|=0  c(n)[2..6]=[np.int32(120), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx   -109 (rel. to n)  d/P' levels - c(n): 2:-2 9:-1 22:-1 23:-1
+     E: idx    -96 (rel. to n)  d/P' levels - c(n): 2:-2 9:-1 23:-1
+     E: idx    -82 (rel. to n)  d/P' levels - c(n): 2:-2 9:-1
+  28125.5 r=6433 |L|=123->124 |E|=1 |F|=0  c(n)[2..6]=[np.int32(120), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx    +27 (rel. to n)  d/P' levels - c(n): 2:-1 9:-1 14:-1 23:-1
+  28272.6 r=6463 |L|=143->145 |E|=2 |F|=0  c(n)[2..6]=[np.int32(121), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx    +16 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 22:-1 23:-1
+     E: idx    +33 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 23:-1
+  28291.8 r=6467 |L|=143->144 |E|=1 |F|=0  c(n)[2..6]=[np.int32(121), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx   +108 (rel. to n)  d/P' levels - c(n): 5:-1 6:-1 23:-1
+  28301.4 r=6469 |L|=144->145 |E|=1 |F|=0  c(n)[2..6]=[np.int32(121), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx    -15 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 13:-1 14:-1
+  28344.7 r=6478 |L|=131->132 |E|=1 |F|=0  c(n)[2..6]=[np.int32(121), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx    +94 (rel. to n)  d/P' levels - c(n): 5:-1 6:-1 22:-1 23:-1
+  28359.2 r=6481 |L|=132->133 |E|=1 |F|=0  c(n)[2..6]=[np.int32(121), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx   +125 (rel. to n)  d/P' levels - c(n): 5:-1 6:-1
+  28364.0 r=6482 |L|=133->134 |E|=1 |F|=0  c(n)[2..6]=[np.int32(121), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx    +28 (rel. to n)  d/P' levels - c(n): 2:-1 14:-1 21:-1 22:-1 23:-1
+  28436.2 r=6497 |L|=116->117 |E|=1 |F|=0  c(n)[2..6]=[np.int32(121), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx    +25 (rel. to n)  d/P' levels - c(n): 2:-1 9:-1 14:-1 23:-1
+  28450.6 r=6500 |L|=117->120 |E|=3 |F|=0  c(n)[2..6]=[np.int32(121), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx   -106 (rel. to n)  d/P' levels - c(n): 2:-2 9:-1 22:-1 23:-1
+     E: idx    -93 (rel. to n)  d/P' levels - c(n): 2:-2 9:-1 23:-1
+     E: idx    -79 (rel. to n)  d/P' levels - c(n): 2:-2 9:-1
+  28518.0 r=6514 |L|=120->122 |E|=2 |F|=0  c(n)[2..6]=[np.int32(121), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx     -6 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 14:-1 22:-1 23:-1
+     E: idx    +10 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 14:-1 23:-1
+  28780.9 r=6568 |L|=94->98 |E|=4 |F|=0  c(n)[2..6]=[np.int32(122), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx    +15 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 22:-1 23:-1
+     E: idx    +25 (rel. to n)  d/P' levels - c(n): 2:-1 9:-1 14:-1 23:-1
+     E: idx    +34 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 23:-1
+     E: idx    +49 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1
+  28790.5 r=6570 |L|=98->99 |E|=1 |F|=0  c(n)[2..6]=[np.int32(122), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx    +31 (rel. to n)  d/P' levels - c(n): 2:-1 14:-1 21:-1 22:-1 23:-1
+  28833.9 r=6579 |L|=99->100 |E|=1 |F|=0  c(n)[2..6]=[np.int32(122), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx    -14 (rel. to n)  d/P' levels - c(n): 2:-1 5:-1 13:-1 14:-1
+  28886.9 r=6590 |L|=80->81 |E|=1 |F|=0  c(n)[2..6]=[np.int32(122), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx     +7 (rel. to n)  d/P' levels - c(n): 2:-1 6:-1 14:-1 23:-1
+  28993.0 r=6612 |L|=80->81 |E|=1 |F|=0  c(n)[2..6]=[np.int32(122), np.int32(25), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx    +94 (rel. to n)  d/P' levels - c(n): 5:-1 6:-1 22:-1 23:-1
+  29388.3 r=6694 |L|=93->95 |E|=2 |F|=0  c(n)[2..6]=[np.int32(121), np.int32(26), np.int32(12), np.int32(7), np.int32(5)]
+     E: idx   +122 (rel. to n)  d/P' levels - c(n): 3:-1 14:-1
+     E: idx   +148 (rel. to n)  d/P' levels - c(n): 3:-1
+  29930.3 r=6805 |L|=75->76 |E|=1 |F|=0  c(n)[2..6]=[np.int32(123), np.int32(26), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx    -42 (rel. to n)  d/P' levels - c(n): 3:-1 5:-1 6:-1 10:-1 22:-1 23:-1
+  29988.4 r=6817 |L|=74->75 |E|=1 |F|=0  c(n)[2..6]=[np.int32(123), np.int32(26), np.int32(11), np.int32(8), np.int32(5)]
+     E: idx    +27 (rel. to n)  d/P' levels - c(n): 3:-1 9:-1 10:-1 14:-1 23:-1
+pure steps 6276, E elements 964
