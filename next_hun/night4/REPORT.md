@@ -8,7 +8,7 @@ Thomas asked: build what can be built in Rust, since it is faster. Laptop until 
 - **Every h-record from 962 to 70,000 digits (14,680) is ruled out by a level swap**, with exact data from 2 up.
   Team B had 22,001. New Rust commands `certify` and `estep`; every record to 50,000 digits also rechecked by
   brute force in Python (section 3.2).
-- **Team B's open counting step holds on every pure step from 22,001 to 70,000 digits** (9,325 steps, margin ≥ 10).
+- **Team B's open counting step holds on every pure step from 22,001 to 70,000 digits** (9,289 steps, margin ≥ 10).
 - **γ to 2,000,000 digits: 0.211 ± 0.010**, lower than Team A's 0.229 and drifting down, far below the 0.29 that RH
   needs.
 - **C3 holds at 140 of the 141 level-2 resets from 9,000 to 70,000 digits. The one failure is at the reset that
@@ -81,7 +81,7 @@ Thomas asked: build what can be built in Rust, since it is faster. Laptop until 
   The gain then grows along the next pure steps (782, 803, 819), as inheritance says.
 
 ### 3.3 Team B's counting step past 22,001 digits (`estep_*.tsv`)
-**On every pure step from 22,001 to 70,000 digits (9,325 steps), margin |A_S| + |F| − |E| ≥ 10 and Δ_S ≥ 0**, so
+**On every pure step from 22,001 to 70,000 digits (9,289 steps), margin |A_S| + |F| − |E| ≥ 10 and Δ_S ≥ 0**, so
 Corollary A rules out each n' with the same S as n.
 
 | Band (digits) | Pure steps | Largest \|E\| | Steps where Loss grows | Min margin there | Min Δ_S there |
