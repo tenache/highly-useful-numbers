@@ -210,3 +210,31 @@ section 8) is priced where it lived: its own benefit against the trunk at each H
   superior interval reaches x^−0.302; what the proof would still need is that this particular shape (one more at
   level k, fewer elsewhere) is among the HCN there, which is an allocation statement like R1b, not a size one.
 
+## 11. Allocation test (`alloc.py`, 31 December)
+Is a shape an HCN just because its benefit fits the budget? For 600 sampled h-records n = (r, v) past 5,200
+digits and steps s = r − 1, r − 26, … back to r − 1000, probe three kinds of shapes at s: the **pure trade**
+v + e_k (one more at level k, the rest as n), the **cheap trade** (one more at level k, the rest lowered to the
+trunk where n is ahead, squares too for k ≥ 3), and a **control** of random shapes within ±1 of the trunk at
+levels 2–7. For each: benefit b over B(s), the largest benefit of any HCN at s, and whether it is an HCN at s.
+Checked: the probe finds the record at r and the winning family at its mid-run every time (200 of 200).
+
+Share that are HCN, all bands together (probes in brackets):
+
+| b / B(s) | < 0.1 | 0.1–0.2 | 0.2–0.3 | 0.3–0.4 | 0.4–0.5 | 0.5–0.6 | 0.6–0.7 | 0.7–0.8 | 0.8–0.9 | 0.9–1 | > 1 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| pure trade | | | 0 (13) | 0 (238) | 0 (431) | 0 (975) | 0 (1,615) | 0 (3,111) | 0 (4,380) | 0 (5,661) | 0 |
+| cheap trade | 0.41 | 0.27 | 0.34 | 0.23 | 0.40 | 0.27 | 0.09 | 0.05 | 0.04 | 0.01 | 0 |
+| control | 0.75 | 0.39 | 0.31 | 0.26 | 0.17 | 0.13 | 0.12 | 0.05 | 0.02 | 0.00 | 0 |
+
+- **Benefit alone does not make an HCN.** Even in the control, a shape at half the budget is an HCN only 13–17%
+  of the time; near the budget almost never. The budget is a necessary condition, far from a sufficient one.
+- **The pure trade is never an HCN** (0 of 16,424 probes under the budget, every band). The record's exact
+  shape plus one at level k does not occur earlier at all. The winners are other shapes: one more at level k and
+  a median of **10 items fewer elsewhere** (10%–90%: 6 to 17).
+- **The cheap trade does about as well as the control** at low benefit and worse near the budget (above 0.6 B:
+  1–9% against 2–12%). So the trade shapes are not favoured; they are HCN at the ordinary rate for their benefit.
+- **For a proof** this rules out both short routes: no "cheap enough ⇒ HCN" step (section 9's spare), and no
+  bound on the budget alone (section 10). What is left is structural: show that among the HCN at s some shape
+  sits in a single-level shell of n, by counting how many HCN shapes there are at s against how many shapes
+  lie outside every shell. That is (F3) restated, and the next thing to test.
+
