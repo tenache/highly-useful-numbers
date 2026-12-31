@@ -1,11 +1,14 @@
 # Step (B): what is proved, what the data say, what is open
 
-*31 December 2026. Step (B) of the lcm route (FAMILIES.md, section 12; Lemma A is step (A)). Not yet reviewed.*
+*31 December 2026. Step (B) of the lcm route (FAMILIES.md, section 12; Lemma A is step (A)). Revised after an
+elegance check (all three of its ideas applied). Not yet reviewed.*
 
-**In short.** (B) is not proved. Proved here: (B) is exactly a comparison of two counts (Lemma B0); the ceiling
-is thinner than Lemma A said, x^{0.2775+o(1)} instead of x^{0.485} (Lemma A′); an exchange lemma for HCN, with
-corollaries that pin down which recent HCN can divide n. In the data (B) holds at every h-record past 5,101
-digits, with the tightest ratio 1.14 at 23,087 digits. What is open is a comparison of two local counts of HCN.
+**In short.** (B) is not proved. Proved here: (B) is exactly a comparison of two counts, and a fixed window
+that depends on x alone suffices (Lemma B0); the ceiling is thinner than Lemma A said, x^{0.2775+o(1)} instead of x^{0.485}
+(Lemma A′); an exchange lemma for HCN (moving primes between levels without losing divisors never gives a smaller
+number), with corollaries that pin down which recent HCN can divide n. In the data (B) holds at every h-record
+past 5,101 digits, with the tightest ratio 1.14 at 23,087 digits. What is open is a comparison of two local
+counts of HCN.
 
 Notation as in LEMMA_A.md: levels c_k(A) = #{λ : v_λ(A) ≥ k}, θ_k = log₂(1 + 1/k), SHCN N_ε with x = 2^{1/ε} and
 trunk T_k(ε) = π(x^{θ_k}). For an HCN n we write n = (r, v): r = c_1(n), v = (c_2(n), c_3(n), …). HCN m divides
@@ -25,6 +28,13 @@ HCN in (y, n] are HCN_{j+1}, …, HCN_i: M(n) of them. If y < n·e^{−X}, every
 K ≤ M. Otherwise y and the M HCN after it lie in the window, so K ≥ M + 1. And y < n·e^{−X} says
 log y + X < log n. For the last form, every HCN of the window either divides n or is a miss. ∎
 
+**A fixed window.** X depends on n through h(n), but a proof needs only an upper bound: if X̄ ≥ X and n has at
+least as many misses below n·e^{−X̄} as divisors in [n·e^{−X̄}, n], then M(n) is at least the number of HCN in
+[n·e^{−X̄}, n], which is at least K(n), so n is not a HUN. Lemma A′ gives such an X̄(x) depending on x alone, so
+(B) becomes a statement about n and x: **for every large HCN n, the misses below n·e^{−X̄(x)} are at least as
+many as the divisors in [n·e^{−X̄(x)}, n].** The data below use the exact X (the "if and only if" needs it); at
+these sizes X̄ is far larger (Lemma A's remarks).
+
 Every h-record past 961 digits, exactly (`bexact.py`; X in natural log; K and divisors counted with n itself):
 
 | digits | h-records | X, median | K, median | window divisors, median (max) | early misses ÷ window divisors: min · 1% · median |
@@ -41,11 +51,12 @@ exact ratio never drops below 1.14 there.
 
 ## 2. Lemma A′: the ceiling is thinner
 
-**Lemma A′.** Under the hypotheses of Lemma A,
+**Lemma A′.** Under the hypotheses of Lemma A, with D̄_k as there and K = a₂(ε_n) + 1,
 
-  log lcm{HCN m ≤ n} − log n = O(x^{(θ₂−γ)/2} · (log x)^{3/2}),
+  log lcm{HCN m ≤ n} − log n ≤ X̄(x) := log(2x) · (K + 2 Σ_{2≤k≤K} (1 + θ_k) D̄_k) = O(x^{(θ₂−γ)/2} · (log x)^{3/2}),
 
-so about x^{0.2775} with Nicolas's unconditional γ ≈ 0.03 (Lemma A: x^{0.485}).
+so about x^{0.2775} with Nicolas's unconditional γ ≈ 0.03 (Lemma A: x^{0.485}). X̄ increases with x, so it also
+bounds the ceiling width at every HCN y ≤ n.
 
 *Proof.* Only level 1 changes; in Lemma A it carried the large term D̄₁. For any integer A,
 d(A) = Π_λ (v_λ + 1) = Π_λ Π_{k ≤ v_λ} (k+1)/k = Π_k (1 + 1/k)^{c_k(A)}, so
@@ -55,14 +66,16 @@ d(A) = Π_λ (v_λ + 1) = Π_λ Π_{k ≤ v_λ} (k+1)/k = Π_k (1 + 1/k)^{c_k(A)
 Let A ≥ A₀ be an HCN with preceding SHCN N = N_ε and next SHCN N′, ε ∈ I(N), so T_k(ε) = c_k(N). All three are
 HCN and N ≤ A < N′, so d(N) ≤ d(A) < d(N′). N′/N is a product of the primes crossing at the end of I(N), at most
 one per level (the prime crossing level k is (1 + 1/k)^{1/ε}), each raising d by a factor at most 2; so
-s := log₂ d(A) − log₂ d(N) ∈ [0, K) with K = a₂(ε) + 1 = O(log x). Then
+s := log₂ d(A) − log₂ d(N) ∈ [0, K(ε)) with K(ε) = a₂(ε) + 1 = O(log x). Then
 
-  c_1(A) − T_1(ε) = s − Σ_{k≥2} θ_k (c_k(A) − T_k(ε)),  so  |c_1(A) − T_1(ε)| ≤ K + Σ_{k≥2} θ_k D_k(ε).
+  c_1(A) − T_1(ε) = s − Σ_{k≥2} θ_k (c_k(A) − T_k(ε)),  so  −Σ_{k≥2} θ_k D_k(ε) ≤ c_1(A) − T_1(ε) < K(ε) + Σ_{k≥2} θ_k D_k(ε).
 
-By Step 1 of Lemma A the right side is O(x^{(θ₂−γ)/2}(log x)^{1/2}): the k = 2 term dominates, and the terms
-k ≥ 3 add O(x^{(θ₃−γ)/2}(log x)^{1/2} log log x). Steps 2 and 3 of Lemma A go through with this in place of D̄₁
-(K and the D_k only grow with x, as there), and Σ_{2≤k≤K} D̄_k = O(x^{(θ₂−γ)/2}(log x)^{1/2}) as well, since
-(θ₂ − θ₃)/2 ≈ 0.085 > 0 absorbs the factor K. Step 3's factor 2 log(2x) gives the last log x. ∎
+Now follow Step 2 of Lemma A at level 1. An HCN A₀ ≤ m ≤ n has K(ε_m) ≤ K, D_k(ε_m) ≤ D̄_k and T_1(ε_m) ≤ T_1(ε_n),
+so c_1(m) < T_1(ε_n) + K + Σ_{k≥2} θ_k D̄_k, while c_1(n) ≥ T_1(ε_n) − Σ_{k≥2} θ_k D̄_k (the finitely many m < A₀
+are handled by A₁ as there). Hence C_1 − c_1(n) ≤ K + 2Σ_{k≥2} θ_k D̄_k, and C_k − c_k(n) ≤ 2D̄_k for k ≥ 2 as in
+Lemma A. Step 3 (each extra prime is at most 2x, so adds at most log(2x)) gives X̄(x). Its size: D̄_2 is
+O(x^{(θ₂−γ)/2}(log x)^{1/2}), and the terms k ≥ 3 together add O(x^{(θ₃−γ)/2}(log x)^{3/2}), which is smaller
+since (θ₂ − θ₃)/2 ≈ 0.085 > 0. ∎
 
 *Remark: level 1 is not monotone.* Along the 5.23 million HCN, level 1 drops 1,883,701 times (by up to 5), and
 84–87% of the HCN past 22,000 digits sit below the running maximum of level 1 (by up to 7). So level 1 is a real
@@ -71,46 +84,55 @@ gives 0–33, level 2 13–45 and the deeper levels 7–14. Arguments that treat
 
 ## 3. The exchange lemma
 
-**Exchange lemma.** Let A be an HCN, and let Down and Up be disjoint sets of levels with
-Π_{k∈Down} (k+1)/k = Π_{l∈Up} (l+1)/l. Suppose c_{k+1}(A) < c_k(A) for k ∈ Down (so λ_k := p_{c_k(A)} has exponent
-exactly k), c_l(A) < c_{l−1}(A) for l ∈ Up, with c_0 := ∞ (so μ_l := p_{c_l(A)+1} has exponent exactly l − 1), and
-all these primes are distinct. Then
+**Exchange lemma.** Let A be an HCN, and let Down and Up be sets of levels with c_k(A) ≥ 1 for k ∈ Down and
+Π_{l∈Up} (1 + 1/l) ≥ Π_{k∈Down} (1 + 1/k). Then
 
-  Π_{l∈Up} μ_l > Π_{k∈Down} λ_k.
+  Π_{l∈Up} p_{c_l(A)+1} ≥ Π_{k∈Down} p_{c_k(A)},  strictly when |Up| ≠ |Down|.
 
-*Proof.* B := A·Π μ_l / Π λ_k lowers each λ_k from k to k − 1 and raises each μ_l from l − 1 to l, so
-d(B) = d(A)·Π k/(k+1)·Π (l+1)/l = d(A), and B ≠ A. Every number below an HCN has fewer divisors, so B > A. ∎
+*Proof.* Let B be A with the exponent of p_{c_k(A)} lowered by one for each k ∈ Down and that of p_{c_l(A)+1}
+raised by one for each l ∈ Up, so B = A · Π p_{c_l+1} / Π p_{c_k}. The prime p_{c_k} has exponent e ≥ k; the
+levels k lowering one prime are distinct and at most e, so it can take them all, and taken from the largest
+down, the s-th step multiplies d by (e − s + 1)/(e − s + 2) ≥ k/(k + 1), since k ≤ e − s + 1 and t/(t + 1)
+increases with t. The prime p_{c_l+1} has exponent f ≤ l − 1; the levels raising one prime are distinct and above
+f, and taken from the smallest up, the s-th step multiplies d by (f + s + 1)/(f + s) ≥ (l + 1)/l, since l ≥ f + s.
+A prime both lowered and raised is lowered first, which only helps its raises. So
+d(B) ≥ d(A) · Π_{Down} k/(k+1) · Π_{Up} (l+1)/l ≥ d(A). Every number below an HCN has fewer divisors, so B ≥ A.
+If |Up| ≠ |Down|, B and A have different numbers of prime factors, so B > A. ∎
 
-**Corollary 1 (the 1-2-3 balance).** Every HCN with c_4 < c_3 < c_2 < c_1 has
+**Corollary 1 (the 1-2-3 balance).** Every HCN divisible by 8 (so c_3 ≥ 1) has
 
   p_{c_2} · p_{c_3} < p_{c_1+1}  and  p_{c_1} < p_{c_2+1} · p_{c_3+1}.
 
-*Proof.* (3/2)(4/3) = 2. The first is Down = {2, 3}, Up = {1}. The second is Down = {1}, Up = {2, 3}; its primes
-are distinct unless c_1 = c_2 + 1, and then it reads p_{c_1} < p_{c_1} · p_{c_3+1}, which is trivial. ∎
+*Proof.* (1 + 1/2)(1 + 1/3) = 1 + 1/1. Take Down = {2, 3}, Up = {1}, then Down = {1}, Up = {2, 3}; both are
+strict since |Up| ≠ |Down|. (The second needs only c_1 ≥ 1, so it holds for every HCN > 1.) ∎
 
-All 5,228,060 HCN past 100 digits satisfy both (`classes.py`). Every identity among the factors (k+1)/k gives
-such a pair: (3/2) = (5/4)(6/5) ties level 2 to levels 4 and 5, 2 = (4/3)(5/4)(6/5) ties level 1 to 3, 4, 5, and
-(k+1)/k = ((2k+1)/2k)((2k+2)/(2k+1)) in general. At a fixed level 1, Corollary 1 puts the possible (c_2, c_3) on
-an anti-diagonal staircase: c_2 ≈ π(p_r / p_{c_3}).
+All 5,229,682 HCN of the data divisible by 8 satisfy both, among them 511 with repeated levels among c_1, …, c_4,
+which the first draft of this note excluded. Every inequality between products of factors 1 + 1/k gives such a
+pair: (3/2) = (5/4)(6/5) ties level 2 to levels 4 and 5, 2 = (4/3)(5/4)(6/5) ties level 1 to 3, 4, 5, and
+1 + 1/k = (1 + 1/2k)(1 + 1/(2k+1)) in general. At a fixed level 1, Corollary 1 puts the possible (c_2, c_3) on an
+anti-diagonal staircase: c_2 ≈ π(p_r / p_{c_3}).
 
 ## 4. Which HCN can divide n
 
-**Corollary 2 (no earlier HCN sticks out at both 2 and 3).** Let n and m be HCN as in Corollary 1 with
-c_1(m) < c_1(n). Then c_2(m) ≤ c_2(n) or c_3(m) ≤ c_3(n).
+**Corollary 2 (two HCN).** For any HCN a divisible by 8 and any HCN b > 1,
 
-*Proof.* Otherwise p_{c_2(n)+1} p_{c_3(n)+1} ≤ p_{c_2(m)} p_{c_3(m)} < p_{c_1(m)+1} ≤ p_{c_1(n)}, against the second
-inequality of Corollary 1 for n. ∎
+  p_{c_2(a)} p_{c_3(a)} − p_{c_2(b)+1} p_{c_3(b)+1} < p_{c_1(a)+1} − p_{c_1(b)}.
 
-Data: 0 of 56,839,436 pairs (a family alive before r, an h-record) (`classes2.py`).
+*Proof.* Subtract the second inequality of Corollary 1 for b from the first for a. ∎
 
-**Corollary 3 (recent divisors are pinned).** Let n = (r, v) and m = (r′, u) be HCN as in Corollary 1 with m | n,
-and g(p) the gap from p to the next prime.
-- (i) If u_3 = v_3 − 1 and u_2 ≤ v_2 − 2, then p_{v_3} · g(p_{v_2−1}) < p_{r+1} − p_{r′}.
-- (ii) If u_3 ≤ v_3 − 2, then p_{v_2} · g(p_{v_3−1}) < p_{v_3−1} · g(p_{v_2}) + p_{r+1} − p_{r′}.
+*Earlier HCN can't stick out at both levels 2 and 3.* Take a = m, b = n with c_1(m) < c_1(n). The right side is
+then at most 0, so p_{c_2(m)} p_{c_3(m)} < p_{c_2(n)+1} p_{c_3(n)+1}: in particular c_2(m) ≤ c_2(n) or
+c_3(m) ≤ c_3(n), and the further m sticks out at one of the two levels, the further below n it must sit at the
+other. In the data, none of 56,839,436 pairs (a family alive before r, an h-record) sticks out at both
+(`classes2.py`).
 
-*Proof.* Corollary 1 for m gives p_{r′} < p_{u_2+1} p_{u_3+1}, and for n gives p_{v_2} p_{v_3} < p_{r+1}. In (i),
-p_{u_2+1} p_{u_3+1} ≤ p_{v_2−1} p_{v_3}; subtract. In (ii), p_{u_2+1} p_{u_3+1} ≤ p_{v_2+1} p_{v_3−1} (u_2 ≤ v_2 since
-m | n), and p_{v_2} p_{v_3} − p_{v_2+1} p_{v_3−1} = p_{v_2} g(p_{v_3−1}) − p_{v_3−1} g(p_{v_2}). ∎
+*Recent divisors are pinned.* Take a = n = (r, v), b = m = (r′, u) with m | n, and let g(p) be the gap from p to
+the next prime. The inequality reads p_{v_2} p_{v_3} − p_{u_2+1} p_{u_3+1} < p_{r+1} − p_{r′}, so:
+- (i) if u_3 = v_3 − 1 and u_2 ≤ v_2 − 2, then p_{u_2+1} p_{u_3+1} ≤ p_{v_2−1} p_{v_3}, and
+  p_{v_3} · g(p_{v_2−1}) < p_{r+1} − p_{r′};
+- (ii) if u_3 ≤ v_3 − 2, then p_{u_2+1} p_{u_3+1} ≤ p_{v_2+1} p_{v_3−1} (u_2 ≤ v_2 since m | n), and since
+  p_{v_2} p_{v_3} − p_{v_2+1} p_{v_3−1} = p_{v_2} g(p_{v_3−1}) − p_{v_3−1} g(p_{v_2}),
+  p_{v_2} · g(p_{v_3−1}) < p_{v_3−1} · g(p_{v_2}) + p_{r+1} − p_{r′}.
 
 *What it means.* Here p_{v_2} ≈ x^{0.585} and p_{v_3} ≈ x^{0.415}. For m in the window, r − r′ ≤ X / log p_{r′},
 so p_{r+1} − p_{r′} is about X, at most x^{0.2775+o(1)} by Lemma A′ (times the largest prime gap near x). So if
@@ -131,9 +153,9 @@ n is a miss of n.
 - **The tightest records** (23,058–23,091 digits, `tradeoff.py`): of their early misses, 870–970 exceed n first
   at level 2 (median 480–500 log-units back) and 172–190 first at a level of 10 or more, that is the exponents
   of 2 and 3 (3,300–6,200 back); none first at level 1, 3 or 4–9.
-- **Small primes freeze late** (`freeze.py`, 12 exact windows per size; its output file is not in git): the exponent of 2 differs
-  from its SHCN's in 51–59% of HCN at every x from 10⁶ to 10¹⁰ (3: 26–42%; 5: 2–34%; 7: 3–32%; 11: up to 18%;
-  13: up to 28%). Their misses go on far past the data, but a proof can't lean on them.
+- **Small primes freeze late** (`freeze.py`, 12 exact windows per size; its output file is not in git): the
+  exponent of 2 differs from its SHCN's in 51–59% of HCN at every x from 10⁶ to 10¹⁰ (3: 26–42%; 5: 2–34%;
+  7: 3–32%; 11: up to 18%; 13: up to 28%). Their misses go on far past the data, but a proof can't lean on them.
 - **By level-3 class** (`lclass.py`, the 3,000 log-units before each window): misses ÷ all HCN are 55% in classes
   ≤ −2, 40% in class −1, 25% in class 0 and 100% in classes ≥ +1. In 41% of the records no HCN of that stretch is
   above n at level 3.
@@ -150,17 +172,17 @@ is x^{0.2775+o(1)} long by Lemma A′. So if HCN were spread evenly at these sca
 share x^{−0.14+o(1)} of the HCN in the current level-2 period fail to divide n. Neither piece is proved, and
 the known local results (Nicolas's Theorem 3, Erdős's bound on gaps between HCN) miss by powers of x.
 
-Corollary 3 narrows the second piece. Under small prime gaps, a recent HCN can divide n only if it is in n's
-level-3 class, or at the bottom of the class below. So (B) can fail only if those few cells hold nearly all
-recent HCN and n sits at the top of them at every level. The data show each half happening on its own (section
-5): at some records all recent HCN are in n's cells and the misses come from deeper levels; at the tightest
-ones n is at the top of its cells and the misses come from the class below. So level-3 classes alone can't
-carry a proof (an earlier draft of this note proposed that): it has to count both kinds of miss. It would
+The pinning in section 4 narrows the second piece. Under small prime gaps, a recent HCN can divide n only if it
+is in n's level-3 class, or at the bottom of the class below. So (B) can fail only if those few cells hold
+nearly all recent HCN and n sits at the top of them at every level. The data show each half happening on its own
+(section 5): at some records all recent HCN are in n's cells and the misses come from deeper levels; at the
+tightest ones n is at the top of its cells and the misses come from the class below. So level-3 classes alone
+can't carry a proof (an earlier draft of this note proposed that): it has to count both kinds of miss. It would
 still be a statement about shares of HCN rather than absolute counts, which may be easier.
 
 ## Scripts (in this folder; data files are not in git)
 
 `bexact.py` (section 1), `tradeoff.py`, `lclass.py` and `anticonc.py` (sections 4–5), `classes.py` and `classes2.py`
-(Corollaries 1–3), `misses.py` (misses by responsible prime and depth), `freeze.py` (small-prime exponents in
+(Corollaries 1–2), `misses.py` (misses by responsible prime and depth), `freeze.py` (small-prime exponents in
 exact far windows; it overflows int8 past x = 10¹⁰), `roofs.py` (strict roofs), `worst.py` (h-records with the
 least room), `domin.py` (alive families and domination; approximate window).

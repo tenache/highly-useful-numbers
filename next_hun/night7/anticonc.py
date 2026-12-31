@@ -1,5 +1,5 @@
 """Anti-concentration test for step (B). n's cells: level-3 class of n with level 2 <= v_2, and the class below
-with level 2 in {v_2 - 1, v_2} (Corollary 3 of LEMMA_B.md: under small prime gaps only these can divide n).
+with level 2 in {v_2 - 1, v_2} (the pinning in section 4 of LEMMA_B.md: under small prime gaps only these can divide n).
 For every 5th h-record past 5,200 digits and the 20 tightest, over the 10 window lengths before the window:
 the share of HCN outside n's cells, the share of misses, and the share of misses that lie outside the cells.
 usage: python -I anticonc.py"""
