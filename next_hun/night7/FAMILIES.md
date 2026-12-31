@@ -278,3 +278,17 @@ with no shells, families or level choice.
   This is a counting statement (local density of HCN), the same difficulty as the old D1, but needed only
   against the ceiling width, not against every swap.
 
+**Sizes of (A) and (B) in the data.** (B) asks for misses M(n) ≥ K(n), the number of HCN in the last ceiling
+width. Near 96,000 digits agent B found M ≥ 7,133 at h-records against about 2,400 HCN in the width (ratio about
+3). Far out, for the 400 HCN closest to the ceiling: K median 11,618 and M/K ≥ 5.8 at 4.3 million digits;
+K median 27,613 and M/K ≥ 6.0 at 43 million (M counted six widths back only, so a lower bound). The ratio stays
+well above 1 and does not shrink.
+
+**A route to (A).** An HCN that runs j primes ahead of the trunk at level k pays benefit about
+ε·j²·log x_k / (2 x_k) (the j primes just above x_k, spaced about log x_k apart; an upper bound on primes in
+short intervals, Brun–Titchmarsh, gives this unconditionally). Nicolas's Theorem 1 caps the benefit of every HCN
+at C·x^−γ. So the lead, and likewise the lag, at level k is at most about √(2C·x^−γ·x_k/(ε·log x_k)) primes, and
+the ceiling width at most twice the sum over levels of that times log x_k. This gives a polynomial bound on X,
+about x^0.39 at level 1, far above the data (level-1 lead at most 7 primes), but it is a proof sketch, not
+yet written out. What stays open is (B): a lower bound on misses, which is local counting of HCN.
+

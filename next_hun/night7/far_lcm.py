@@ -53,7 +53,7 @@ for i in samp:
     m = H[lo_i:i]
     miss = int((~(m <= H[i]).all(axis=1)).sum())
     j = i - miss
-    res.append((L[i], Xw[i], miss, i - lo_i, int(np.searchsorted(L, L[i] - Xw[i])), L[i] - (L[j] + Xw[j])))
+    res.append((L[i], Xw[i], miss, i - lo_i, i - int(np.searchsorted(L, L[i] - Xw[i])), L[i] - (L[j] + Xw[j])))
 R = np.array(res)
 np.save(f'far_lcm_{tag}.npy', R)
 print(f'below-ceiling primes in the sample: min {Ub[samp].min()}, median {np.median(Ub[samp]):.0f} (all: median {np.median(Ub[last]):.0f})')
