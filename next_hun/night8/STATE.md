@@ -8,10 +8,11 @@ Hail's folder `avance_2027/` is not committed yet: the paths into it work on the
 ## 1. What is computed
 - **107 HUN**, the last at 961 digits (h = 25,209). From the gift's table, rerun from scratch (`avance_2027/from_scratch.py`)
   and checked on 31 December.
-- **No other HUN through 29,469,550 digits.** Hail's layer certificates (`avance_2027/layers/RESULTS.md`): the HCN table
-  is complete by support (number of distinct primes) through 4,000,000 primes. Every HCN with 10,000 primes or more is
-  eliminated by the layer test below, and those with fewer by the million-digit search (`avance_2027/MILLION.md`).
-  When Hail stopped, a run to 8,000,000 primes was in progress (`batch.py`, left running).
+- **No other HUN through 61,506,596 digits.** Hail's layer certificates (`avance_2027/layers/RESULTS.md`): the HCN table
+  is complete by support (number of distinct primes) through 8,000,000 primes (10,594,415,423 HCN including 1). Every
+  HCN with 10,000 primes or more is eliminated by the layer test below (1,268,916 stalks, offsets at most 25, all
+  rechecked by `verify.py`), and those with fewer by the million-digit search (`avance_2027/MILLION.md`). The run to
+  8,000,000 primes finished at 20:03 on 31 December, after Hail's session ended.
 - The same picture on made-up primes: every prime system with the real density has 83 to 135 HUN, nearly all below
   about 1,000 digits (`playground/2026-12-31-fake-primes/README.md`).
 
@@ -31,9 +32,11 @@ N(r − d) ≥ h(n), then T(r − d) is a smaller number with at least as many H
 - **Frequency: open.** It is enough that some prime power absent from n divides at least N(r) − N(r − d) members of
   S_r (Hail, SEPARATION.md §5). For all large n, this would prove that there are finitely many HUN.
 
-## 3. How much room the frequency half has (data, `margins.py`)
+## 3. How much room the frequency half has (data, `margins.py`; figures below through 4,000,000 primes)
 Hail's certificates store, for every stalk past 10,000 primes, the best missing count m and the needed d·W
-(W = the largest layer in the stalk's range). The margin is m / (d·W). Output: `margins_4000000.txt`.
+(W = the largest layer in the stalk's range). The margin is m / (d·W). Output: `margins_4000000.txt`; through
+8,000,000 primes, `margins_8000000.txt` (the new band, 4 to 8 million primes: smallest margin 95, median 56,240,
+still no roof).
 - **Never below 2.15** (at r = 14,200), over 789,102 stalks through 4,000,000 primes.
 - **It grows:** the median goes from 356 (r near 10^4) to about 25,000 (r near 3·10^6), roughly r^0.8. The 1% quantile
   goes from 23 to about 1,300. The minimum per band is erratic (2.2, 3.4, 8.8, 4.8, 37.7, 18.5, 108.9, 18.5),
@@ -51,9 +54,17 @@ Hail's certificates store, for every stalk past 10,000 primes, the best missing 
   1,954 and 7,589 digits, both times when a level's frontier sits in a hole. Hail's size theorem holds there too
   (it uses no gaps), so it is the frequency half that fails.
 - **RH-strength counting alone is unlikely to be enough.** Random primes count as well as RH predicts and have small
-  gaps, yet 3 of 22 seeds get late bursts of HUN (near 4,738, 5,061 and 5,985 digits). The regular systems
-  (real, smooth, jittered) never do. RH itself is a theorem since November 2026, so results "under RH" in these notes
-  hold unconditionally; it does not give the gaps that `next_hun/PLAN3.md` and LEMMA_B §4 need.
+  gaps, yet 3 of 22 seeds get late bursts of HUN (near 4,738, 5,061 and 5,985 digits). RH itself is a theorem since
+  November 2026, so results "under RH" in these notes hold unconditionally; it does not give the gaps that
+  `next_hun/PLAN3.md` and LEMMA_B §4 need.
+- **The layer test is nearly sharp, and its late failures come in shared windows** (`layer_margin.py`, follow-up in
+  the fake-primes README). On every HCN below 8,000 digits in ten systems: in the regular ones it fails only up to
+  11 primes past the last HUN. The random bursts (random 1, cramer 8) sit in a window near 4,600 to 5,200 digits that
+  the real primes have too. There the real primes fail the test at 9 h-records with exponents 2^20·3^12·5^8 (the
+  superior HCN of that size has 2^18·3^11·5^7), and the exact rival search defeats them, so no HUN. Elsewhere from
+  1,000 to 8,000 digits the margin of the seven real-density systems stays above 1.38, and past the window the real
+  primes' margin climbs to 38. So the frequency half must handle HCN that run ahead in the small primes, in windows
+  fixed by 2, 3 and 5, where the large primes decide the depth.
 
 ## 5. What a proof still needs
 The frequency half for every large n. The data say it holds with room, and say where to look:

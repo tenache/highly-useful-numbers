@@ -1,0 +1,10 @@
+real 12000 1
+smooth 12000 1
+random 12000 1
+random 12000 2
+cramer 12000 8
+cramer 12000 1
+dense 12000 1
+holes2x 12000 1
+sparse 12000 2
+jitter 12000 1
