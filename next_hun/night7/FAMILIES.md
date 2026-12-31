@@ -238,3 +238,43 @@ Share that are HCN, all bands together (probes in brackets):
   sits in a single-level shell of n, by counting how many HCN shapes there are at s against how many shapes
   lie outside every shell. That is (F3) restated, and the next thing to test.
 
+## 12. The lcm of the HCN so far (`lcm_check.py`, `ceiling.py`, `far_lcm.py`; 31 December)
+Three outside agents (`AGENTS.md`), briefed differently, all landed on one object: **the lcm of all HCN up to
+n**, the "ceiling". Agent B uses it as a competitor, agent A as a ceiling that HUN stay close to, and the
+tree agent as "roofs" (stalks that almost every living stalk fits under; NF = census − Loss in section 3's terms).
+
+**The competitor.** L_j = lcm of the first j HCN (1 left out) has h(L_j) ≥ j. So an HCN n with L_{h(n)} < n is
+not a HUN. In levels the lcm is the running maximum of the level vectors, so this is one comparison of sizes,
+with no shells, families or level choice.
+
+- **Rechecked here** (`lcm_check.py`, written independently of agent B's scripts): of the 5,229,690 HCN up to
+  96,000 digits, 243 are not killed this way, **the last at 5,101 digits**. The worst margin
+  (log10 n − log10 L_{h(n)} = −9.6) is at 4,861 digits, which is exactly the tree agent's "roof burst with no
+  HUN". Minimum margin by band: −9.6 (961–5,200 digits), −1.2 (5,100–22,000, at 5,101), +2.7 (22,000–50,000,
+  at 23,039), +80 (50,000–96,000).
+- **The ceiling** (`ceiling.py`). U(n) = number of primes where n is below the ceiling. Every HUN has U ≤ 6
+  (mostly 2–4). The floor rises for all HCN: the last HCN with U ≤ 3 is at 876 digits, U ≤ 4 at 9,407,
+  U ≤ 6 at 50,475, U ≤ 8 at 64,629. Far out the smallest U in the sample is 10 (4.3 million digits) and 9
+  (43 million), against at most 6 for any HUN.
+- **Far out** (`far_lcm.py`, all HCN of 901 exact windows, burn-in of 300 windows; ceiling and misses are
+  counted inside the range only, so the margin is a lower bound; validated near 96,000 digits, where the local
+  margin was below the exact one in 300 of 300 samples):
+
+| digits | sample | ceiling width X, log10 | margin (lower bound), min · median | killed |
+| --- | --- | --- | --- | --- |
+| 4.3 million | 800 random | 100 | 269 · 463 | 100% |
+| 4.3 million | 400 closest to the ceiling | 98 | 451 · 477 | 100% |
+| 43 million | 800 random | 131 | 347 · 638 | 100% |
+| 43 million | 400 closest to the ceiling | 128 | 632 · 633 | 100% |
+
+  The ceiling width grows (about 38 digits near 96,000, 100 at 4.3 million, 131 at 43 million), but more slowly
+  than x^0.29, and the margin grows faster than it.
+
+**What a proof needs** (agent B's split; this replaces (F3) as the main route):
+- **(A) Ceiling width:** log lcm(HCN ≤ y) − log y ≤ X(y), with X small against (B). A statement about HCN
+  exponents only (how far any HCN's exponents run ahead of a later one's), the kind of thing Nicolas's bounds
+  on |a_p(n) − a_p(N_ε)| control.
+- **(B) Misses:** every large HCN fails to divide at least as many HCN as lie in its last X(y) log-units.
+  This is a counting statement (local density of HCN), the same difficulty as the old D1, but needed only
+  against the ceiling width, not against every swap.
+
