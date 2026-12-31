@@ -87,7 +87,10 @@ O(D̄_1) and
 ## Remarks
 
 - Only (T1), (P5) and (11) are used; no RH, no prime-gap hypothesis. With Nicolas's unconditional γ ≈ 0.03
-  the exponent is about 0.485.
+  the exponent is about 0.485. *Caveat added 31 December (review of LEMMA_B.md):* the value 0.03 is not in
+  Nicolas 1971, whose γ comes from Ingham's exponent and Feldman's irrationality measure for log(3/2)/log 2 with
+  a constant left implicit; it needs a modern source. The lemma holds for whatever γ > 0 his Theorem 1 gives.
+  LEMMA_B.md (Lemma A′) sharpens the exponent to (θ₂ − γ)/2.
 - **The lemma is asymptotic and has not kicked in within the data.** (P5) needs C·x^{−γ} < (ε log 2)²; at
   x ≈ 2·10⁵ (96,000 digits) the two sides are about 0.010 and 0.0015, and (P5) fails for about 15% of HCN at
   60,000–96,000 digits (for example the exponent of 2 at 23 against a = 25). Even so, the conclusion

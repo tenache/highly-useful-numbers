@@ -292,3 +292,7 @@ the ceiling width at most twice the sum over levels of that times log x_k. This 
 about x^0.39 at level 1, far above the data (level-1 lead at most 7 primes), but it is a proof sketch, not
 yet written out. What stays open is (B): a lower bound on misses, which is local counting of HCN.
 
+**Since then** (31 December): step (A) is proved in LEMMA_A.md and sharpened in LEMMA_B.md (Lemma A′, about
+x^0.28); step (B) is worked out but not proved in LEMMA_B.md (its exact count form, an exchange lemma that pins
+down which recent HCN can divide n, and the data on where misses come from).
+
