@@ -1,0 +1,19 @@
+X 1e+08: 902 windows (902 level-1)
+  window 0  1s
+  window 100  120s
+  window 200  240s
+  window 300  361s
+  window 400  489s
+  window 500  612s
+  window 600  731s
+  window 700  850s
+  window 800  968s
+  window 900  1086s
+1556686 distinct HCN, 39 levels used, 1091s
+1807 families; solid runs 100.000%; families born and dead inside the range: 789, their run length median 902, max 902
+census A(r) median 1725; births per step in the middle half 0.035
+last 8 windows, 400 HCN: Loss median 27 max 734; census A median 1528
+  best single level: Box_k/Loss min 230.45, 1% 258.46, median 2765.3; share with Box_k < Loss: 0.0000
+  one family: max run below r / Loss min 1.23, median 33.30; share >= 1: 1.000
+  levels k that win alone: median 5, min 2
+  best level (share): 3:0.22, 5:0.17, 16:0.14, 4:0.13, 6:0.10, 13:0.07
