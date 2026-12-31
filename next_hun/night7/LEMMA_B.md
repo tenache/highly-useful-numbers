@@ -131,12 +131,15 @@ n is a miss of n.
 - **The tightest records** (23,058–23,091 digits, `tradeoff.py`): of their early misses, 870–970 exceed n first
   at level 2 (median 480–500 log-units back) and 172–190 first at a level of 10 or more, that is the exponents
   of 2 and 3 (3,300–6,200 back); none first at level 1, 3 or 4–9.
-- **Small primes freeze late** (`freeze.py`, `freeze.out`, 12 exact windows per size): the exponent of 2 differs
+- **Small primes freeze late** (`freeze.py`, 12 exact windows per size; its output file is not in git): the exponent of 2 differs
   from its SHCN's in 51–59% of HCN at every x from 10⁶ to 10¹⁰ (3: 26–42%; 5: 2–34%; 7: 3–32%; 11: up to 18%;
   13: up to 28%). Their misses go on far past the data, but a proof can't lean on them.
 - **By level-3 class** (`lclass.py`, the 3,000 log-units before each window): misses ÷ all HCN are 55% in classes
   ≤ −2, 40% in class −1, 25% in class 0 and 100% in classes ≥ +1. In 41% of the records no HCN of that stretch is
   above n at level 3.
+- **Inside n's cells** (`anticonc.py`, the 10 window lengths before each window): at some records every HCN of
+  that stretch is in n's cells (share outside: min 0.00 in every band, median 0.18–0.29), and 5–14% of it still
+  misses n, at deeper levels. At the tightest records 4% is outside, and most of their misses are there.
 - **No strict roofs** past 961 digits (`roofs.py`: no HCN after that is divisible by every earlier HCN).
 
 ## 6. What is open
@@ -149,13 +152,15 @@ the known local results (Nicolas's Theorem 3, Erdős's bound on gaps between HCN
 
 Corollary 3 narrows the second piece. Under small prime gaps, a recent HCN can divide n only if it is in n's
 level-3 class, or at the bottom of the class below. So (B) can fail only if those few cells hold nearly all
-recent HCN and n sits at the top of them at every level. A proof along this line needs an anti-concentration
-statement: the HCN of a level-2 period don't crowd into one level-3 class. That is a statement about shares,
-not absolute counts, which may be easier than the counting problem itself.
+recent HCN and n sits at the top of them at every level. The data show each half happening on its own (section
+5): at some records all recent HCN are in n's cells and the misses come from deeper levels; at the tightest
+ones n is at the top of its cells and the misses come from the class below. So level-3 classes alone can't
+carry a proof (an earlier draft of this note proposed that): it has to count both kinds of miss. It would
+still be a statement about shares of HCN rather than absolute counts, which may be easier.
 
 ## Scripts (in this folder; data files are not in git)
 
-`bexact.py` (section 1), `tradeoff.py` and `lclass.py` (sections 4–5), `classes.py` and `classes2.py`
+`bexact.py` (section 1), `tradeoff.py`, `lclass.py` and `anticonc.py` (sections 4–5), `classes.py` and `classes2.py`
 (Corollaries 1–3), `misses.py` (misses by responsible prime and depth), `freeze.py` (small-prime exponents in
 exact far windows; it overflows int8 past x = 10¹⁰), `roofs.py` (strict roofs), `worst.py` (h-records with the
 least room), `domin.py` (alive families and domination; approximate window).
