@@ -160,6 +160,31 @@ room, and the winner is a cheaper trade family that lived earlier. What a proof 
 "cheaper than the record" to "is an HCN" for that trade family. That is a lower bound on the budget where the
 trade lived, the same kind of statement as R1a.
 
-**Next step (proposed 31 December, not started):** measure the spare budget of the winning trades (record's cost
-minus the trade's cost, in units of ε²), to see how weak a budget lower bound would be enough, and compare it
-with what is proved (Theorem B under RH: x^−0.302).
+**Next step (proposed 31 December):** done, section 9.
+
+## 9. Spare budget of the trades (`spare.py`, `spare_report.py`, `far_spare.py`; 31 December)
+Spare = the record's benefit Cv (against the trunk, at the trunk's ε) minus the cheapest usable single-level
+trade (as in section 8's room). Benefit is Nicolas's: ε·Δlog n − Δlog d, ≥ 0 for every HCN.
+
+| set | log10 x | spare / ε², 1% · 10% · median | trade cost / Cv, median | spare > 0 |
+| --- | --- | --- | --- | --- |
+| h-records 5,200–22,000 digits | 4 | 0.49 · 0.67 · 1.12 | 0.17 | 100% |
+| h-records 22,000–50,000 | 5 | 0.29 · 0.72 · 1.17 | 0.18 | 100% |
+| h-records 50,000–96,000 | 5 | 0.55 · 0.86 · 1.45 | 0.11 | 100% |
+| all HCN 50,000–96,000 (sample) | 5 | 0.005 · 0.44 · 1.17 | | 99.1% |
+| all HCN, 4.3 million digits (90 windows) | 7 | 0.030 · 0.26 · 0.75 | 0.02 | 99.4% |
+| all HCN, 43 million digits (90 windows) | 8 | 0.045 · 0.27 · 0.65 | 0.04 | 99.7% |
+| all HCN, 430 million digits (30 windows) | 9 | 0.026 · 0.26 · 0.54 | 0.0001 | 99.9% |
+
+- **The spare is of order ε²**, about 1/log² x, for records and for HCN in general, at every size measured. It
+  is most of the record's own benefit (median 82–89% of Cv; 1% of records keep less than 35–58%).
+- **Against the proved scale:** the cheapest trade costs a median of 2% of x^−0.302 (90%: 5%), and the spare is
+  0.11–0.32 of it, the share growing with x, since ε² shrinks more slowly than any power of x.
+- **What a proof would need, read off the data:** "every family at the record's ε that costs at most about a
+  third of the record's own benefit has been an HCN" would cover every record measured. That is a statement
+  relative to the record's benefit, not an absolute lower bound like R1a; R1a (an HCN with benefit ≥ x^−0.302
+  exists) does not say that cheaper families are HCN, so it does not give this step by itself.
+- Caveats: costs are taken at the record's ε, not where the trade family lived (section 8 does the same);
+  far out the sets are ordinary HCN, not records, with level 1 included in Cv (near 96,000 digits it is 0 by
+  the choice of trunk), so the near and far rows are close but not identical measures. The 8 last windows of
+  far_fam.py give 8 copies of the same 848 HCN pattern, so far_spare.py spreads its windows over all 901.
