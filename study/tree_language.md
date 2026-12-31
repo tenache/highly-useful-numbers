@@ -85,6 +85,23 @@ levels each: `study/r1/r1_explained.html` (artifact "R1 in pictures").
   ditch can be. R1a: the jump shrinks more slowly than the widest ditch. R1b: the jumper jumps forward across
   the ditch, not sideways.
 
+## Stalks: counting whole chains instead of single HCN (31 December)
+- A **stalk** is a chain of HCN going straight down the tree, each one the previous with the next prime added as
+  a new last twig. Example: **720 → 5040 → 55440 → 720720** (2 four times, 3 twice, then 5, 7, 11, 13: each
+  step adds the next prime). The next one, ×17, is not an HCN.
+- **A stalk never skips and never restarts**: once adding the next prime stops giving an HCN, the stalk is over
+  for good (proved, `next_hun/night7/FAMILIES.md`, Lemma R).
+- All 5.2 million HCN up to 96,000 digits sit on only 24,019 stalks. Around 90,000 digits about 300 stalks grow
+  side by side, a new one starts about every 1.3 steps, and each lasts about 370 steps. At 4.3 million digits:
+  about 850 side by side, a new one every 9 steps, each lasting about 7,500 steps.
+- **The race in stalks.** Cutting the last twig P costs **one node per stalk** (each stalk that fits under n
+  loses its newest node). Grafting the next twig at one level can bring in **whole stalks** (every node of an
+  old stalk that fits once the graft is there). So one old stalk can beat the whole loss.
+- Every candidate from 5,200 to 96,000 digits is beaten by grafting at a single level. From 30,000 digits on,
+  one old stalk alone beats the loss.
+- A HUN would have to be ahead of every old stalk at every level at once. Stalks get longer and longer compared
+  with how many grow side by side, which makes that harder and harder.
+
 ## Research words ↔ tree words
 | Research | Tree |
 | --- | --- |
@@ -97,6 +114,9 @@ levels each: `study/r1/r1_explained.html` (artifact "R1 in pictures").
 | prime gap | a long stretch with no new twig to graft |
 | benefit (ben), largest benefit B | how far a champion leans off the ideal path; the biggest lean in a stretch |
 | price of q² | how far a champion must lean to carry the next twig twice |
+| family, run R(u) | a stalk: the same repeats, then each next prime in turn |
+| census A(r) | how many stalks grow side by side when P is the last twig |
+| shell of level k | old stalks with one more copy at level k that fit once that twig is grafted |
 
 Current status of the research: `next_hun/night4/REPORT.md` (and later reports); this file holds the language,
 not the latest numbers.
