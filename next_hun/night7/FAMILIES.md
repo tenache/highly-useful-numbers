@@ -159,3 +159,7 @@ prime p_r).
 room, and the winner is a cheaper trade family that lived earlier. What a proof still lacks is the step from
 "cheaper than the record" to "is an HCN" for that trade family. That is a lower bound on the budget where the
 trade lived, the same kind of statement as R1a.
+
+**Next step (proposed 31 December, not started):** measure the spare budget of the winning trades (record's cost
+minus the trade's cost, in units of ε²), to see how weak a budget lower bound would be enough, and compare it
+with what is proved (Theorem B under RH: x^−0.302).
