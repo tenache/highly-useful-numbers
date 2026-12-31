@@ -80,7 +80,9 @@ with r primes, finds d, the smallest offset with T(r − d) < n. It compares the
 N(r) − N(r − d), with the actual ones, N(r) − h(n). The test excludes n exactly when miss ≥ need, so a HUN always
 fails it. The **union margin** is miss / need. `margin_summary.py` prints the margins by band. It ran on ten systems
 to 12,000 digits, analysing to 8,000. Checks: all 106 HUN above 1 fail the test, and the script's own rival search
-finds the same HUN as the main runs.
+finds the same HUN as the main runs. Per support, the smallest margins and the counts are in
+`results/margin_by_support_12000.json`; the raw per-HCN files (about 20 MB each) are not committed, since
+`layer_margin.py` regenerates each in about a minute.
 1. **The test is nearly sharp.** In smooth, jitter 1, random 2 and cramer 1 it fails at 167 to 192 HCN, all at
    most 11 primes past the last HUN (it never fails past 319 primes). The real primes fail at 190 HCN up to 329
    primes (the last HUN has 322), then only in the window of point 2.
