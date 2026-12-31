@@ -99,8 +99,8 @@ levels each: `study/r1/r1_explained.html` (artifact "R1 in pictures").
   old stalk that fits once the graft is there). So one old stalk can beat the whole loss.
 - Every candidate from 5,200 to 96,000 digits is beaten by grafting at a single level. From 30,000 digits on,
   one old stalk alone beats the loss.
-- A HUN would have to be ahead of every old stalk at every level at once. Stalks get longer and longer compared
-  with how many grow side by side, which makes that harder and harder.
+- A HUN would have to be ahead of every old stalk at every level at once. So far, stalks get longer and longer compared
+  with how many grow side by side, which makes that harder and harder (not yet known to go on forever).
 
 ## Research words ↔ tree words
 | Research | Tree |
