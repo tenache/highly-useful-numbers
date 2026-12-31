@@ -134,3 +134,28 @@ Lemma R is done. The theorem below needs only (F3); (F2) is the reason to expect
 Compared with `REDUCTION.md`: D1 (an absolute bound on the losses, which is Nicolas's 1971 counting problem)
 becomes a ratio, census over lifetime, that the data shows decreasing; D2 (many gains) becomes the existence of
 one old family.
+
+## 8. Trunk and trades (`mechanism.py`)
+The **trunk** is the superior HCN (SHCN), which are HCN by definition. For each of the 18,359 h-records past
+5,200 digits, compare its family v with the trunk's family T(r) at its own top prime (the last SHCN with largest
+prime p_r).
+- **SHCN shells.** If n is behind the trunk at a level k ≥ 3 by at least 2, every SHCN with c_k = v_k + 1 before r
+  lies in its k-shell. Those SHCN fill the whole stretch between two crossings of the level-k threshold, about
+  x^{1−α_k}/log x top primes (α_k = log(1 + 1/k)/log 2). That is more than any census bound, with no data about
+  other HCN. **But records are almost never in this case:** 89–93% are ahead of or level with the trunk at every
+  level, 0.7–3.7% are behind at some level ≥ 3, and almost none (0–0.1%) by 2 or more. Their squares are a median
+  of 1 ahead (10%–90%: 0 to 3). SHCN alone give Box_k ≥ Loss for only 0.1–2.8% of records.
+- **Room.** Take the benefit at the trunk's ε, and for each level k the cheapest family of the k-shell. For k ≥ 3
+  the squares are reset by moving back in time; at every k the other levels are lowered to the trunk where n is
+  ahead. **Every record has a level where this costs less than the record itself** (median 5 of 9–10 usable
+  levels). The level that actually wins has room in 86–98% of records, and the level of the longest old family
+  in 89–93%. A record would need to be "saturated" (no room at any level) to survive, and none is.
+- **Winners are trades.** 86–96% of the winning families are at level ≥ 3, with a median of 4 to 7 fewer squares
+  than the record. Only 4–14% differ from it at just those two levels; most also have fewer items elsewhere.
+  At the middle of its run (230–505 steps back), the winning family's squares are level with the trunk
+  (median 0), where the record is one ahead.
+
+**What this leaves.** The mechanism fits the data: records are heavy young families, every one has a level with
+room, and the winner is a cheaper trade family that lived earlier. What a proof still lacks is the step from
+"cheaper than the record" to "is an HCN" for that trade family. That is a lower bound on the budget where the
+trade lived, the same kind of statement as R1a.
