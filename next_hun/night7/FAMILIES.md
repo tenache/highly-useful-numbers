@@ -188,3 +188,25 @@ trade (as in section 8's room). Benefit is Nicolas's: ε·Δlog n − Δlog d, �
   far out the sets are ordinary HCN, not records, with level 1 included in Cv (near 96,000 digits it is 0 by
   the choice of trunk), so the near and far rows are close but not identical measures. The 8 last windows of
   far_fam.py give 8 copies of the same 848 HCN pattern, so far_spare.py spreads its windows over all 901.
+
+## 10. Where the trade lived (`lived.py`, 31 December)
+Section 9 priced trades at the record's ε. Here the actual winner (the longest single-level family, as in
+section 8) is priced where it lived: its own benefit against the trunk at each HCN of its run, at that HCN's ε.
+
+| digits | records | cost at the record's ε / Cv, median (10%–90%) | benefit at mid-run / ε², median (1%) | / Cv, median (1%) | / fitted max 0.23·x^−0.29, median (1%) | / x^−0.302, median (99%) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 5,200–22,000 | 3,887 | 2.07 (0.80–8.7) | 1.41 (0.61) | 1.05 (0.43) | 0.56 (0.25) | 0.15 (0.20) |
+| 22,000–50,000 | 5,645 | 2.34 (0.76–7.8) | 1.30 (0.42) | 0.93 (0.36) | 0.55 (0.19) | 0.15 (0.22) |
+| 50,000–96,000 | 8,827 | 1.48 (0.44–3.5) | 1.42 (0.38) | 0.79 (0.29) | 0.65 (0.17) | 0.17 (0.27) |
+
+- **Section 9's picture is not the actual winner.** At the record's ε the winning family usually costs *more*
+  than the record (median 1.5–2.3 times). The cheap trades of section 9 exist at every record, but they are not
+  the families that beat it.
+- **Where it lived, the winner is an ordinary HCN:** benefit about 1.3–1.4 ε², close to the record's own
+  (median 0.8–1.05 of Cv), about 55–65% of the largest benefit any HCN had then. No winner is near the edge of
+  the budget at its mid-run (1%: 17–25% of the fitted maximum; 99%: up to the maximum only in the last band).
+- **Against the proved scale:** at mid-run the winner spends 0.15–0.17 of x^−0.302 (99%: 0.20–0.27). So the budget
+  a winner needs is a fixed fraction of the scale R1a guarantees under RH. R1a gives that some HCN of each
+  superior interval reaches x^−0.302; what the proof would still need is that this particular shape (one more at
+  level k, fewer elsewhere) is among the HCN there, which is an allocation statement like R1b, not a size one.
+
