@@ -1,0 +1,28 @@
+{
+  "K": 8000000,
+  "J": 128,
+  "intervals": 12531,
+  "maximum": [
+    7486430,
+    7486538,
+    99
+  ],
+  "worst_focus": [
+    20101,
+    14200,
+    14969,
+    7,
+    14,
+    5360,
+    4984
+  ],
+  "refined": 0,
+  "first": [],
+  "last": [],
+  "failures": 0,
+  "examples": [],
+  "offsets_at_examples": [
+    14,
+    87
+  ]
+}

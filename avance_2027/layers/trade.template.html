@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un cambio de dos por uno · Para Thomas</title>
+<style>
+*{box-sizing:border-box}html{background:#092927;color:#fff4db}
+body{margin:auto;width:min(90%,760px);padding:1.6rem 0 4rem;font:clamp(17px,2.1vw,20px)/1.53 Georgia,serif}
+nav,small,button,a,summary,.tiles,.bar,output{font:500 .92rem/1.5 system-ui,sans-serif}
+nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+a,small,summary,.gold{color:#ffd39b}a{text-underline-offset:.24em}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #fff4db;outline-offset:3px}
+small{display:block;letter-spacing:.13em;text-transform:uppercase;font-size:.79rem}
+header{margin:3.3rem 0 1.6rem}h1,h2{font-weight:normal;line-height:1.08;text-wrap:balance;margin:.45em 0}
+h1{font-size:clamp(38px,7vw,68px)}h2{font-size:clamp(29px,4.7vw,44px)}
+article{border:1px solid #567d70;background:#103934;border-radius:20px;padding:clamp(14px,4vw,30px)}
+button{cursor:pointer;border:1px solid #739688;color:inherit;background:transparent;padding:.52rem .9rem;border-radius:30px}
+button[aria-pressed=true],#trade{background:#ffd39b;color:#092927;border-color:#ffd39b}
+.choices{display:flex;gap:6px;flex-wrap:wrap}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:1.5rem 0 1rem}
+.tile{border-radius:11px;padding:.7rem .25rem;background:#204c44;text-align:center;min-width:0}
+.tile span{display:block;color:#a6cdc0;font-size:.8rem}.tile b{display:block;font:normal clamp(15px,3.8vw,25px)/1.9 Georgia,serif;letter-spacing:-.02em}
+#pay{color:#ffd39b}output{display:block;min-height:4.7em;margin-bottom:1.2rem}#total{font-variant-numeric:tabular-nums}
+section,footer{margin-top:2rem;padding-top:1.8rem;border-top:1px solid #41645b}
+summary{cursor:pointer}footer{display:grid;gap:.8rem}
+@media(max-width:520px){.tiles{grid-template-columns:1fr 1fr}.tile:last-child{grid-column:span 2}output{min-height:7em}}
+</style></head>
+<body>
+<nav><a href="Regalo-2027.html">← Tarjeta</a><a href="Capas.html">La pista del 180 →</a></nav>
+<header><small>La última hoja del cuaderno</small>
+<h1>Dos primos por uno</h1>
+<p>Thomas, elegí dos números que tienen doce divisores. El 72 parece más prometedor porque es más grande. Pero para batir un récord, ser el primero lo cambia todo.</p></header>
+<article>
+<div class="choices" aria-label="Elegí el ejemplo"><button id="little" aria-pressed="true">Con el 72</button><button id="big" aria-pressed="false">Con millones de primos</button></div>
+<div class="tiles" id="tiles"></div>
+<div class="bar"><span id="pay"></span><span id="total"></span></div>
+<p id="equation"></p>
+<output aria-live="polite" id="why"></output>
+<button id="trade">Hacer el cambio</button>
+</article>
+<section><small>Una coincidencia útil</small><h2>¿Por qué un cubo y un cuadrado?</h2>
+<p>Un cubo permite elegir cuatro exponentes, del cero al tres. Un cuadrado ofrece tres. En total hay 4 × 3 = 12 posibilidades. Si sacás una copia de cada primo, quedan 3 × 2 = 6. Un primo nuevo duplica ese seis y recuperás las doce.</p>
+<p>Si los exponentes iniciales son mayores, perdés una proporción menor. El cambio sigue funcionando siempre que el primo nuevo cueste menos que el producto de los dos que sacaste.</p></section>
+<section><small>El caso real</small><h2>Dos pistas que no caben juntas</h2>
+<p>En las capas de 7.980.735 a 7.994.869 primos distintos, encontramos <span class="gold">6.159.084</span> campeones divisibles por 2.417³ y <span class="gold">282.060</span> por 58.733². Cada grupo, por separado, alcanza para descartar a quien no tenga esa potencia.</p>
+<p>¿Y si un candidato tiene las dos? Hasta la capa ocho millones, el próximo primo cuesta como máximo 141.650.963. El producto que sacamos vale 141.957.661. Así que el cambio siempre lo hace más chico sin perder divisores. Probalo arriba.</p>
+<details><summary>Cómo sabemos que cada grupo alcanza</summary>
+<p>Entre las capas 7.994.869 y 8.000.000 podemos retroceder 22 capas y formar con los campeones anteriores un mínimo común múltiplo menor que el candidato. Al retroceder dejamos fuera como máximo 22 × 2.730 = 60.060 campeones. Si al candidato le falta una de esas dos potencias, pierde por lo menos 282.060. El múltiplo anterior gana. No hace falta sumar los dos grupos.</p></details></section>
+<section><small>Capa 17.868.841</small><h2>Faltaba exactamente uno</h2>
+<p>Hay 1.897 campeones en esta capa. Ninguno tiene a la vez 96.601² y 3²⁶. Si ambas potencias aparecen con suficiente frecuencia en las capas cercanas, esa ausencia nos permite descartarlos a todos.</p>
+<p>Para poner la idea a prueba pedimos al menos una aparición por cada 40 primos distintos del candidato, redondeando hacia arriba. Aquí eso significa <span class="gold">446.722 apariciones</span> de cada potencia.</p>
+<article>
+<div class="line"><small id="range">Últimas 26.735 capas</small><span class="gold" id="difference">Falta 1</span></div>
+<p>96.601² &nbsp;·&nbsp; 683.179 apariciones<br>3²⁶ &nbsp;·&nbsp; <span class="gold" id="hits">446.721</span> apariciones</p>
+<output id="earlier" aria-live="polite">Con este margen, ninguna pareja alcanza. ¿Qué pasa si mirás una capa más hacia atrás?</output>
+<button id="extra" aria-pressed="false">Incluir una capa más</button>
+</article>
+<p>Comprobamos que en todo el tramo de 8 a 64 millones de primos distintos, a partir de 8.000.001, siempre se puede encontrar una pareja si miramos suficientes capas cercanas. La distancia necesaria cambia con el tamaño. <a href="avance_2027/layers/PAIR.md">La cuenta exacta y la pregunta abierta</a></p></section>
+<section><small>Hasta dónde llegamos</small><h2>__DIGITS__ cifras</h2>
+<p>Recorrimos __HCN__ campeones con hasta __SUPPORT__ primos distintos, contando el 1. Los dobles récords siguen siendo <a href="Los-107-Millon.html">los mismos 107</a>. El mayor que conocemos tiene 961 cifras.</p>
+<p>Para saber si es el último, habría que demostrar que siempre habrá suficientes ausencias, o encontrar otro argumento que cubra todos los tamaños. Esa pregunta sigue siendo tuya.</p></section>
+<footer><a href="avance_2027/layers/LOCAL.md">Las dos búsquedas y sus comprobaciones</a>
+<a href="avance_2027/layers/LayerExchange.lean">El intercambio demostrado en Lean</a>
+<a href="avance_2027/layers/FAREY.md">La nueva cota para cualquier tamaño</a>
+<a href="avance_2027/layers/PACKETS.md">Cómo se acota una capa entera</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+let big=false,done=false;
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+function draw(){
+ const [p,q,t]=big?[2417,58733,141650963]:[2,3,5];
+ const powers=done?[2,1,1]:[3,2,0];
+ el('little').setAttribute('aria-pressed',String(!big));el('big').setAttribute('aria-pressed',String(big));
+ el('tiles').innerHTML=[p,q,t].map((n,i)=>'<div class="tile"><b>'+fmt(n)+['⁰','¹','²','³'][powers[i]]+'</b><span>'+ (powers[i]+1)+' opciones</span></div>').join('');
+ el('total').textContent=powers.map(v=>v+1).join(' × ')+' = 12';
+ el('pay').textContent=big?(done?'Entra '+fmt(t):'Salen '+fmt(p*q)):(done?'60':'72');
+ el('equation').textContent=big?'2.417 × 58.733 = 141.957.661':done?'2² × 3 × 5 = 60':'2³ × 3² = 72';
+ el('why').textContent=big?(done?'El primo nuevo es 306.698 unidades más barato. Los demás factores del número quedan intactos.':'Mostramos solo los tres primos que intervienen, con los exponentes mínimos y el precio máximo del primo nuevo.'):(done?'El 60 llega antes con doce divisores. El 72 pierde el récord.':'El 5 todavía no aparece. ¿Qué pasa si sacás un 2 y un 3 e incorporás un 5?');
+ el('trade').textContent=done?'Deshacer el cambio':'Hacer el cambio';
+}
+el('trade').onclick=()=>{done=!done;draw()};
+el('big').onclick=()=>{big=true;done=false;draw()};
+el('little').onclick=()=>{big=false;done=false;draw()};
+el('extra').onclick=()=>{
+ const more=el('extra').getAttribute('aria-pressed')!=='true';
+ el('extra').setAttribute('aria-pressed',String(more));
+ el('range').textContent=more?'Últimas 26.736 capas':'Últimas 26.735 capas';
+ el('hits').textContent=more?'446.738':'446.721';
+ el('difference').textContent=more?'Sobran 16':'Falta 1';
+ el('earlier').textContent=more?'La capa 17.842.106 aporta 17 campeones divisibles por 3²⁶. Ahora hay cuatro parejas que funcionan. Las cuatro usan esa potencia de 3.':'Con este margen, ninguna pareja alcanza. ¿Qué pasa si mirás una capa más hacia atrás?';
+ el('extra').textContent=more?'Volver a quitarla':'Incluir una capa más';
+};
+draw();
+</script></body></html>

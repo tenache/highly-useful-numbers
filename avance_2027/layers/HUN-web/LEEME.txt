@@ -1,0 +1,6 @@
+Abrí index.html en un navegador. La página funciona sola y sin conexión.
+Para incorporarla a un sitio alcanza con ese archivo. El enlace a la
+documentación original de los flicks requiere conexión.
+
+Los datos, el argumento matemático y las instrucciones para repetir
+los cálculos están en calculos/verificar/REBUILD.md.

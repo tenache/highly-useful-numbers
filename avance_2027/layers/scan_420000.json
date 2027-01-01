@@ -1,0 +1,26 @@
+{
+  "K": 420000,
+  "last_prime": 6111613,
+  "guaranteed_digits": 2652751,
+  "hcn": 283609881,
+  "stalks": 209135,
+  "targets": 193808,
+  "large_hcn": 281284110,
+  "max_layer": 1013,
+  "max_offset": 15,
+  "max_offset_id": 126584,
+  "fixed14": 193787,
+  "worst": [
+    5360,
+    2492,
+    20101,
+    14200,
+    14969,
+    1097,
+    2,
+    7,
+    356
+  ],
+  "failures": 0,
+  "first_failures": []
+}

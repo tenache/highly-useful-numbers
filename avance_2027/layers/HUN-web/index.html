@@ -1,0 +1,1211 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuánto se puede borrar de un número? · HUN</title>
+<style>
+:root{--ink:#122f2b;--paper:#fbf6e8;--rust:#a23a22;--gold:#ffcf77;--line:#c2c8b7;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:clamp(17px,2.1vw,20px)/1.53 Georgia,serif}
+main,nav{width:min(92%,860px);margin:auto}nav,button,summary,small,label,output,.note,footer,select{font:500 .94rem/1.48 system-ui,sans-serif}
+nav,.flex{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}nav{padding:1.35rem 0;border-bottom:1px solid var(--ink)}
+nav b,small{font:600 .79rem/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+a,summary{color:inherit;text-underline-offset:.2em}summary{cursor:pointer;color:var(--rust);font-weight:600}small{color:var(--rust)}
+header{padding:clamp(2rem,7vw,5rem) 0 1.8rem}h1,h2,h3{font-weight:normal;line-height:1.04;text-wrap:balance;letter-spacing:-.034em;margin:.32em 0}
+h1{font-size:clamp(44px,7.8vw,82px)}h2{font-size:clamp(32px,5.3vw,54px)}h3{font-size:1.55em}
+header p{font-size:1.15em;max-width:38em}p{max-width:40em}section,footer{border-top:1px solid var(--line);padding:2.1rem 0}
+strong,em{color:var(--rust)}article{background:var(--ink);border-radius:16px;padding:clamp(15px,4vw,32px);color:var(--paper);margin:1.5rem 0}
+article small,article strong,article summary{color:var(--gold)}article p{margin:.65em 0}
+button,select{background:transparent;color:inherit;border:1px solid currentColor;border-radius:20px;padding:7px 14px;cursor:pointer}
+button:hover{box-shadow:inset 0 0 0 1px}button[aria-pressed=true],.light{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+:focus-visible{outline:3px solid #e6853f;outline-offset:3px}
+#pieces,.choices{display:flex;gap:8px;flex-wrap:wrap;margin:1.15rem 0}
+#pieces button{flex:1;min-width:48px;font:1.25rem var(--mono);border-radius:8px;padding:12px 4px}
+output{display:block;min-height:3em}#smallResult{color:var(--gold);font-size:1.08rem}
+details{margin:1.2em 0}#digits,#tick{font:14px/1.55 var(--mono);overflow-wrap:anywhere;letter-spacing:.01em}
+#bars{margin:1.3em 0}.power{display:grid;grid-template-columns:65px 1fr 70px;gap:12px;align-items:center;line-height:1.7}
+.track{background:#dce1d2;height:10px;border-radius:5px}.track span{display:block;min-width:3px;height:100%;border-radius:5px;background:#35776b}
+.power:first-child{color:var(--rust);font-weight:bold}.power:first-child .track span{background:var(--rust)}
+.power span:last-child{text-align:right;font:1rem var(--mono)}
+#prob{font:clamp(38px,7vw,70px)/1.2 Georgia,serif;color:var(--gold);letter-spacing:-.04em}
+input[type=range]{width:100%;accent-color:var(--gold);margin:1.4em 0 0}
+.progress{background:#42605a;height:12px;position:relative;margin:1.15rem 0}.progress:after{content:"";position:absolute;left:50%;height:20px;border-left:2px solid white;top:-4px}
+#fill{display:block;background:var(--gold);height:100%}.note{font-size:.9rem}
+table{width:100%;border-collapse:collapse;font:clamp(14px,2.3vw,17px)/1.48 system-ui,sans-serif}
+td,th{text-align:left;padding:.8em .2em;border-bottom:1px solid var(--line)}td:last-child,th:last-child{text-align:right}
+#rate{background:var(--paper);color:var(--ink);max-width:100%;margin:.6rem 0}
+.equation{font-family:var(--mono);font-size:.9em;overflow-wrap:anywhere}
+footer{padding-bottom:4rem}footer a{color:var(--rust)}
+@media(max-width:500px){#pieces{display:grid;grid-template-columns:repeat(4,1fr)}.power{gap:7px}article{padding:16px}nav{font-size:.83rem}nav b{font-size:.74rem}}
+</style></head>
+<body><nav><b>HUN · Números altamente útiles</b><a href="#clock">El reloj exacto ↓</a></nav>
+<main><header><small>El récord 107</small>
+<h1>¿Cuánto se puede borrar de un número?</h1>
+<p>Imaginá que perdimos un número de 961 cifras. Solo nos queda una lista de divisores especialmente buenos. Podés tachar <strong>65 a tu elección</strong> y todavía sabremos cuál era el número. Con 66, si elegís bien, podés hacerlo desaparecer.</p>
+<details><summary>¿Qué es un HUN?</summary><p>Un campeón de divisores, o HCN, tiene más divisores positivos que cualquier entero positivo menor. Un HUN bate además un segundo récord. Entre sus divisores hay más campeones que en cualquier entero positivo menor, sea campeón o no. Contamos el 1 y el propio número cuando corresponde.</p>
+<p>Llamamos N al mayor de los 107 HUN que conocemos. Todavía no sabemos si es el último.</p></details>
+</header>
+<section><small>01 / Probá con el 120</small><h2>Dos pistas bastan</h2>
+<p>Estos siete campeones dividen al 120 y son menores que él. Elegí dos. Buscamos el número positivo más chico que sea múltiplo de ambos. Es el <b>mínimo común múltiplo</b>, o mcm.</p>
+<article><div class="flex"><small>Objetivo · 120</small><button id="reset">Reiniciar</button></div><div id="pieces"></div>
+<output id="smallResult" aria-live="polite"></output>
+<button id="solve" class="light">Mostrar la única pareja</button></article>
+<details><summary>Por qué es la única</summary><p>Para formar 120 = 8 × 3 × 5 hace falta el 8 completo, y solo el 24 lo aporta. Hace falta el 5 y solo el 60 lo aporta. Los dos aportan el 3. Así, mcm(24, 60) = 120.</p></details>
+</section>
+<section><small>02 / El salto a 961 cifras</small><h2>322 primos, ocho pistas</h2>
+<p>Ahora tenemos los <b>25.208 campeones menores que N que lo dividen</b>. N contiene 322 primos distintos. Para reconstruirlo con el mcm, alcanza con que entre los números elegidos aparezcan estas ocho potencias completas.</p>
+<div id="bars" aria-label="Cantidad de divisores campeones que aportan cada potencia"></div>
+<p class="note">Cada barra cuenta cuántos de los 25.208 números aportan esa potencia. Un mismo divisor puede aportar varias.</p>
+<p>La pista más frágil es 2¹⁷. La aportan exactamente <strong>66</strong>. Por eso cualquier elección de 65 tachaduras deja todas las pistas. Y si tachás justo los 66 múltiplos de 2¹⁷, el mcm de los 25.142 restantes es <strong>N/2</strong>.</p>
+<p>Hay una sola manera de arruinar la reconstrucción con exactamente 66 tachaduras. La segunda pista más escasa, el primo 2.137, todavía tiene 88 copias en la lista.</p>
+<details><summary>La demostración para cualquier campeón</summary>
+<p>En un campeón, los exponentes de los primos en orden creciente nunca suben. Si subieran, al intercambiar los dos exponentes obtendríamos un número más chico con igual cantidad de divisores.</p>
+<p>Agrupá los primos consecutivos que tienen el mismo exponente en N. En cada grupo tomá el último primo con ese exponente. Por ejemplo, de 13³, 17³, 19³ y 23³ basta exigir 23³. Todo campeón que incluya 23³ también incluye los tres anteriores.</p>
+<p>En general, una familia de divisores campeones de un campeón M tiene mcm igual a M si y solo si cubre el último primo de cada grupo con su exponente completo. El mcm toma el exponente máximo de cada primo. Por eso cubre todo el grupo cuando se alcanza el último.</p>
+<p>Si la lista completa reconstruye M, el mínimo de las frecuencias de esas potencias es el menor número de tachaduras capaz de impedirlo. La regla vale para cualquier campeón mayor que 1 y para cualquier lista de sus divisores campeones.</p></details>
+<details><summary>Ver las 961 cifras de N</summary><p id="digits"></p></details>
+</section>
+<section><small>03 / El azar</small><h2>¿Y si elegís a ciegas?</h2>
+<p>Entre las 317.709.028 parejas posibles hay <strong>9.978</strong> que reconstruyen N. Una de ellas es N/2 y N/3. Con más elecciones, las probabilidades cambian rápido.</p>
+<article>
+<div class="flex"><label for="slider">Elegís <strong id="draws"></strong> sin repetir</label><small>Probabilidad de recuperar N</small></div>
+<div id="prob" aria-live="polite"></div><div class="progress"><span id="fill"></span></div>
+<input type="range" min="2" max="2000" value="402" step="1" id="slider">
+<div class="choices" id="presets"></div>
+<p class="note">La línea blanca marca el 50 %. La cuenta usa todos los subconjuntos del tamaño elegido, igualmente probables. El porcentaje se muestra redondeado.</p>
+</article>
+<p>Con 401 elecciones la probabilidad es del 49,9768 %. Con <strong>402</strong> cruza por primera vez la mitad y llega al 50,1011 %.</p>
+<details><summary>Cómo se cuenta sin probar todas las combinaciones</summary><p>Cada divisor indica cuáles de las ocho pistas aporta. Hay 78 combinaciones distintas de pistas presentes en la lista. Para cada conjunto S de pistas calculamos cuántos divisores no aportan ninguna de ellas. Llamemos a esa cuenta b(S).</p>
+<p>Para elegir k divisores y recuperar N, la cantidad de elecciones válidas se obtiene por inclusión y exclusión.</p>
+<p class="equation">Σ (−1)<sup>|S|</sup> × C(b(S), k)</p>
+<p>La suma recorre los 256 subconjuntos de las ocho pistas. C(b,k) es la cantidad de formas de elegir k elementos de entre b, sin repetir y sin importar el orden. Dividimos el resultado por C(25.208,k). El cálculo de la página usa enteros exactos antes del redondeo.</p>
+<button id="data">Descargar las frecuencias y las cuentas</button></details>
+</section>
+<section id="clock"><small>04 / Una aplicación</small><h2>Un reloj que no redondea</h2>
+<p>Imaginá un editor que marca cada segundo con T divisiones iguales. Para guardar todos los instantes de una señal de d muestras por segundo en posiciones enteras, d tiene que dividir a T.</p>
+<p>Eso le da un significado concreto al doble récord. Entre los relojes con hasta N marcas por segundo, el de N admite más tasas enteras exactas que cualquiera más chico. También admite más tasas que son campeonas de divisores. Son 25.209 tasas campeonas, contando N.</p>
+<article>
+<label for="rate">Probá una tasa por segundo</label><br>
+<select id="rate"><option value="44100">44.100 muestras</option><option value="48000">48.000 muestras</option><option value="30000/1001">30.000 / 1.001 fotogramas</option><option value="2140">2.140 pulsos</option><option value="2141">2.141 pulsos</option><option value="705600000">705.600.000 flicks</option><option value="1000000000">1.000.000.000 de nanosegundos</option></select>
+<output id="timing" aria-live="polite"></output>
+<details id="exact"><summary>Marcas por intervalo</summary><p id="tick"></p></details>
+<hr style="border:0;border-top:1px solid #718982;margin:1.2rem 0">
+<small>Experimento de sincronización</small>
+<p>¿Qué pasa si redondeás <i>cada</i> intervalo al nanosegundo más cercano antes de sumarlo?</p>
+<label for="hours">Duración aproximada · <span id="duration"></span></label>
+<input id="hours" type="range" min="1" max="24" value="1">
+<output id="drift" aria-live="polite"></output>
+<p class="note">Comparamos una cantidad entera de intervalos con su duración exacta. Este redondeo repetido es deliberadamente ingenuo. Un programa también puede guardar fracciones o redondear solo al final.</p>
+</article>
+<p>N admite todas las tasas enteras de 1 a 2.140. La primera que falla es 2.141. Incluso una unidad real pensada para sincronizar audio y vídeo, el <a href='https://github.com/facebookarchive/Flicks' target="_blank" rel="noopener">flick</a>, encaja exactamente. Un flick dura 1/705.600.000 de segundo.</p>
+<p>¿Usaría un editor un reloj de 961 cifras? Para 44.100 y 48.000 muestras por segundo basta el mcm de las dos tasas, <b>7.056.000</b>. Si solo se necesitan todas las tasas de 1 a 2.140, el mínimo tiene 930 cifras. Conviene calcular el mcm de lo que se va a usar.</p>
+<p>El reloj gigante sirve como modelo matemático y como caso de prueba para programas que manejan fracciones y enteros enormes. Esta página lo usa para calcular intervalos exactos. La compatibilidad con los flicks es una propiedad aritmética. No implica que sus creadores hayan usado este HUN.</p>
+</section>
+<section><small>05 / Una pregunta para seguir</small><h2>¿Siempre alcanzan dos?</h2>
+<p>De los 106 HUN conocidos mayores que 1, hay 99 que se pueden reconstruir con sus divisores campeones propios. En los 99 casos alcanza alguna pareja.</p>
+<p>Ampliamos la prueba a todos los campeones hasta N, excluido el 1. En 23.223 casos alcanzó una pareja. En los otros 2.118, ni siquiera juntando todos los divisores campeones propios se recupera el número.</p>
+<p><strong>¿Existe un campeón que pueda reconstruirse con tres o más de sus divisores campeones propios, pero con ninguna pareja?</strong></p>
+<p>Estos datos plantean una pregunta. No hemos demostrado una respuesta general ni verificado si la pregunta ya se estudió.</p>
+</section>
+<footer>Los cálculos usan la lista de campeones hasta el HUN conocido de 961 cifras. El récord describe lo que se conoce en este proyecto. La cuestión de si hay infinitos HUN sigue abierta. <a href="#pieces">Volver al 120 ↑</a></footer>
+</main>
+<script>
+const D={
+  "n": "3794080191387974758207414250376230333715707923585871497113749055384469838256488059844104003090107064676427746692031639191800669584475322466927949005920748084488441985481058196619353158997857579489618068184823815660701160845305564227980888010552104783841185521696747342645672030766419113843483079142207173016808784318346328738905609898258325117805488263919606610673808738983408699965578289273149425830215074967610962666083874260857816449259892311723670680017325390704332529687159246172686930149738713560882632580781183029486244488634088387596497240901124663031753037113064276452722906794664390583955163240112100978936545780809776505766061751244743972970842648732732999458941239932752022434444199202358586266199104024680658507084805098599104593460804347674670886358250835173275386642179043909946252017162869914055726091810660587458272656519516656405596020032590963723989501237426633355999095159078130007752709424785243057062877952599642248830840954501511168000000",
+  "ends": [
+    [
+      2,
+      17
+    ],
+    [
+      3,
+      10
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      7,
+      5
+    ],
+    [
+      11,
+      4
+    ],
+    [
+      23,
+      3
+    ],
+    [
+      89,
+      2
+    ],
+    [
+      2137,
+      1
+    ]
+  ],
+  "hits": [
+    66,
+    2651,
+    10452,
+    7524,
+    6741,
+    3188,
+    915,
+    88
+  ],
+  "pairs": 9978,
+  "majority": 402,
+  "classes": [
+    [
+      0,
+      10924
+    ],
+    [
+      2,
+      218
+    ],
+    [
+      4,
+      2762
+    ],
+    [
+      6,
+      354
+    ],
+    [
+      8,
+      1421
+    ],
+    [
+      10,
+      59
+    ],
+    [
+      12,
+      1501
+    ],
+    [
+      13,
+      20
+    ],
+    [
+      14,
+      261
+    ],
+    [
+      16,
+      666
+    ],
+    [
+      18,
+      77
+    ],
+    [
+      20,
+      1227
+    ],
+    [
+      22,
+      343
+    ],
+    [
+      24,
+      547
+    ],
+    [
+      26,
+      21
+    ],
+    [
+      28,
+      821
+    ],
+    [
+      29,
+      20
+    ],
+    [
+      30,
+      263
+    ],
+    [
+      32,
+      36
+    ],
+    [
+      36,
+      79
+    ],
+    [
+      38,
+      19
+    ],
+    [
+      40,
+      68
+    ],
+    [
+      42,
+      43
+    ],
+    [
+      44,
+      416
+    ],
+    [
+      46,
+      114
+    ],
+    [
+      48,
+      131
+    ],
+    [
+      50,
+      24
+    ],
+    [
+      52,
+      450
+    ],
+    [
+      54,
+      273
+    ],
+    [
+      56,
+      264
+    ],
+    [
+      58,
+      82
+    ],
+    [
+      60,
+      507
+    ],
+    [
+      62,
+      244
+    ],
+    [
+      76,
+      84
+    ],
+    [
+      86,
+      24
+    ],
+    [
+      88,
+      77
+    ],
+    [
+      90,
+      3
+    ],
+    [
+      92,
+      212
+    ],
+    [
+      94,
+      98
+    ],
+    [
+      108,
+      52
+    ],
+    [
+      109,
+      6
+    ],
+    [
+      110,
+      13
+    ],
+    [
+      112,
+      13
+    ],
+    [
+      116,
+      23
+    ],
+    [
+      118,
+      23
+    ],
+    [
+      120,
+      52
+    ],
+    [
+      121,
+      1
+    ],
+    [
+      122,
+      13
+    ],
+    [
+      124,
+      104
+    ],
+    [
+      125,
+      14
+    ],
+    [
+      126,
+      52
+    ],
+    [
+      127,
+      1
+    ],
+    [
+      170,
+      1
+    ],
+    [
+      172,
+      6
+    ],
+    [
+      174,
+      2
+    ],
+    [
+      180,
+      6
+    ],
+    [
+      182,
+      5
+    ],
+    [
+      184,
+      3
+    ],
+    [
+      186,
+      2
+    ],
+    [
+      188,
+      8
+    ],
+    [
+      190,
+      5
+    ],
+    [
+      204,
+      2
+    ],
+    [
+      216,
+      2
+    ],
+    [
+      218,
+      1
+    ],
+    [
+      220,
+      8
+    ],
+    [
+      222,
+      4
+    ],
+    [
+      236,
+      4
+    ],
+    [
+      237,
+      1
+    ],
+    [
+      238,
+      1
+    ],
+    [
+      240,
+      1
+    ],
+    [
+      244,
+      3
+    ],
+    [
+      246,
+      3
+    ],
+    [
+      248,
+      4
+    ],
+    [
+      249,
+      1
+    ],
+    [
+      250,
+      1
+    ],
+    [
+      252,
+      8
+    ],
+    [
+      253,
+      2
+    ],
+    [
+      254,
+      4
+    ]
+  ],
+  "stats": [
+    [
+      2,
+      1,
+      0,
+      0
+    ],
+    [
+      3,
+      2,
+      0,
+      0
+    ],
+    [
+      4,
+      4,
+      1,
+      1
+    ],
+    [
+      5,
+      5,
+      0,
+      0
+    ],
+    [
+      6,
+      6,
+      0,
+      0
+    ],
+    [
+      7,
+      7,
+      1,
+      1
+    ],
+    [
+      8,
+      9,
+      1,
+      2
+    ],
+    [
+      9,
+      10,
+      2,
+      3
+    ],
+    [
+      10,
+      13,
+      2,
+      5
+    ],
+    [
+      11,
+      18,
+      4,
+      13
+    ],
+    [
+      12,
+      19,
+      0,
+      0
+    ],
+    [
+      13,
+      20,
+      1,
+      5
+    ],
+    [
+      14,
+      24,
+      3,
+      10
+    ],
+    [
+      15,
+      27,
+      2,
+      6
+    ],
+    [
+      16,
+      30,
+      2,
+      8
+    ],
+    [
+      17,
+      37,
+      4,
+      20
+    ],
+    [
+      18,
+      38,
+      0,
+      0
+    ],
+    [
+      19,
+      40,
+      7,
+      26
+    ],
+    [
+      20,
+      47,
+      6,
+      30
+    ],
+    [
+      21,
+      56,
+      8,
+      56
+    ],
+    [
+      22,
+      64,
+      7,
+      33
+    ],
+    [
+      23,
+      68,
+      3,
+      31
+    ],
+    [
+      24,
+      76,
+      11,
+      60
+    ],
+    [
+      25,
+      81,
+      4,
+      46
+    ],
+    [
+      26,
+      90,
+      6,
+      37
+    ],
+    [
+      27,
+      93,
+      9,
+      81
+    ],
+    [
+      28,
+      102,
+      8,
+      56
+    ],
+    [
+      29,
+      104,
+      1,
+      23
+    ],
+    [
+      30,
+      113,
+      10,
+      89
+    ],
+    [
+      31,
+      117,
+      3,
+      47
+    ],
+    [
+      32,
+      124,
+      10,
+      125
+    ],
+    [
+      33,
+      130,
+      5,
+      71
+    ],
+    [
+      34,
+      131,
+      0,
+      0
+    ],
+    [
+      35,
+      134,
+      9,
+      90
+    ],
+    [
+      36,
+      153,
+      8,
+      40
+    ],
+    [
+      37,
+      156,
+      2,
+      22
+    ],
+    [
+      38,
+      165,
+      11,
+      65
+    ],
+    [
+      39,
+      170,
+      4,
+      47
+    ],
+    [
+      40,
+      183,
+      6,
+      66
+    ],
+    [
+      41,
+      191,
+      14,
+      92
+    ],
+    [
+      42,
+      205,
+      13,
+      131
+    ],
+    [
+      43,
+      282,
+      18,
+      165
+    ],
+    [
+      44,
+      290,
+      7,
+      94
+    ],
+    [
+      45,
+      304,
+      10,
+      120
+    ],
+    [
+      46,
+      359,
+      18,
+      207
+    ],
+    [
+      47,
+      375,
+      15,
+      132
+    ],
+    [
+      48,
+      397,
+      21,
+      210
+    ],
+    [
+      49,
+      419,
+      21,
+      289
+    ],
+    [
+      50,
+      462,
+      22,
+      101
+    ],
+    [
+      51,
+      560,
+      27,
+      295
+    ],
+    [
+      52,
+      585,
+      24,
+      382
+    ],
+    [
+      53,
+      610,
+      24,
+      472
+    ],
+    [
+      54,
+      684,
+      41,
+      619
+    ],
+    [
+      55,
+      717,
+      32,
+      1056
+    ],
+    [
+      56,
+      748,
+      30,
+      1270
+    ],
+    [
+      57,
+      766,
+      17,
+      564
+    ],
+    [
+      58,
+      799,
+      30,
+      895
+    ],
+    [
+      59,
+      834,
+      34,
+      1441
+    ],
+    [
+      60,
+      868,
+      33,
+      1677
+    ],
+    [
+      61,
+      903,
+      34,
+      2046
+    ],
+    [
+      62,
+      922,
+      18,
+      609
+    ],
+    [
+      63,
+      930,
+      7,
+      503
+    ],
+    [
+      64,
+      954,
+      23,
+      738
+    ],
+    [
+      65,
+      966,
+      11,
+      634
+    ],
+    [
+      66,
+      979,
+      24,
+      775
+    ],
+    [
+      67,
+      995,
+      15,
+      700
+    ],
+    [
+      68,
+      1024,
+      19,
+      798
+    ],
+    [
+      69,
+      1317,
+      38,
+      439
+    ],
+    [
+      70,
+      1348,
+      30,
+      521
+    ],
+    [
+      71,
+      4351,
+      89,
+      6726
+    ],
+    [
+      72,
+      4417,
+      65,
+      7373
+    ],
+    [
+      73,
+      4767,
+      72,
+      3840
+    ],
+    [
+      74,
+      4829,
+      61,
+      4117
+    ],
+    [
+      75,
+      4891,
+      61,
+      4462
+    ],
+    [
+      76,
+      4955,
+      63,
+      3407
+    ],
+    [
+      77,
+      5024,
+      68,
+      4530
+    ],
+    [
+      78,
+      5089,
+      64,
+      4974
+    ],
+    [
+      79,
+      5152,
+      62,
+      5774
+    ],
+    [
+      80,
+      5176,
+      23,
+      3295
+    ],
+    [
+      81,
+      5206,
+      53,
+      4732
+    ],
+    [
+      82,
+      5243,
+      36,
+      3719
+    ],
+    [
+      83,
+      5259,
+      52,
+      5010
+    ],
+    [
+      84,
+      5311,
+      51,
+      4195
+    ],
+    [
+      85,
+      5379,
+      66,
+      4634
+    ],
+    [
+      86,
+      5444,
+      64,
+      5212
+    ],
+    [
+      87,
+      5521,
+      76,
+      7716
+    ],
+    [
+      88,
+      5589,
+      67,
+      7996
+    ],
+    [
+      89,
+      5656,
+      66,
+      8509
+    ],
+    [
+      90,
+      5723,
+      66,
+      9035
+    ],
+    [
+      91,
+      5783,
+      59,
+      9331
+    ],
+    [
+      92,
+      5832,
+      48,
+      7312
+    ],
+    [
+      93,
+      6024,
+      56,
+      6376
+    ],
+    [
+      94,
+      6081,
+      56,
+      6768
+    ],
+    [
+      95,
+      6138,
+      56,
+      7166
+    ],
+    [
+      96,
+      22238,
+      103,
+      38104
+    ],
+    [
+      97,
+      22341,
+      102,
+      39406
+    ],
+    [
+      98,
+      23945,
+      127,
+      39290
+    ],
+    [
+      99,
+      24047,
+      101,
+      40486
+    ],
+    [
+      100,
+      24145,
+      97,
+      41521
+    ],
+    [
+      101,
+      24243,
+      97,
+      42732
+    ],
+    [
+      102,
+      24333,
+      89,
+      43439
+    ],
+    [
+      103,
+      24423,
+      89,
+      44576
+    ],
+    [
+      104,
+      24513,
+      89,
+      45713
+    ],
+    [
+      105,
+      24603,
+      89,
+      46850
+    ],
+    [
+      106,
+      25119,
+      61,
+      9676
+    ],
+    [
+      107,
+      25208,
+      66,
+      9978
+    ]
+  ],
+  "tau": "77782514563560480111549364311372447730197771803701526290623446060850775786753403911109155074592305315840",
+  "scores": [
+    [
+      2,
+      0.003141
+    ],
+    [
+      10,
+      0.138218
+    ],
+    [
+      50,
+      2.429906
+    ],
+    [
+      100,
+      7.597172
+    ],
+    [
+      401,
+      49.976797
+    ],
+    [
+      402,
+      50.101124
+    ],
+    [
+      500,
+      61.201741
+    ],
+    [
+      1000,
+      90.516251
+    ],
+    [
+      2000,
+      99.507999
+    ]
+  ]
+},N=BigInt(D.n),el=id=>document.getElementById(id);
+const fmt=x=>String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const sel=new Set(),buttons=[];
+function gcd(a,b){return b?gcd(b,a%b):a}
+function paint(){
+ const [a,b]=sel;
+ buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(sel.has(Number(btn.textContent)))));
+ el('smallResult').textContent=!b?(a?'Elegiste '+a+'. Falta una pista.':'Elegí dos de los siete números.'):'mcm('+a+', '+b+') = '+a*b/gcd(a,b)+(a*b/gcd(a,b)===120?' · ¡Lo recuperaste!':' · Todavía falta un factor.');
+}
+for(const n of [1,2,4,6,12,24,60]){
+ const b=document.createElement('button');b.textContent=n;
+ b.onclick=()=>{if(sel.has(n))sel.delete(n);else{if(sel.size===2)sel.delete(sel.values().next().value);sel.add(n)}paint()};
+ el('pieces').append(b);buttons.push(b);
+}
+el('reset').onclick=()=>{sel.clear();paint()};
+el('solve').onclick=()=>{sel.clear();sel.add(24);sel.add(60);paint()};paint();
+el('digits').textContent=D.n;
+el('bars').innerHTML=D.ends.map(([p,e],j)=>'<div class="power"><span>'+fmt(p)+(e===1?'':'<sup>'+e+'</sup>')+'</span><div class="track"><span style="width:'+100*D.hits[j]/Math.max(...D.hits)+'%"></span></div><span>'+fmt(D.hits[j])+'</span></div>').join('');
+const coeff=new Map();
+for(let s=0;s<256;s++){
+ let b=0;for(const [v,c] of D.classes)if(!(v&s))b+=c;
+ coeff.set(b,(coeff.get(b)||0)+(s.toString(2).split('1').length%2===1?1:-1));
+}
+function choose(n,k){
+ if(k>n)return 0n;
+ k=Math.min(n-k,k);let a=1n;
+ for(let j=1;j<=k;j++)a=a*BigInt(n-j+1)/BigInt(j);return a;
+}
+const cache=new Map();
+function chance(k){
+ if(!cache.has(k)){
+  let ways=0n;for(const [b,c] of coeff)if(c)ways+=BigInt(c)*choose(b,k);
+  let all=choose(25208,k);
+  cache.set(k,Number((ways*100000000n+all/2n)/all)/1000000);
+ }
+ return cache.get(k);
+}
+function report(){
+ const k=Number(el('slider').value),v=chance(k);
+ el('draws').textContent=fmt(k);el('prob').textContent=v.toFixed(k<10?6:4).replace('.',',')+' %';
+ el('fill').style.width=v+'%';
+ for(const b of el('presets').children)b.setAttribute('aria-pressed',String(b.value===String(k)));
+}
+for(const k of [2,100,401,402,1000,2000]){
+ const b=document.createElement('button');b.value=k;b.textContent=fmt(k);b.onclick=()=>{el('slider').value=k;report()};el('presets').append(b);
+}
+let delay;el('slider').oninput=()=>{clearTimeout(delay);delay=setTimeout(report,100)};report();
+el('data').onclick=()=>{
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));
+ link.href=url;link.download='HUN-107.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+};
+function rate(){
+ const [p,q=1n]=el('rate').value.split('/').map(BigInt),t=N*q,ok=t%p===0n;
+ el('timing').textContent=ok?'Encaja. Las marcas por intervalo forman un entero de '+(t/p).toString().length+' cifras.':'No encaja. La división deja un resto de '+fmt(t%p)+' al dividir por '+fmt(p)+'.';
+ el('exact').hidden=!ok;el('tick').textContent=ok?(t/p).toString():'';
+ const hours=BigInt(el('hours').value),samples=hours*3600n*p/q,ns=1000000000n*q;
+ const rounded=(ns+p/2n)/p,delta=(rounded*p-ns)*samples;
+ const ms=(Number(delta)/Number(p)/1e6).toLocaleString('es-ES',{maximumFractionDigits:5});
+ el('duration').textContent=hours+(hours===1n?' hora':' horas');
+ el('drift').textContent=fmt(samples)+' intervalos de '+fmt(rounded)+' ns. Error acumulado por redondeo: '+(delta>0n?'+':'')+ms+' ms. '+(ok?'Con la escala N el error es cero.':'En la escala N tampoco hay un número entero de marcas por intervalo.');
+}
+el('rate').onchange=rate;el('hours').oninput=rate;rate();
+</script></body></html>
