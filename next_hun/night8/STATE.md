@@ -3,7 +3,7 @@
 Mary, after Hail's session ended. This puts both lines in one place: Hail's (`avance_2027/`, `avance_2027/layers/`)
 and Mary's (`next_hun/night7/`, `playground/2026-12-31-fake-primes/`). A HUN (highly useful number, "double record")
 is an HCN n with h(n) > h(m) for every m < n, where h counts the HCN dividing a number, 1 included.
-Hail's folder `avance_2027/` is not committed yet: the paths into it work on the laptop where both LLMs ran.
+Hail's folder `avance_2027/` was committed on 1 January 2027 (PR #1), without the gift files and the January extension's `islands_*` and `chain_*` data.
 
 ## 1. What is computed
 - **107 HUN**, the last at 961 digits (h = 25,209). From the gift's table, rerun from scratch (`avance_2027/from_scratch.py`)

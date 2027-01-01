@@ -1,0 +1,109 @@
+Support 4000000 prime 67867967 bounds [4344, 299, 83, 38, 25, 14, 14, 10, 9, 9, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8] bits 64348
+level 4 records 37592 seconds 3.0
+level 3 records 108766 seconds 3.5
+level 2 records 2071132 seconds 170.6
+sweep 1 50000 of 2071132 steps 158828 cuts 49992 seconds 0.8
+sweep 1 100000 of 2071132 steps 347924 cuts 99992 seconds 2.1
+sweep 1 150000 of 2071132 steps 539273 cuts 149992 seconds 3.7
+sweep 1 200000 of 2071132 steps 755119 cuts 199992 seconds 5.5
+sweep 1 250000 of 2071132 steps 981886 cuts 249992 seconds 7.9
+sweep 1 300000 of 2071132 steps 1205310 cuts 299992 seconds 10.5
+sweep 1 350000 of 2071132 steps 1445045 cuts 349992 seconds 13.8
+sweep 1 400000 of 2071132 steps 1716027 cuts 399992 seconds 19.2
+sweep 1 450000 of 2071132 steps 1993836 cuts 449992 seconds 24.3
+Support 4000000 prime 67867967 bounds [4344, 299, 83, 38, 25, 14, 14, 10, 9, 9, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8] bits 64348
+level 4 records 37592 seconds 2.9
+level 3 records 108766 seconds 3.3
+level 2 records 2071132 seconds 27.1
+sweep 1 50000 of 2071132 steps 158828 cuts 49992 seconds 1.0
+sweep 1 100000 of 2071132 steps 347924 cuts 99992 seconds 2.2
+sweep 1 150000 of 2071132 steps 539273 cuts 149992 seconds 3.4
+sweep 1 200000 of 2071132 steps 755119 cuts 199992 seconds 4.7
+sweep 1 250000 of 2071132 steps 981886 cuts 249992 seconds 6.5
+sweep 1 300000 of 2071132 steps 1205310 cuts 299992 seconds 8.6
+sweep 1 350000 of 2071132 steps 1445045 cuts 349992 seconds 10.8
+sweep 1 400000 of 2071132 steps 1716027 cuts 399992 seconds 13.2
+sweep 1 450000 of 2071132 steps 1993836 cuts 449992 seconds 15.6
+sweep 1 500000 of 2071132 steps 2278633 cuts 499992 seconds 18.1
+sweep 1 550000 of 2071132 steps 2555822 cuts 549992 seconds 20.5
+sweep 1 600000 of 2071132 steps 2832592 cuts 599992 seconds 23.1
+sweep 1 650000 of 2071132 steps 3133114 cuts 649992 seconds 25.9
+sweep 1 700000 of 2071132 steps 3416691 cuts 699992 seconds 28.4
+sweep 1 750000 of 2071132 steps 3704390 cuts 749992 seconds 31.0
+sweep 1 800000 of 2071132 steps 3968439 cuts 799992 seconds 33.2
+sweep 1 850000 of 2071132 steps 4266704 cuts 849992 seconds 35.6
+sweep 1 900000 of 2071132 steps 4566414 cuts 899992 seconds 38.2
+sweep 1 950000 of 2071132 steps 4888500 cuts 949992 seconds 41.0
+sweep 1 1000000 of 2071132 steps 5212604 cuts 999992 seconds 43.3
+sweep 1 1050000 of 2071132 steps 5539343 cuts 1049992 seconds 45.7
+sweep 1 1100000 of 2071132 steps 5845108 cuts 1099992 seconds 47.6
+sweep 1 1150000 of 2071132 steps 6143783 cuts 1149992 seconds 49.8
+sweep 1 1200000 of 2071132 steps 6460472 cuts 1199992 seconds 52.0
+sweep 1 1250000 of 2071132 steps 6769907 cuts 1249992 seconds 54.4
+sweep 1 1300000 of 2071132 steps 7084081 cuts 1299992 seconds 56.7
+sweep 1 1350000 of 2071132 steps 7419619 cuts 1349992 seconds 59.1
+sweep 1 1400000 of 2071132 steps 7751539 cuts 1399992 seconds 61.6
+sweep 1 1450000 of 2071132 steps 8098538 cuts 1449992 seconds 64.6
+sweep 1 1500000 of 2071132 steps 8440944 cuts 1499992 seconds 67.6
+sweep 1 1550000 of 2071132 steps 8794859 cuts 1549992 seconds 70.8
+sweep 1 1600000 of 2071132 steps 9140705 cuts 1599992 seconds 73.3
+sweep 1 1650000 of 2071132 steps 9470636 cuts 1649992 seconds 76.4
+sweep 1 1700000 of 2071132 steps 9802626 cuts 1699992 seconds 79.4
+sweep 1 1750000 of 2071132 steps 10137073 cuts 1749992 seconds 82.6
+sweep 1 1800000 of 2071132 steps 10490534 cuts 1799992 seconds 85.9
+sweep 1 1850000 of 2071132 steps 10840867 cuts 1849853 seconds 88.9
+sweep 1 1900000 of 2071132 steps 10939882 cuts 1855813 seconds 90.3
+sweep 1 1950000 of 2071132 steps 10989882 cuts 1855813 seconds 91.2
+sweep 1 2000000 of 2071132 steps 11039882 cuts 1855813 seconds 92.0
+sweep 1 2050000 of 2071132 steps 11089882 cuts 1855813 seconds 92.9
+sweep 1 2071132 of 2071132 steps 11111014 cuts 1855813 seconds 93.2
+sweep -1 50000 of 2071132 steps 49280 cuts 49280 seconds 93.3
+sweep -1 100000 of 2071132 steps 99280 cuts 99280 seconds 93.4
+sweep -1 150000 of 2071132 steps 150426 cuts 149280 seconds 93.6
+sweep -1 200000 of 2071132 steps 217210 cuts 199280 seconds 93.8
+sweep -1 250000 of 2071132 steps 494558 cuts 249280 seconds 95.7
+sweep -1 300000 of 2071132 steps 832724 cuts 299280 seconds 98.3
+sweep -1 350000 of 2071132 steps 1166470 cuts 349280 seconds 101.0
+sweep -1 400000 of 2071132 steps 1490587 cuts 399280 seconds 103.6
+sweep -1 450000 of 2071132 steps 1813886 cuts 449280 seconds 106.6
+sweep -1 500000 of 2071132 steps 2139428 cuts 499280 seconds 109.5
+sweep -1 550000 of 2071132 steps 2466224 cuts 549280 seconds 112.2
+sweep -1 600000 of 2071132 steps 2796304 cuts 599280 seconds 115.1
+sweep -1 650000 of 2071132 steps 3125074 cuts 649280 seconds 117.9
+sweep -1 700000 of 2071132 steps 3452718 cuts 699280 seconds 120.6
+sweep -1 750000 of 2071132 steps 3766090 cuts 749280 seconds 123.0
+sweep -1 800000 of 2071132 steps 4076003 cuts 799280 seconds 125.4
+sweep -1 850000 of 2071132 steps 4378648 cuts 849280 seconds 127.9
+sweep -1 900000 of 2071132 steps 4668872 cuts 899280 seconds 130.4
+sweep -1 950000 of 2071132 steps 4971118 cuts 949280 seconds 133.0
+sweep -1 1000000 of 2071132 steps 5253202 cuts 999280 seconds 135.4
+sweep -1 1050000 of 2071132 steps 5559767 cuts 1049280 seconds 137.7
+sweep -1 1100000 of 2071132 steps 5870061 cuts 1099280 seconds 140.3
+sweep -1 1150000 of 2071132 steps 6176319 cuts 1149280 seconds 142.8
+sweep -1 1200000 of 2071132 steps 6481886 cuts 1199280 seconds 145.3
+sweep -1 1250000 of 2071132 steps 6769890 cuts 1249280 seconds 147.6
+sweep -1 1300000 of 2071132 steps 7043752 cuts 1299280 seconds 149.6
+sweep -1 1350000 of 2071132 steps 7318098 cuts 1349280 seconds 151.7
+sweep -1 1400000 of 2071132 steps 7605543 cuts 1399280 seconds 153.9
+sweep -1 1450000 of 2071132 steps 7894090 cuts 1449280 seconds 156.1
+sweep -1 1500000 of 2071132 steps 8183886 cuts 1499280 seconds 158.1
+sweep -1 1550000 of 2071132 steps 8453274 cuts 1549280 seconds 160.2
+sweep -1 1600000 of 2071132 steps 8724584 cuts 1599280 seconds 162.1
+sweep -1 1650000 of 2071132 steps 8989613 cuts 1649280 seconds 164.2
+sweep -1 1700000 of 2071132 steps 9250356 cuts 1699280 seconds 166.1
+sweep -1 1750000 of 2071132 steps 9502083 cuts 1749280 seconds 168.0
+sweep -1 1800000 of 2071132 steps 9729886 cuts 1799280 seconds 169.6
+sweep -1 1850000 of 2071132 steps 9949457 cuts 1849280 seconds 171.3
+sweep -1 1900000 of 2071132 steps 10180567 cuts 1899280 seconds 173.0
+sweep -1 1950000 of 2071132 steps 10392460 cuts 1949280 seconds 174.5
+sweep -1 2000000 of 2071132 steps 10585009 cuts 1999280 seconds 175.9
+sweep -1 2050000 of 2071132 steps 10760610 cuts 2049280 seconds 177.1
+sweep -1 2071132 of 2071132 steps 10821057 cuts 2070412 seconds 177.4
+Fast result 4000000 804429 stalks 4282303920 HCN including 1 207.8 seconds
+Ambiguous comparisons resolved by full integers 16
+Match through support 160000 112078 families 89234310
+Match through support 1600000 461511 families 1404206342
+Match through support 2000 4910 families 300795
+Match through support 20000 24282 families 5342815
+Match through support 400000 202396 families 268942829
+Match through support 420000 209135 families 283609880

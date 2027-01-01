@@ -1,0 +1,16 @@
+Match through support 9999 15640 families 2325770
+Intervals 1284243 active above threshold 1268916 max layer 2003
+Frequency scan 49.0 s
+checked 100000 52.0 s
+checked 200000 57.7 s
+checked 300000 68.7 s
+checked 400000 84.6 s
+checked 500000 105.6 s
+checked 600000 132.0 s
+checked 700000 165.2 s
+checked 800000 204.8 s
+checked 900000 251.0 s
+checked 1000000 301.3 s
+checked 1100000 355.7 s
+checked 1200000 421.7 s
+Scan {'K': 8000000, 'last_prime': 141650939, 'guaranteed_digits': 61506596, 'hcn': 10594415423, 'stalks': 1284243, 'targets': 1268916, 'large_hcn': 10592089652, 'max_layer': 2003, 'max_offset': 25, 'max_offset_id': 1210456, 'fixed14': 1004473, 'worst': [5360, 2492, 20101, 14200, 14969, 1097, 2, 7, 356], 'failures': 0, 'first_failures': []} 476.8 s

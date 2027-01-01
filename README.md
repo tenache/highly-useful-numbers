@@ -13,6 +13,7 @@ To explain anything here to Thomas, use the tree language in `study/tree_languag
 - `check.py <outdir>`: checks a run against OEIS and the first search.
 - `first_search.py`: the earlier, slower search (kept because it is independent code for the HNN step).
 - `reference/`: OEIS b-files (CC BY-SA 4.0, https://oeis.org) and the first search's output.
+- `avance_2027/`: the exact 107-HUN calculation through 1,000,000 digits (`MILLION.md`), and the layer certificates that extend it: **no other HUN through 61,506,596 digits** (`avance_2027/layers/RESULTS.md`). To recheck it: in `avance_2027/`, the supports below 10,000 primes with `python -I -B million.py`, `cover.py`, `audit_million.py`, `lcm_bridge.py` (`MILLION.md`); then in `avance_2027/layers/`, `python -I -B fast.py 8000000`, `scan.py 8000000`, `verify.py 8000000` (`layers/README.md`; logs `*_8000000.log`). `verify.py` alone checks the certificates against the stored HCN table, not the table itself. Not committed because of their size: the `islands_*` and `chain_*` files (about 160 MB) of the January extension to 553,334,726 digits (`layers/CHECKPOINT.md`). `islands.py` can regenerate them (hours); nobody has rerun that extension from this repo yet.
 
 `hnn.txt` columns: digits, log10, HCN divisors, HCN missed, 1 if HUN, shape.
 Shape `9,5,3` means: the first 9 primes appear at least once, the first 5 at least twice, the first 3 at least three times.
