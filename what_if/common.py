@@ -72,6 +72,27 @@ def value(e, P):
     return n
 
 
+def hnn(P):
+    """Every HNN below 10^2000 (the independent list in reference/), factored over the primes P.
+    Returns (values, h, is_hcn, exponent matrix with one column per prime in P); cached in data/hnn.npz."""
+    f = HERE / 'data' / 'hnn.npz'
+    vals = [tuple(map(int, l.split())) for l in open(HERE.parent / 'reference' / 'first_search_hnn_2000_digits.txt')]
+    if f.exists():
+        z = np.load(f)
+        if z['X'].shape[1] == len(P): return [v[0] for v in vals], z['h'], z['c'], z['X']
+    X = np.zeros((len(vals), len(P)), dtype=np.int16)
+    for r, (n, _, _) in enumerate(vals):
+        m = n
+        for i, p in enumerate(P):
+            p = int(p)
+            while m % p == 0: m //= p; X[r, i] += 1
+            if m == 1: break
+        assert m == 1, f'HNN #{r} has a prime beyond the table'
+    hh = np.array([v[1] for v in vals]); cc = np.array([v[2] for v in vals], bool)
+    np.savez_compressed(f, h=hh, c=cc, X=X)
+    return [v[0] for v in vals], hh, cc, X
+
+
 if __name__ == '__main__':
     D = int(sys.argv[1]) if len(sys.argv) > 1 else 1100
     d = load(D)
